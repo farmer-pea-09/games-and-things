@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lookout:night_rig",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/lookout/night_rig" },
+      "geometry": { "default": "geometry.lookout.night" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

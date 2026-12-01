@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:air",
+    "minecraft:cave_air",
+    "minecraft:void_air",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:snow",
+    "minecraft:vine",
+    "minecraft:glow_lichen",
+    "minecraft:water",
+    "minecraft:light",
+    "minecraft:torch",
+    "minecraft:wall_torch",
+    "minecraft:redstone_torch",
+    "minecraft:redstone_wire",
+    "minecraft:lever"
+  ]
+}

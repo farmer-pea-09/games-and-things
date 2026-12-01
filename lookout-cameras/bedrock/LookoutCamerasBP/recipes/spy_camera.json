@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "lookout:spy_camera" },
+    "tags": ["crafting_table"],
+    "pattern": [" N ", "NRN", " C "],
+    "key": {
+      "N": { "item": "minecraft:iron_nugget" },
+      "R": { "item": "minecraft:redstone" },
+      "C": { "item": "minecraft:coal" }
+    },
+    "result": { "item": "lookout:spy_camera", "count": 1 }
+  }
+}

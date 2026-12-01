@@ -1,0 +1,1 @@
+give @s minecraft:warped_fungus_on_a_stick[minecraft:item_model="lookout:tablet",minecraft:item_name={text:"Lookout Tablet",italic:false,color:"white"},minecraft:custom_data={lookout:{id:"tablet"}},minecraft:max_stack_size=1]

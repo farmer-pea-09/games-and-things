@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:item_model="lookout:dome_camera",minecraft:item_name={text:"Dome Camera",italic:false,color:"white"},minecraft:custom_data={lookout:{id:"dome"}},minecraft:max_stack_size=16]

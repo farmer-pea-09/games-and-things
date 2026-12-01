@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "lookout:tablet" },
+    "tags": ["crafting_table"],
+    "pattern": ["IGI", "RBR", "IRI"],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "G": { "item": "minecraft:glass_pane" },
+      "R": { "item": "minecraft:redstone" },
+      "B": { "item": "minecraft:book" }
+    },
+    "result": { "item": "lookout:tablet", "count": 1 }
+  }
+}

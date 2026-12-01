@@ -1,0 +1,55 @@
+{
+  "credit": "Lookout Cameras",
+  "textures": {
+    "0": "lookout:item/night_camera"
+  },
+  "elements": [
+    {
+      "from": [4, 0, 4],
+      "to": [12, 5, 12],
+      "faces": {
+        "north": {"uv": [0, 8, 8, 13], "texture": "#0"},
+        "south": {"uv": [0, 8, 8, 13], "texture": "#0"},
+        "east": {"uv": [0, 8, 8, 13], "texture": "#0"},
+        "west": {"uv": [0, 8, 8, 13], "texture": "#0"},
+        "up": {"uv": [0, 0, 8, 8], "texture": "#0"},
+        "down": {"uv": [0, 0, 8, 8], "texture": "#0"}
+      }
+    },
+    {
+      "from": [5, 5, 5],
+      "to": [11, 10, 11],
+      "faces": {
+        "north": {"uv": [8, 0, 14, 6], "texture": "#0"},
+        "south": {"uv": [8, 0, 14, 6], "texture": "#0"},
+        "east": {"uv": [8, 0, 14, 6], "texture": "#0"},
+        "west": {"uv": [8, 0, 14, 6], "texture": "#0"},
+        "up": {"uv": [8, 6, 14, 12], "texture": "#0"},
+        "down": {"uv": [8, 6, 14, 12], "texture": "#0"}
+      }
+    },
+    {
+      "from": [7.2, 10, 7.2],
+      "to": [8.8, 13, 8.8],
+      "faces": {
+        "north": {"uv": [8, 12, 12, 16], "texture": "#0"},
+        "south": {"uv": [8, 12, 12, 16], "texture": "#0"},
+        "east": {"uv": [8, 12, 12, 16], "texture": "#0"},
+        "west": {"uv": [8, 12, 12, 16], "texture": "#0"},
+        "up": {"uv": [8, 12, 12, 16], "texture": "#0"},
+        "down": {"uv": [8, 12, 12, 16], "texture": "#0"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.4, 0.4, 0.4]},
+    "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.4, 0.4, 0.4]},
+    "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45]},
+    "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 2, 0], "scale": [0.45, 0.45, 0.45]},
+    "ground": {"translation": [0, 3, 0], "scale": [0.3, 0.3, 0.3]},
+    "gui": {"rotation": [30, 225, 0], "scale": [0.95, 0.95, 0.95]},
+    "head": {"translation": [0, 14, 0], "scale": [1.2, 1.2, 1.2]},
+    "fixed": {"rotation": [0, 180, 0], "scale": [0.8, 0.8, 0.8]}
+  },
+  "gui_light": "front"
+}

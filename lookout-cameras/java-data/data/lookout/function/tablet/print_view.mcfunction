@@ -1,0 +1,1 @@
+$tellraw @s [{"text":"[ View ] ","color":"aqua","click_event":{"action":"run_command","command":"/trigger lookout.menu set $(watch)"}},{"nbt":"name","storage":"lookout:tmp","interpret":true},{"text":" $(type)","color":"dark_gray"}]

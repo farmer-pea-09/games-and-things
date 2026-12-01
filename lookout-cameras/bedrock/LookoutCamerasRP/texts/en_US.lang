@@ -1,0 +1,7 @@
+item.lookout:dome_camera.name=Dome Camera
+item.lookout:night_camera.name=Night Camera
+item.lookout:spy_camera.name=Spy Camera
+item.lookout:tablet.name=Lookout Tablet
+entity.lookout:dome_rig.name=Dome Camera
+entity.lookout:night_rig.name=Night Camera
+entity.lookout:spy_rig.name=Spy Camera

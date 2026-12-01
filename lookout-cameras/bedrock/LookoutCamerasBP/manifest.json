@@ -1,0 +1,38 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lookout Cameras",
+    "description": "Place dome, night, and spy cameras. Name them and watch from a tablet. Up to 250 cameras.",
+    "uuid": "8f3c1a2e-6b47-4d19-9c55-2e7a1b0d4f61",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1c9e5d44-7a28-4f63-b812-6d0c9e2a7b15",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a91d4e72-3c58-4b06-8f17-0d2b6c9e1a43",
+      "version": [1, 0, 0]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

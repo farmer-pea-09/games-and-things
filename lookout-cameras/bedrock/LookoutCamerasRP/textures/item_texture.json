@@ -1,0 +1,10 @@
+{
+  "resource_pack_name": "lookout",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "lookout_dome_camera": { "textures": "textures/lookout/dome_camera" },
+    "lookout_night_camera": { "textures": "textures/lookout/night_camera" },
+    "lookout_spy_camera": { "textures": "textures/lookout/spy_camera" },
+    "lookout_tablet": { "textures": "textures/lookout/tablet" }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "lookout:night_camera" },
+    "tags": ["crafting_table"],
+    "pattern": ["GRG", "RCR", "III"],
+    "key": {
+      "G": { "item": "minecraft:glass_pane" },
+      "R": { "item": "minecraft:redstone" },
+      "C": { "item": "minecraft:golden_carrot" },
+      "I": { "item": "minecraft:iron_ingot" }
+    },
+    "result": { "item": "lookout:night_camera", "count": 1 }
+  }
+}

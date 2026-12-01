@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "lookout:dome_rig",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["lookout", "lookout_camera", "inanimate"] },
+      "minecraft:collision_box": { "width": 0.5, "height": 0.7 },
+      "minecraft:health": { "value": 4, "max": 4 },
+      "minecraft:physics": { "has_gravity": false, "has_collision": false },
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:damage_sensor": {
+        "triggers": [{ "cause": "all", "deals_damage": "yes" }]
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [{ "width": 0.7, "height": 0.8, "pivot": [0, 0.4, 0] }]
+      }
+    }
+  }
+}
