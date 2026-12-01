@@ -24,6 +24,26 @@ body {
   text-align: center;
 }
 
+.lookout-banner {
+  display: block;
+  margin: 0 auto 18px;
+  max-width: 720px;
+  padding: 14px 16px;
+  background: #e9c46a;
+  color: #1a120c;
+  border: 4px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  text-decoration: none;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.lookout-banner:hover,
+.lookout-banner:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
 .hub-kicker {
   font-size: 8px;
   letter-spacing: 3px;
