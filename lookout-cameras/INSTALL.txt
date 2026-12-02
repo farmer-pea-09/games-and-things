@@ -18,6 +18,9 @@ Java Edition (26.2, 26.3, or 26.4)
 4. Press Windows+R, paste %AppData%\.minecraft\saves, and press Enter.
    Open the folder of the world you play, then open datapacks.
    Put Lookout-Cameras-Java-Data-Pack.zip in that datapacks folder.
+   Do not put the resource pack, the Bedrock file, or the download
+   bundle in datapacks. If the world says Safe Mode or Didn't parse,
+   do not click Safe Mode. Remove those extra files and open again.
 5. If that world is already open, save and quit to the title screen.
    Open the world again. Chat says "Lookout Cameras is on."
 

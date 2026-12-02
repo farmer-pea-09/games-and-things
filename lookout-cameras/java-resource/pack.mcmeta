@@ -1,7 +1,7 @@
 {
   "pack": {
-    "description": "Lookout Cameras — dome, night, and spy camera models",
-    "min_format": [75, 0],
+    "description": "Lookout Cameras - dome, night, and spy camera models",
+    "min_format": [84, 0],
     "max_format": [256, 0]
   }
 }
