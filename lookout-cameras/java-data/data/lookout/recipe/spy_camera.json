@@ -19,7 +19,6 @@
       "minecraft:item_model": "lookout:spy_camera",
       "minecraft:item_name": {"text": "Spy Camera", "color": "white", "italic": false},
       "minecraft:custom_data": {"lookout": {"id": "spy"}},
-      "minecraft:max_stack_size": 16,
       "minecraft:lore": [
         {"text": "Small camera with a fixed view.", "color": "gray", "italic": false},
         {"text": "Rename it in an anvil before placing.", "color": "dark_gray", "italic": false}

@@ -1,59 +1,59 @@
 Lookout Cameras
 ================
 
-A playable camera pack for Minecraft Java and Bedrock, inspired by the
-Security Cameras Pack: dome cameras, night-vision cameras, spy cameras,
-and a tablet that names feeds and switches between them (up to 250).
+Place cameras and watch them from a tablet. This pack is original.
+It is not a Marketplace addon.
 
-These are original models, textures, and code. This is not the Marketplace
-world by Dodo Studios.
-
-You need BOTH parts on Java (resource pack + data pack).
-On Bedrock, import the one .mcaddon file, then turn the packs on for a world.
+Java needs BOTH zip files. The resource pack draws the items.
+The data pack makes placing, watching, turning, and the tablet work.
+Installing it on one computer does not install it on another.
 
 
-Java Edition (1.21.11 or newer, including 26.x)
-------------------------------------------------
-1. Leave Lookout-Cameras-Java-Resource-Pack.zip zipped.
-   Put it in:  %appdata%\.minecraft\resourcepacks
-2. Minecraft > Options > Resource Packs > enable "Lookout Cameras".
-3. Leave Lookout-Cameras-Java-Data-Pack.zip zipped.
-   Put it in:  %appdata%\.minecraft\saves\<your world>\datapacks
-4. Open that world and run:  /reload
+Java Edition (26.2, 26.3, or 26.4)
+----------------------------------
+1. Leave both zip files zipped. Do not unzip them.
+2. Press Windows+R, paste %AppData%\.minecraft\resourcepacks, and press Enter.
+   Put Lookout-Cameras-Java-Resource-Pack.zip in that folder.
+3. In Minecraft: Options, Resource Packs, turn on Lookout Cameras.
+4. Press Windows+R, paste %AppData%\.minecraft\saves, and press Enter.
+   Open the folder of the world you play, then open datapacks.
+   Put Lookout-Cameras-Java-Data-Pack.zip in that datapacks folder.
+5. If that world is already open, save and quit to the title screen.
+   Open the world again. Chat says "Lookout Cameras is on."
 
-Play:
-- Craft the items below, or (operators) run /function lookout:kit
-- Right-click a camera while looking at a block to place it.
-  Rename it in an anvil first if you want your own name.
-- Right-click the tablet. Click [View] to watch, [Lock] to make it
-  private, [X] to remove it.
-- Dome and night cameras let you look around. Night cameras add night vision.
-  Spy cameras stay aimed where you placed them.
-- [Exit] sends you back. [Next] and [Prev] switch cameras.
-- Punch a placed camera to pick it up.
+Copying a world to another computer brings the data pack with it.
+That computer still needs the resource pack installed and turned on,
+or the cameras show up as sticks.
 
 
-Bedrock Edition (1.21.100 or newer, including 26.x)
-----------------------------------------------------
-1. Double-click Lookout-Cameras-Bedrock.mcaddon so Minecraft imports it.
-2. Edit your world.
-   Behavior Packs: turn on Lookout Cameras.
-   Resource Packs: turn on Lookout Cameras Resources if it is not already on.
-3. Beta APIs / experiments are not required.
-
-Play:
-- Craft the items, or take them from the Equipment tab in Creative.
-- Use a camera while looking at a block. Name it, and choose private or public.
-- Use the tablet to view, rename, change privacy, add or remove players, or delete.
-- Sneak while watching to jump to the next camera you can see.
-- Punch a camera to pick it up.
-- Creative lock (in the tablet menu) lets survival players watch, but only
-  creative players can edit cameras. Turn that lock on or off from creative.
+Play
+----
+Craft the items below, or run /function lookout:kit if cheats are on.
+Right-click a camera while looking at a block to place it.
+Rename it in an anvil first if you want your own name.
+Right-click the tablet.
+[View] watches a camera. [Lock] makes it private. [Friend] lets a
+nearby player view a locked camera. [X] removes it. [Motion] shows
+who walked near a camera.
+While watching: [Turn left], [Turn right], and [Free Style Posing].
+[Free Style Posing] lets you aim with the mouse. [Lock pose] keeps it.
+[Exit] sends you back. A thermal camera makes living things glow.
 
 
 Recipes
 -------
-Dome camera:  4 iron, 4 redstone, 1 glass pane
-Night camera: 3 iron, 2 glass panes, 2 redstone, 1 golden carrot
-Spy camera:   4 iron nuggets, 1 redstone, 1 coal
-Tablet:       4 iron, 3 redstone, 1 glass pane, 1 book
+Dome camera:    4 iron, 4 redstone, 1 glass pane
+Night camera:   3 iron, 2 glass panes, 2 redstone, 1 golden carrot
+Spy camera:     4 iron nuggets, 1 redstone, 1 coal
+Block camera:   4 cobblestone, 4 redstone, 1 glass pane
+Plush camera:   5 white wool, 1 pink dye, 2 redstone
+Mob camera:     3 slimeballs, 2 redstone, 1 iron
+Thermal camera: 4 iron, 2 glass panes, 2 redstone, 1 magma cream
+Tablet:         4 iron, 3 redstone, 1 glass pane, 1 book
+
+
+Bedrock Edition
+---------------
+1. Double-click Lookout-Cameras-Bedrock.mcaddon so Minecraft imports it.
+2. Edit the world. Turn on the Lookout behavior pack and resource pack.
+The Bedrock file has the dome, night, spy, and tablet cameras.

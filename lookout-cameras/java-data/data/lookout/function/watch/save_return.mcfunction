@@ -8,5 +8,5 @@ scoreboard players set @s lookout.dim 0
 execute if entity @s[gamemode=creative] run scoreboard players set @s lookout.gm 1
 execute if entity @s[gamemode=adventure] run scoreboard players set @s lookout.gm 2
 execute if entity @s[gamemode=spectator] run scoreboard players set @s lookout.gm 3
-execute if entity @s[dimension=minecraft:the_nether] run scoreboard players set @s lookout.dim 1
-execute if entity @s[dimension=minecraft:the_end] run scoreboard players set @s lookout.dim 2
+execute if data entity @s {Dimension:"minecraft:the_nether"} run scoreboard players set @s lookout.dim 1
+execute if data entity @s {Dimension:"minecraft:the_end"} run scoreboard players set @s lookout.dim 2

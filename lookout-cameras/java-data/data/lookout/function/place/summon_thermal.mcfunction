@@ -1,0 +1,2 @@
+summon minecraft:item_display ~ ~ ~ {Tags:["lookout.display","lookout.new"],billboard:"fixed",brightness:{sky:12,block:12},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.1f,0f],scale:[0.62f,0.62f,0.62f]},item:{id:"minecraft:carrot_on_a_stick",count:1,components:{"minecraft:item_model":"lookout:thermal_camera"}}}
+summon minecraft:interaction ~ ~ ~ {Tags:["lookout.hit","lookout.new"],width:0.7f,height:0.7f,response:1b}

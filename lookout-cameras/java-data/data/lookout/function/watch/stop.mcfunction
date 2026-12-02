@@ -1,3 +1,7 @@
+execute if score @s lookout.pose matches 1 run function lookout:watch/pose_capture
+execute if score @s lookout.pose matches 1 run function lookout:watch/pose_save
+scoreboard players set @s lookout.pose 0
+title @s actionbar {"text":""}
 scoreboard players set @s lookout.watching 0
 execute if score @s lookout.type matches 2 run effect clear @s minecraft:night_vision
 execute if score @s lookout.gm matches 0 run gamemode survival @s
