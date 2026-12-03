@@ -1,0 +1,12 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "lookout:call_potato" },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "minecraft:potato" },
+      { "item": "minecraft:paper" }
+    ],
+    "result": { "item": "lookout:call_potato", "count": 1 }
+  }
+}

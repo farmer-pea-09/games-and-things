@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lookout:mushroom",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/lookout/pal/mushroom" },
+      "geometry": { "default": "geometry.lookout.mushroom" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

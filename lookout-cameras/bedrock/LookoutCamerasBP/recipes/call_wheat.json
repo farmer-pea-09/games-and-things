@@ -1,0 +1,12 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "lookout:call_wheat" },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "minecraft:wheat" },
+      { "item": "minecraft:paper" }
+    ],
+    "result": { "item": "lookout:call_wheat", "count": 1 }
+  }
+}

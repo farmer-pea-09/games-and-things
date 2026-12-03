@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lookout:raddish",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/lookout/pal/raddish" },
+      "geometry": { "default": "geometry.lookout.raddish" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

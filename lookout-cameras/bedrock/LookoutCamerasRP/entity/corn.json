@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lookout:corn",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/lookout/pal/corn" },
+      "geometry": { "default": "geometry.lookout.corn" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

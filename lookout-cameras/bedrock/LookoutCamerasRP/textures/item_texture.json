@@ -5,6 +5,19 @@
     "lookout_dome_camera": { "textures": "textures/lookout/dome_camera" },
     "lookout_night_camera": { "textures": "textures/lookout/night_camera" },
     "lookout_spy_camera": { "textures": "textures/lookout/spy_camera" },
-    "lookout_tablet": { "textures": "textures/lookout/tablet" }
+    "lookout_tablet": { "textures": "textures/lookout/tablet" },
+    "lookout_call_corn": { "textures": "textures/lookout/pal/corn" },
+    "lookout_call_carrot": { "textures": "textures/lookout/pal/carrot" },
+    "lookout_call_raddish": { "textures": "textures/lookout/pal/raddish" },
+    "lookout_call_potato": { "textures": "textures/lookout/pal/potato" },
+    "lookout_call_pea": { "textures": "textures/lookout/pal/pea" },
+    "lookout_call_wheat": { "textures": "textures/lookout/pal/wheat" },
+    "lookout_call_sunflower": { "textures": "textures/lookout/pal/sunflower" },
+    "lookout_call_mini_creeper": { "textures": "textures/lookout/pal/mini_creeper" },
+    "lookout_call_mushroom": { "textures": "textures/lookout/pal/mushroom" },
+    "lookout_call_wood_potato": { "textures": "textures/lookout/pal/wood_potato" },
+    "lookout_call_snowman": { "textures": "textures/lookout/pal/snowman" },
+    "lookout_call_sister": { "textures": "textures/lookout/pal/sister" },
+    "lookout_call_brother": { "textures": "textures/lookout/pal/brother" }
   }
 }

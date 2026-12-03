@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lookout:potato",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/lookout/pal/potato" },
+      "geometry": { "default": "geometry.lookout.potato" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

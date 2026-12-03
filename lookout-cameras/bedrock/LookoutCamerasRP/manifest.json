@@ -2,16 +2,16 @@
   "format_version": 2,
   "header": {
     "name": "Lookout Cameras Resources",
-    "description": "Models and icons for Lookout Cameras.",
+    "description": "Models and icons for Lookout Cameras, plant pals, and Woodlend walkers.",
     "uuid": "a91d4e72-3c58-4b06-8f17-0d2b6c9e1a43",
-    "version": [1, 0, 0],
+    "version": [1, 1, 0],
     "min_engine_version": [1, 21, 100]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "b22e5f83-4d69-4c17-9028-1e3c7d0f2b54",
-      "version": [1, 0, 0]
+      "version": [1, 1, 0]
     }
   ]
 }

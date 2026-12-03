@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "lookout:sister",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/lookout/pal/sister" },
+      "geometry": { "default": "geometry.lookout.sister" },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

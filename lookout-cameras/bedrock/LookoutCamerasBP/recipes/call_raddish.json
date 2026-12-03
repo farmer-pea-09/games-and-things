@@ -1,0 +1,12 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "lookout:call_raddish" },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "minecraft:beetroot" },
+      { "item": "minecraft:paper" }
+    ],
+    "result": { "item": "lookout:call_raddish", "count": 1 }
+  }
+}

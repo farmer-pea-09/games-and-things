@@ -1,0 +1,76 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.lookout.wheat",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+      {
+        "name": "root",
+        "pivot": [0, 0, 0]
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pivot": [0, 0, 0],
+        "cubes": [
+        {
+          "origin": [-1, 0, -1],
+          "size": [2, 32, 2],
+          "uv": {
+          "north": { "uv": [2, 12], "uv_size": [2, 33] },
+          "south": { "uv": [6, 12], "uv_size": [2, 33] },
+          "east": { "uv": [4, 12], "uv_size": [2, 33] },
+          "west": { "uv": [0, 12], "uv_size": [2, 33] },
+          "up": { "uv": [20, 10], "uv_size": [2, 2] },
+          "down": { "uv": [20, 12], "uv_size": [2, 2] }
+          }
+        },
+        {
+          "origin": [-5, 0, -2],
+          "size": [10, 12, 4],
+          "uv": {
+          "north": { "uv": [0, 0], "uv_size": [10, 12] },
+          "south": { "uv": [10, 0], "uv_size": [10, 12] },
+          "east": { "uv": [12, 12], "uv_size": [4, 12] },
+          "west": { "uv": [8, 12], "uv_size": [4, 12] },
+          "up": { "uv": [16, 12], "uv_size": [4, 10] },
+          "down": { "uv": [20, 0], "uv_size": [4, 10] }
+          }
+        },
+        {
+          "origin": [-6, 8, -1],
+          "size": [2, 2, 2],
+          "uv": {
+          "north": { "uv": [0, 0], "uv_size": [2, 2] },
+          "south": { "uv": [0, 0], "uv_size": [2, 2] },
+          "east": { "uv": [0, 0], "uv_size": [2, 2] },
+          "west": { "uv": [0, 0], "uv_size": [2, 2] },
+          "up": { "uv": [0, 0], "uv_size": [2, 2] },
+          "down": { "uv": [0, 0], "uv_size": [2, 2] }
+          }
+        },
+        {
+          "origin": [4, 8, -1],
+          "size": [2, 2, 2],
+          "uv": {
+          "north": { "uv": [0, 0], "uv_size": [2, 2] },
+          "south": { "uv": [0, 0], "uv_size": [2, 2] },
+          "east": { "uv": [0, 0], "uv_size": [2, 2] },
+          "west": { "uv": [0, 0], "uv_size": [2, 2] },
+          "up": { "uv": [0, 0], "uv_size": [2, 2] },
+          "down": { "uv": [0, 0], "uv_size": [2, 2] }
+          }
+        }
+        ]
+      }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "lookout:call_corn" },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "minecraft:wheat_seeds" },
+      { "item": "minecraft:paper" }
+    ],
+    "result": { "item": "lookout:call_corn", "count": 1 }
+  }
+}

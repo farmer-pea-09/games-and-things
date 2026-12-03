@@ -26,6 +26,36 @@ const DEFAULT_NAME = {
   night: "Night Camera",
   spy: "Spy Camera"
 };
+const PAL_OF = {
+  "lookout:call_corn": "lookout:corn",
+  "lookout:call_carrot": "lookout:carrot",
+  "lookout:call_raddish": "lookout:raddish",
+  "lookout:call_potato": "lookout:potato",
+  "lookout:call_pea": "lookout:pea",
+  "lookout:call_wheat": "lookout:wheat",
+  "lookout:call_sunflower": "lookout:sunflower",
+  "lookout:call_mini_creeper": "lookout:mini_creeper",
+  "lookout:call_mushroom": "lookout:mushroom",
+  "lookout:call_wood_potato": "lookout:wood_potato",
+  "lookout:call_snowman": "lookout:snowman",
+  "lookout:call_sister": "lookout:sister",
+  "lookout:call_brother": "lookout:brother"
+};
+const PAL_NAME = {
+  "lookout:corn": "Corn",
+  "lookout:carrot": "My Carrot Guy",
+  "lookout:raddish": "Raddish",
+  "lookout:potato": "Potato",
+  "lookout:pea": "Pea",
+  "lookout:wheat": "Wheat",
+  "lookout:sunflower": "Sunflower",
+  "lookout:mini_creeper": "Mini Creeper",
+  "lookout:mushroom": "Mushroom Guy",
+  "lookout:wood_potato": "Woodlend Potato",
+  "lookout:snowman": "SnowMan",
+  "lookout:sister": "Sister Elf",
+  "lookout:brother": "Brother Elf"
+};
 
 const lastUse = new Map();
 const sneakWas = new Map();
@@ -113,6 +143,125 @@ function consumeHeld(player) {
     inv.setItem(slot, item);
   } else {
     inv.setItem(slot, undefined);
+  }
+}
+
+function flatDistance(a, b) {
+  const dx = a.x - b.x;
+  const dz = a.z - b.z;
+  return Math.sqrt(dx * dx + dz * dz);
+}
+
+function ownedPals(player, entityId) {
+  const found = [];
+  let dim;
+  try {
+    dim = player.dimension;
+  } catch (e) {
+    return found;
+  }
+  let list;
+  try {
+    list = dim.getEntities({ families: ["lookout_pal"] });
+  } catch (e) {
+    return found;
+  }
+  for (const pal of list) {
+    if (!pal.isValid) continue;
+    if (entityId && pal.typeId !== entityId) continue;
+    if (pal.getDynamicProperty("lookout:owner") !== player.id) continue;
+    found.push(pal);
+  }
+  return found;
+}
+
+function summonPal(player, itemId) {
+  const entityId = PAL_OF[itemId];
+  const name = PAL_NAME[entityId];
+  if (ownedPals(player).length >= 12) {
+    player.sendMessage("§cYou already have 12 pals out.");
+    return;
+  }
+  const view = player.getViewDirection();
+  const loc = player.location;
+  const spot = { x: loc.x + view.x * 2, y: loc.y, z: loc.z + view.z * 2 };
+  let pal;
+  try {
+    pal = player.dimension.spawnEntity(entityId, spot);
+  } catch (e) {
+    try {
+      pal = player.dimension.spawnEntity(entityId, loc);
+    } catch (err) {
+      player.sendMessage("§cThat pal could not show up here.");
+      return;
+    }
+  }
+  try { pal.nameTag = name; } catch (e) {}
+  try { pal.setDynamicProperty("lookout:owner", player.id); } catch (e) {}
+  try { pal.setDynamicProperty("lookout:item", itemId); } catch (e) {}
+  try {
+    const tame = pal.getComponent("minecraft:tameable");
+    if (tame) tame.tame(player);
+  } catch (e) {}
+  try { pal.triggerEvent("lookout:follow"); } catch (e) {}
+  try { pal.setRotation({ x: 0, y: player.getRotation().y }); } catch (e) {}
+  consumeHeld(player);
+  player.sendMessage(`§a${name} is here. §7Sneak and use this again to send one home.`);
+}
+
+function sendPalHome(player, itemId) {
+  const entityId = PAL_OF[itemId];
+  const pals = ownedPals(player, entityId);
+  if (!pals.length) {
+    player.sendMessage("§7None of those are out.");
+    return;
+  }
+  let nearest = pals[0];
+  let best = flatDistance(nearest.location, player.location);
+  for (const pal of pals) {
+    const dist = flatDistance(pal.location, player.location);
+    if (dist < best) {
+      best = dist;
+      nearest = pal;
+    }
+  }
+  const name = nearest.nameTag || PAL_NAME[entityId];
+  try { nearest.remove(); } catch (e) {}
+  player.sendMessage(`§7${name} went home.`);
+}
+
+function walkPals() {
+  for (const player of world.getPlayers()) {
+    if (!player.isValid) continue;
+    let pals;
+    try {
+      pals = player.dimension.getEntities({ families: ["lookout_pal"] });
+    } catch (e) {
+      continue;
+    }
+    for (const pal of pals) {
+      if (!pal.isValid) continue;
+      if (pal.getDynamicProperty("lookout:owner") !== player.id) continue;
+      const dist = flatDistance(pal.location, player.location);
+      const dy = Math.abs(pal.location.y - player.location.y);
+      if (dist > 20 || dy > 6) {
+        const dir = player.getViewDirection();
+        try {
+          pal.teleport({
+            x: player.location.x - dir.x * 1.5,
+            y: player.location.y,
+            z: player.location.z - dir.z * 1.5
+          });
+        } catch (e) {}
+        continue;
+      }
+      if (dist > 3) {
+        try {
+          const nav = pal.getComponent("minecraft:navigation");
+          if (nav && nav.walk) nav.walk(player.location, 1.15);
+        } catch (e) {}
+      }
+    }
   }
 }
 
@@ -569,6 +718,13 @@ function onUse(event) {
     system.run(() => openTablet(player));
     return;
   }
+  if (PAL_OF[id]) {
+    system.run(() => {
+      if (player.isSneaking) sendPalHome(player, id);
+      else summonPal(player, id);
+    });
+    return;
+  }
   if (ITEM_TO_RIG[id]) system.run(() => placeCamera(player, id));
 }
 
@@ -587,6 +743,10 @@ world.afterEvents.entityDie.subscribe((event) => {
   const breaker = event.damageSource ? event.damageSource.damagingEntity : undefined;
   system.run(() => onCameraGone(dead, breaker));
 });
+
+system.runInterval(() => {
+  try { walkPals(); } catch (e) {}
+}, 10);
 
 system.runInterval(() => {
   const cams = loadCams();
@@ -620,6 +780,6 @@ world.afterEvents.playerSpawn.subscribe((event) => {
     if (!event.player.isValid) return;
     if (event.player.getDynamicProperty("lookout:welcomed")) return;
     event.player.setDynamicProperty("lookout:welcomed", true);
-    event.player.sendMessage("§bLookout Cameras§7: craft a dome, night, or spy camera and a tablet. The tablet names cameras and opens their feeds.");
+    event.player.sendMessage("§bLookout Cameras§7: craft a dome, night, or spy camera and a tablet. Craft a caller with paper to bring a plant pal or a Woodlend walker. Sneak and use the caller to send one home.");
   }, 40);
 });
