@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "soil": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "blocks": "minecraft:farmland"
+      }
+    }
+  },
+  "rewards": {
+    "function": "lookout:news/react_crop"
+  }
+}

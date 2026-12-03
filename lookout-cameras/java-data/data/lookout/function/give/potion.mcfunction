@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:item_model="lookout:show_potion",minecraft:item_name={text:"Show Potion",italic:false,color:"light_purple"},minecraft:custom_data={lookout:{id:"potion"}}]

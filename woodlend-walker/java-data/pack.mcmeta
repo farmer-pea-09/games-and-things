@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Woodlend Walker - a hostile wolf that eats mushrooms",
+    "min_format": [94, 1],
+    "max_format": [256, 0]
+  }
+}

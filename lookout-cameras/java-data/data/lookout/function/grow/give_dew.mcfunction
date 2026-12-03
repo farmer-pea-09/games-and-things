@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:item_model="minecraft:carrot",minecraft:item_name={text:"Carrot Seed",italic:false,color:"gold"},minecraft:lore=[{text:"Plant it, then water it three times.",italic:false,color:"gray"}],minecraft:custom_data={lookout:{id:"dew_seed"}}]

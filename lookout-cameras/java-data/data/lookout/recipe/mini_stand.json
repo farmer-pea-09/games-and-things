@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": [" N ", " A ", " N "],
+  "key": {"N": "minecraft:iron_nugget", "A": "minecraft:armor_stand"},
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:mini_stand",
+      "minecraft:item_name": {"text": "Mini Stand", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "stand"}}
+    }
+  }
+}

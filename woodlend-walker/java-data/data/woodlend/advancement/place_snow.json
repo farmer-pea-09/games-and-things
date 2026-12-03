@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "block": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:snow_block"
+        }
+      }
+    },
+    "layer": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:snow"
+        }
+      }
+    }
+  },
+  "requirements": [["block", "layer"]],
+  "rewards": {
+    "function": "woodlend:placed_snow"
+  }
+}

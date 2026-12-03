@@ -6,4 +6,24 @@ function lookout:give/block
 function lookout:give/plush
 function lookout:give/mob
 function lookout:give/thermal
-tellraw @s {"text":"Lookout kit given.","color":"aqua"}
+function lookout:give/pass
+function lookout:give/lock
+function lookout:give/monitor
+function lookout:give/beam
+function lookout:give/signal
+function lookout:give/sentry
+function lookout:give/drone
+function lookout:give/turret
+function lookout:give/remote
+function lookout:give/plate
+function lookout:give/news
+function lookout:tame/give
+function lookout:give/pot
+function lookout:give/potion
+function lookout:give/trophy
+function lookout:give/stand
+function lookout:give/snack
+function lookout:give/frame
+function lookout:give/candle
+function lookout:give/cushion
+tellraw @s [{"text":"Lookout kit given. ","color":"aqua"},{"text":"Place the gear yourself.","color":"white"}]

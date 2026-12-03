@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["R", "I", "I"],
+  "key": {
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:beam_post",
+      "minecraft:item_name": {"text": "Beam Post", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "beam"}},
+      "minecraft:lore": [
+        {"text": "Place two within 16 blocks.", "color": "gray", "italic": false},
+        {"text": "A crossed beam trips your signal boxes.", "color": "dark_gray", "italic": false}
+      ]
+    }
+  }
+}

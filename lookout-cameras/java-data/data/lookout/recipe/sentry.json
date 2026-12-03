@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["IDI", "RBR", "III"],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "D": "minecraft:dispenser",
+    "R": "minecraft:redstone",
+    "B": "minecraft:bow"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:sentry",
+      "minecraft:item_name": {"text": "Sentry", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "sentry"}},
+      "minecraft:lore": [
+        {"text": "Shoots one arrow at a hostile when your beam is tripped.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

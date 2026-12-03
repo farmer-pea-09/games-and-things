@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["IAI", "RGR", "I I"],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "A": "minecraft:amethyst_shard",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:hover_drone",
+      "minecraft:item_name": {"text": "Hover Drone", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "drone"}},
+      "minecraft:lore": [
+        {"text": "Flies to a tripped beam and makes hostiles glow.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

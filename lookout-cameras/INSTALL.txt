@@ -9,7 +9,7 @@ The data pack makes placing, watching, turning, and the tablet work.
 Installing it on one computer does not install it on another.
 
 
-Java Edition (26.2, 26.3, or 26.4)
+Java Edition (26.2, 26.3, or 26.4 Pre-Release 3)
 ----------------------------------
 1. Leave both zip files zipped. Do not unzip them.
 2. Press Windows+R, paste %AppData%\.minecraft\resourcepacks, and press Enter.
@@ -53,6 +53,64 @@ Plush camera:   5 white wool, 1 pink dye, 2 redstone
 Mob camera:     3 slimeballs, 2 redstone, 1 iron
 Thermal camera: 4 iron, 2 glass panes, 2 redstone, 1 magma cream
 Tablet:         4 iron, 3 redstone, 1 glass pane, 1 book
+Pass card:      6 paper, 2 iron, 1 redstone
+Door lock:      4 iron, 1 redstone
+Wall monitor:   3 glass panes, 2 redstone, 1 book, 3 iron
+Beam post:      1 redstone, 2 iron
+Signal box:     4 redstone, 4 iron, 1 amethyst shard
+Sentry:         1 dispenser, 1 bow, 2 redstone, 5 iron
+Hover drone:    4 iron, 1 amethyst shard, 2 redstone, 1 glass pane
+Aim turret:     1 copper ingot, 1 dispenser, 2 redstone, 5 iron
+Aim remote:     1 amethyst shard, 2 iron, 1 redstone
+Stun plate:     2 redstone, 1 amethyst shard, 3 iron
+Town sheet:     2 paper, 1 emerald
+
+Security
+--------
+These tools are original. Place a door lock in an empty block beside an
+iron door, then use a pass card. Sneak and use the pass card to open a
+stone, plank, bookshelf, or brick block directly behind the lock.
+Use a wall monitor to watch your nearest camera.
+Place two beam posts within 16 blocks. You can walk through your own
+beam. Anyone else, or a hostile mob, trips it. Your signal boxes become
+redstone for a moment, and your sentries shoot one arrow at a hostile.
+A hover drone flies to that beam and makes nearby hostiles glow.
+Use an aim remote to fire your nearest aim turret at the mob you are
+looking at. A stun plate slows hostiles that step on it. You can walk
+across your own plate.
+Stand near villagers and they talk in chat, with the words over their
+head. Drop bread for them, and build a new house (a bed beside a door)
+near the town. Do both and the town loves you. Hitting one makes the
+town wary. Defeating a monster near them makes them glad. Use a town
+sheet to hear a line and see how the town feels.
+A mayor settles in every village you spawn in or find. He lives in a
+grand house nearby. Walk up to him and he talks.
+Sneak and use shears on a villager to take their nose. You can wear it.
+Drop it by that villager to put it back.
+An orphanage appears near each village. Talk to the caretaker and click
+Adopt a child. The child follows you until they grow up, then builds a
+house beside yours.
+A jail appears near each village. You get handcuffs. Sneak and use them
+on a villager and they walk behind you. Lead them into the jail. They
+stay in the cell until you press the Release button on the side.
+Plant a corn, carrot, or raddish seed on open ground. Use the watering
+can on it three times. It grows into a small pet that stays near you.
+Corn makes you tougher, My Carrot Guy helps you jump, and Raddish
+makes you quicker. The corn seed grows through wheat crops. The carrot
+seed grows through carrot crops. The raddish seed grows through beetroot crops.
+A corn, carrot, or raddish will eat one torchflower. After that they
+stay with you like a cat.
+Craft a pet collar from leather and string. It is a different pet
+from the plant pets. Put a dye in your off hand and use the collar
+to color it. Use the collar on a cow, wolf, zombie horse, creeper,
+ravager, or most other mobs. The collar is used up. They follow you.
+Hostile pals defend you and will not turn on you. Sneak and use a
+collar on your pal to make them wait. Craft a name tag from paper
+and an iron nugget. The name stays on them.
+Villagers near you comment on what you do. They notice a door, a
+lever, a placed block, a broken block, crops under your feet, a
+trade, a baby, an egg, rain, fire, a zombie, a fall, and a blast.
+They use their own words. They will not repeat if they just spoke.
 
 
 Bedrock Edition

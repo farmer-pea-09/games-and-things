@@ -6,5 +6,16 @@ recipe give @s lookout:block_camera
 recipe give @s lookout:plush_camera
 recipe give @s lookout:mob_camera
 recipe give @s lookout:thermal_camera
+recipe give @s lookout:pass_card
+recipe give @s lookout:door_lock
+recipe give @s lookout:wall_monitor
+recipe give @s lookout:beam_post
+recipe give @s lookout:signal_box
+recipe give @s lookout:sentry
+recipe give @s lookout:hover_drone
+recipe give @s lookout:aim_turret
+recipe give @s lookout:aim_remote
+recipe give @s lookout:stun_plate
+recipe give @s lookout:town_sheet
 tag @s add lookout.ready
-tellraw @s [{"text":"Lookout Cameras","bold":true,"color":"aqua"},{"text":" is on. Craft a dome, night, spy, block, plush, mob, or thermal camera, and a tablet. Rename a camera in an anvil before you place it. Operators can run /function lookout:kit.","color":"gray"}]
+tellraw @s [{"text":"Lookout Cameras","bold":true,"color":"aqua"},{"text":" is on. Craft cameras, a tablet, locks, beams, a hover drone, an aim turret, and a stun plate. Operators can run /function lookout:kit.","color":"gray"}]

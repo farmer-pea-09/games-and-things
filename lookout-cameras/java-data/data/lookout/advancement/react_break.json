@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "break": {
+      "trigger": "minecraft:item_durability_changed"
+    }
+  },
+  "rewards": {
+    "function": "lookout:news/react_break"
+  }
+}

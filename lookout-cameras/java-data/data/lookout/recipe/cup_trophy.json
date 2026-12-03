@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["G G", " I ", "III"],
+  "key": {"G": "minecraft:gold_ingot", "I": "minecraft:iron_ingot"},
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:cup_trophy",
+      "minecraft:item_name": {"text": "Cup Trophy", "color": "gold", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "trophy"}}
+    }
+  }
+}

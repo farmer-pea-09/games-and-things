@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "deal": {
+      "trigger": "minecraft:villager_trade"
+    }
+  },
+  "rewards": {
+    "function": "lookout:news/react_trade"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "lookout",
+  "ingredients": ["minecraft:wheat_seeds", "minecraft:beetroot"],
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "minecraft:beetroot",
+      "minecraft:item_name": {"text": "Raddish Seed", "color": "red", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "puff_seed"}},
+      "minecraft:lore": [{"text": "Plant it, then water it three times.", "color": "gray", "italic": false}]
+    }
+  }
+}

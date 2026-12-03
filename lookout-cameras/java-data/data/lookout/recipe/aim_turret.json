@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["ICI", "RDR", "III"],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "D": "minecraft:dispenser"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:aim_turret",
+      "minecraft:item_name": {"text": "Aim Turret", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "turret"}},
+      "minecraft:lore": [
+        {"text": "Use an aim remote to fire it where you look.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

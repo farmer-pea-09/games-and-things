@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "lookout",
+  "ingredients": ["minecraft:bucket", "minecraft:iron_ingot"],
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "minecraft:water_bucket",
+      "minecraft:item_name": {"text": "Watering Can", "color": "aqua", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "can"}},
+      "minecraft:lore": [{"text": "Use it on a planted seed.", "color": "gray", "italic": false}]
+    }
+  }
+}

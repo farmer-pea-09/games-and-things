@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": [" G ", " B ", " G "],
+  "key": {"G": "minecraft:glow_berries", "B": "minecraft:glass_bottle"},
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:show_potion",
+      "minecraft:item_name": {"text": "Show Potion", "color": "light_purple", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "potion"}}
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "lookout",
+  "ingredients": ["minecraft:wheat_seeds", "minecraft:potato"],
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:potato",
+      "minecraft:item_name": {"text": "Potato Seed", "color": "gold", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "tater_seed"}},
+      "minecraft:lore": [{"text": "Plant it, then water it three times.", "color": "gray", "italic": false}]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "crop": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:potatoes"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "woodlend:placed_potato"
+  }
+}

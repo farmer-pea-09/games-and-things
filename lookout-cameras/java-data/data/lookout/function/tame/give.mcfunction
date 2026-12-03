@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:item_model="minecraft:lead",minecraft:item_name={text:"Pet Collar",italic:false,color:"gold"},minecraft:lore=[{text:"Use it on a mob. Dye in your off hand colors it.",italic:false,color:"gray"}],minecraft:custom_data={lookout:{id:"collar",dye:0}}]

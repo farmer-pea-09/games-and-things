@@ -1,0 +1,2 @@
+summon minecraft:item_display ~ ~ ~ {Tags:["lookout.gadget","lookout.plate","lookout.new"],billboard:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0.02f,0f],scale:[0.9f,0.9f,0.9f]},item:{id:"minecraft:carrot_on_a_stick",count:1,components:{"minecraft:item_model":"lookout:stun_plate","minecraft:custom_data":{owner:[I;0,0,0,0]}}}}
+summon minecraft:interaction ~ ~ ~ {Tags:["lookout.gadget","lookout.sechit","lookout.new"],width:0.9f,height:0.3f,response:1b}

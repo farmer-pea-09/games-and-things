@@ -1,4 +1,4 @@
-tellraw @s [{"text":"\n"},{"text":"Lookout","bold":true,"color":"aqua"},{"text":"  "},{"text":"[Public]","color":"green","click_event":{"action":"run_command","command":"/trigger lookout.menu set 1"}},{"text":"  "},{"text":"[Mine]","color":"gold","click_event":{"action":"run_command","command":"/trigger lookout.menu set 2"}},{"text":"  "},{"text":"[ Motion ]","color":"light_purple","click_event":{"action":"run_command","command":"/trigger lookout.menu set 11"}},{"text":"  "},{"text":"[Exit view]","color":"red","click_event":{"action":"run_command","command":"/trigger lookout.menu set 9"}}]
+function lookout:tablet/bar
 scoreboard players set #match lookout.var 0
 scoreboard players set #printed lookout.var 0
 data modify storage lookout:tmp list set from storage lookout:data cameras

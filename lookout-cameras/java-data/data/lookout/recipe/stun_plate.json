@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["RAR", "III"],
+  "key": {
+    "R": "minecraft:redstone",
+    "A": "minecraft:amethyst_shard",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:stun_plate",
+      "minecraft:item_name": {"text": "Stun Plate", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "plate"}},
+      "minecraft:lore": [
+        {"text": "Slows hostiles that step on it.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

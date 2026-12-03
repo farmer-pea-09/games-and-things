@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "boom": {
+      "trigger": "minecraft:fall_after_explosion"
+    }
+  },
+  "rewards": {
+    "function": "lookout:news/react_boom"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["SGS", "L L", "SSS"],
+  "key": {"S": "minecraft:stick", "G": "minecraft:glass_pane", "L": "minecraft:leather"},
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:photo_frame",
+      "minecraft:item_name": {"text": "Photo Frame", "color": "aqua", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "frame"}}
+    }
+  }
+}

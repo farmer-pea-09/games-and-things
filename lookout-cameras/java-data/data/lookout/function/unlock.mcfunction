@@ -2,4 +2,15 @@ recipe give @s lookout:block_camera
 recipe give @s lookout:plush_camera
 recipe give @s lookout:mob_camera
 recipe give @s lookout:thermal_camera
+recipe give @s lookout:pass_card
+recipe give @s lookout:door_lock
+recipe give @s lookout:wall_monitor
+recipe give @s lookout:beam_post
+recipe give @s lookout:signal_box
+recipe give @s lookout:sentry
+recipe give @s lookout:hover_drone
+recipe give @s lookout:aim_turret
+recipe give @s lookout:aim_remote
+recipe give @s lookout:stun_plate
+recipe give @s lookout:town_sheet
 tag @s add lookout.cams2

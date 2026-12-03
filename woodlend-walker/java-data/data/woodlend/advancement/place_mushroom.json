@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "red": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:red_mushroom"
+        }
+      }
+    },
+    "brown": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:brown_mushroom"
+        }
+      }
+    }
+  },
+  "requirements": [["red", "brown"]],
+  "rewards": {
+    "function": "woodlend:placed"
+  }
+}

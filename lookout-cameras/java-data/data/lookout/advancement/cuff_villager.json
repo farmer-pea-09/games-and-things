@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "cuff": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:villager"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "lookout:jail/cuff_click"
+  }
+}

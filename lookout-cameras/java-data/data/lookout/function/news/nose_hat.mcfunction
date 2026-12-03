@@ -1,0 +1,5 @@
+execute if items entity @s armor.head *[minecraft:custom_data~{lookout:{id:"nose"}}] on passengers if entity @s[type=minecraft:item_display,tag=lookout.nosehat] run return 0
+execute if items entity @s armor.head *[minecraft:custom_data~{lookout:{id:"nose"}}] run summon minecraft:item_display ~ ~ ~ {Tags:["lookout.nosehat","lookout.fresh"],billboard:"fixed",item_display:"fixed",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,1.62f,0.28f],scale:[0.55f,0.55f,0.55f]},item:{id:"minecraft:carrot_on_a_stick",count:1,components:{"minecraft:item_model":"lookout:villager_nose"}}}
+execute if items entity @s armor.head *[minecraft:custom_data~{lookout:{id:"nose"}}] run ride @n[type=minecraft:item_display,tag=lookout.fresh] mount @s
+execute if items entity @s armor.head *[minecraft:custom_data~{lookout:{id:"nose"}}] run tag @n[type=minecraft:item_display,tag=lookout.fresh] remove lookout.fresh
+execute unless items entity @s armor.head *[minecraft:custom_data~{lookout:{id:"nose"}}] on passengers run kill @s[type=minecraft:item_display,tag=lookout.nosehat]

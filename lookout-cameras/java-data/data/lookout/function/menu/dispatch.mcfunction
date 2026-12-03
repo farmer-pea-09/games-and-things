@@ -11,6 +11,7 @@ execute if score @s lookout.sel matches 8 run function lookout:watch/turn_right
 execute if score @s lookout.sel matches 9 run function lookout:watch/exit
 execute if score @s lookout.sel matches 10 run function lookout:watch/pose_toggle
 execute if score @s lookout.sel matches 11 run function lookout:motion/show
+execute if score @s lookout.sel matches 12 run function lookout:grow/release
 execute if score @s lookout.sel matches 1000000..1999999 run function lookout:watch/from_sel
 execute if score @s lookout.sel matches 2000000..2999999 run function lookout:remove/from_sel
 execute if score @s lookout.sel matches 3000000..3999999 run function lookout:menu/toggle_from_sel

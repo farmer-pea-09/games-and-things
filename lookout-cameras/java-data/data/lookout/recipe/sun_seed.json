@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "lookout",
+  "ingredients": ["minecraft:wheat_seeds", "minecraft:sunflower"],
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:sunflower",
+      "minecraft:item_name": {"text": "Sunflower Seed", "color": "yellow", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "sun_seed"}},
+      "minecraft:lore": [{"text": "Plant it, then water it three times.", "color": "gray", "italic": false}]
+    }
+  }
+}

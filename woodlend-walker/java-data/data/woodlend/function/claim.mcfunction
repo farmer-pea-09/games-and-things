@@ -1,0 +1,5 @@
+scoreboard players set #claimed woodlend.var 1
+execute if score #food woodlend.var matches 0 as @e[type=minecraft:wolf,tag=woodlend,tag=!woodlend.potato,tag=!woodlend.snow,tag=!woodlend.elf,tag=!woodlend.eating,tag=!woodlend.calm,distance=..15,sort=nearest,limit=1] unless entity @e[type=minecraft:marker,tag=woodlend.food,distance=..1] run function woodlend:begin_eat
+execute if score #food woodlend.var matches 1 as @e[type=minecraft:wolf,tag=woodlend.potato,tag=!woodlend.eating,tag=!woodlend.calm,distance=..15,sort=nearest,limit=1] unless entity @e[type=minecraft:marker,tag=woodlend.food,distance=..1] run function woodlend:begin_eat
+execute if score #food woodlend.var matches 2 as @e[type=minecraft:wolf,tag=woodlend.snow,tag=!woodlend.eating,tag=!woodlend.calm,distance=..15,sort=nearest,limit=1] unless entity @e[type=minecraft:marker,tag=woodlend.food,distance=..1] run function woodlend:begin_eat
+execute if score #food woodlend.var matches 3 as @e[type=minecraft:wolf,tag=woodlend.elf,tag=!woodlend.eating,tag=!woodlend.calm,distance=..15,sort=nearest,limit=1] unless entity @e[type=minecraft:marker,tag=woodlend.food,distance=..1] run function woodlend:begin_eat

@@ -1,0 +1,10 @@
+{
+  "potato": {
+    "sounds": [
+      {
+        "name": "lookout:potato",
+        "stream": true
+      }
+    ]
+  }
+}

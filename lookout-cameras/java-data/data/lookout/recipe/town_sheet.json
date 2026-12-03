@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["P", "E", "P"],
+  "key": {
+    "P": "minecraft:paper",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:town_sheet",
+      "minecraft:item_name": {"text": "Town Sheet", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "news"}},
+      "minecraft:lore": [
+        {"text": "Use it near villagers to hear the town.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+give @a[tag=lookout.snipper,limit=1] minecraft:carrot_on_a_stick[minecraft:item_model="lookout:villager_nose",minecraft:item_name={text:"Villager Nose",italic:false,color:"white"},minecraft:lore=[{text:"Wear it, or drop it by the villager who lost it.",italic:false,color:"gray"}],minecraft:custom_data={lookout:{id:"nose"}},minecraft:equippable={slot:"head"}]

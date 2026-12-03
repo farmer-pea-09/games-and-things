@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:item_model="minecraft:iron_chain",minecraft:item_name={text:"Handcuffs",italic:false,color:"white"},minecraft:lore=[{text:"Sneak-use on a villager to arrest them.",italic:false,color:"gray"}],minecraft:custom_data={lookout:{id:"cuffs"}}]

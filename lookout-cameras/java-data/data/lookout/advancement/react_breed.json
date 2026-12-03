@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "born": {
+      "trigger": "minecraft:bred_animals"
+    }
+  },
+  "rewards": {
+    "function": "lookout:news/react_breed"
+  }
+}

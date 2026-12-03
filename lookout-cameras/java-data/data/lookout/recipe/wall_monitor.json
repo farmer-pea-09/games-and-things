@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["GGG", "RBR", "III"],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "B": "minecraft:book",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:wall_monitor",
+      "minecraft:item_name": {"text": "Wall Monitor", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "monitor"}},
+      "minecraft:lore": [
+        {"text": "Use it to watch your nearest camera.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:item_model="minecraft:water_bucket",minecraft:item_name={text:"Watering Can",italic:false,color:"aqua"},minecraft:lore=[{text:"Use it on a planted seed.",italic:false,color:"gray"}],minecraft:custom_data={lookout:{id:"can"}}]

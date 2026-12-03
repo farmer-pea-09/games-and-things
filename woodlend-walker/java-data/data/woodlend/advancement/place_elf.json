@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "cake": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:cake"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "woodlend:placed_elf"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["I I", "I I"],
+  "key": {
+    "I": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "minecraft:iron_chain",
+      "minecraft:item_name": {"text": "Handcuffs", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "cuffs"}},
+      "minecraft:lore": [
+        {"text": "Sneak-use on a villager to arrest them.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": ["RIR", "IAI", "RIR"],
+  "key": {
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:signal_box",
+      "minecraft:item_name": {"text": "Signal Box", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "signal"}},
+      "minecraft:lore": [
+        {"text": "Turns into redstone for a moment when your beam is tripped.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "lookout",
+  "pattern": [" A ", "IRI"],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "minecraft:carrot_on_a_stick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "lookout:aim_remote",
+      "minecraft:item_name": {"text": "Aim Remote", "color": "white", "italic": false},
+      "minecraft:custom_data": {"lookout": {"id": "remote"}},
+      "minecraft:lore": [
+        {"text": "Fires your nearest aim turret at what you are looking at.", "color": "gray", "italic": false}
+      ]
+    }
+  }
+}
