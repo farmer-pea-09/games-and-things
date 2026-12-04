@@ -333,7 +333,7 @@ $cubeJson
   $boneParts += @"
       {
         "name": "root",
-        "pivot": [0, 0, 0]
+        "pivot": [0, 0, 0]$(if ($pal.rootYaw) { ",`n        `"rotation`": [0, $(JNum $pal.rootYaw), 0]" } else { "" })
       }
 "@
   if ($body.Count) {
@@ -486,7 +486,7 @@ $pals = @(
   @{ id = "mushroom"; name = "Mushroom Guy"; front = "east"; scale = 1.75; craft = "minecraft:red_mushroom"; model = (Join-Path $woodModel "walker.json") },
   @{ id = "wood_potato"; name = "Woodlend Potato"; front = "west"; scale = 1.75; craft = "minecraft:baked_potato"; model = (Join-Path $woodModel "potato.json") },
   @{ id = "snowman"; name = "SnowMan"; front = "west"; scale = 1.75; craft = "minecraft:snowball"; model = (Join-Path $woodModel "snowman.json") },
-  @{ id = "sister"; name = "Sister Elf"; front = "east"; scale = 1.75; craft = "minecraft:emerald"; model = (Join-Path $woodModel "elf.json") },
+  @{ id = "sister"; name = "Sister Elf"; front = "north"; rootYaw = -90; scale = 1.75; craft = "minecraft:emerald"; model = (Join-Path $woodModel "elf.json") },
   @{ id = "brother"; name = "Brother Elf"; front = "west"; scale = 1.75; craft = "minecraft:amethyst_shard"; model = (Join-Path $woodModel "brother.json") }
 )
 

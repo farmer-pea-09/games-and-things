@@ -5,7 +5,8 @@ execute if entity @e[type=minecraft:wolf,tag=woodlend.link,limit=1] run scoreboa
 execute unless entity @e[type=minecraft:wolf,tag=woodlend.link,limit=1] run return run kill @s
 execute if data entity @s {item:{components:{"minecraft:item_model":"woodlend:potato"}}} at @n[type=minecraft:wolf,tag=woodlend.link] rotated ~90 0 run tp @s ~ ~0.5 ~ ~ ~
 execute if data entity @s {item:{components:{"minecraft:item_model":"woodlend:snowman"}}} at @n[type=minecraft:wolf,tag=woodlend.link] rotated ~90 0 run tp @s ~ ~0.5 ~ ~ ~
-execute if data entity @s {item:{components:{"minecraft:item_model":"woodlend:elf"}}} at @n[type=minecraft:wolf,tag=woodlend.link] rotated ~-90 0 run tp @s ~ ~0.5 ~ ~ ~
+execute if entity @s[tag=woodlend.sister] at @n[type=minecraft:wolf,tag=woodlend.link] rotated ~90 0 run tp @s ~ ~0.5 ~ ~ ~
+execute if data entity @s {item:{components:{"minecraft:item_model":"woodlend:elf"}}} at @n[type=minecraft:wolf,tag=woodlend.link] rotated ~90 0 run tp @s ~ ~0.5 ~ ~ ~
 execute if data entity @s {item:{components:{"minecraft:item_model":"woodlend:brother"}}} at @n[type=minecraft:wolf,tag=woodlend.link] rotated ~90 0 run tp @s ~ ~0.5 ~ ~ ~
 execute unless data entity @s {item:{components:{"minecraft:item_model":"woodlend:potato"}}} unless data entity @s {item:{components:{"minecraft:item_model":"woodlend:snowman"}}} unless data entity @s {item:{components:{"minecraft:item_model":"woodlend:elf"}}} unless data entity @s {item:{components:{"minecraft:item_model":"woodlend:brother"}}} at @n[type=minecraft:wolf,tag=woodlend.link] rotated ~-90 0 run tp @s ~ ~0.5 ~ ~ ~
 tag @e[type=minecraft:wolf,tag=woodlend.link] remove woodlend.link
