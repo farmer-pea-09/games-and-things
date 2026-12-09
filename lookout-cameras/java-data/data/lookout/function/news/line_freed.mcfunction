@@ -1,0 +1,25 @@
+scoreboard players set #pool lookout.var 20
+function lookout:news/pick
+execute if score #pick lookout.var matches 0 run data modify storage lookout:news msg set value "Thanks. My bread will not be burnt!"
+execute if score #pick lookout.var matches 1 run data modify storage lookout:news msg set value "Thank you. I am going home."
+execute if score #pick lookout.var matches 2 run data modify storage lookout:news msg set value "The door is open. I am leaving."
+execute if score #pick lookout.var matches 3 run data modify storage lookout:news msg set value "Fresh air. Finally."
+execute if score #pick lookout.var matches 4 run data modify storage lookout:news msg set value "My cat is still by the door."
+execute if score #pick lookout.var matches 5 run data modify storage lookout:news msg set value "I need to put that lantern out."
+execute if score #pick lookout.var matches 6 run data modify storage lookout:news msg set value "The stall can open again."
+execute if score #pick lookout.var matches 7 run data modify storage lookout:news msg set value "Tell the mayor I am out."
+execute if score #pick lookout.var matches 8 run data modify storage lookout:news msg set value "I did not touch that chicken."
+execute if score #pick lookout.var matches 9 run data modify storage lookout:news msg set value "The bars are behind me now."
+execute if score #pick lookout.var matches 10 run data modify storage lookout:news msg set value "I can hear the bell properly."
+execute if score #pick lookout.var matches 11 run data modify storage lookout:news msg set value "My shop opens again today."
+execute if score #pick lookout.var matches 12 run data modify storage lookout:news msg set value "The well still needs me."
+execute if score #pick lookout.var matches 13 run data modify storage lookout:news msg set value "I still have my emeralds."
+execute if score #pick lookout.var matches 14 run data modify storage lookout:news msg set value "I was only walking home. Now I can."
+execute if score #pick lookout.var matches 15 run data modify storage lookout:news msg set value "Do not put me back in there."
+execute if score #pick lookout.var matches 16 run data modify storage lookout:news msg set value "The square looks better from out here."
+execute if score #pick lookout.var matches 17 run data modify storage lookout:news msg set value "Cold iron stays in the cell."
+execute if score #pick lookout.var matches 18 run data modify storage lookout:news msg set value "I will bring you bread later."
+execute if score #pick lookout.var matches 19 run data modify storage lookout:news msg set value "Someone was watching the stall. I hope."
+data modify storage lookout:news color set value "green"
+scoreboard players set #tone lookout.var 2
+function lookout:news/speak with storage lookout:news

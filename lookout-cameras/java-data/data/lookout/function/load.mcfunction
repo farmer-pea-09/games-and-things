@@ -30,6 +30,7 @@ scoreboard objectives add lookout.seen dummy
 scoreboard objectives add lookout.seenat dummy
 scoreboard objectives add lookout.cool dummy
 scoreboard objectives add lookout.rep dummy
+scoreboard objectives add lookout.hits dummy
 scoreboard objectives add lookout.news dummy
 scoreboard objectives add lookout.kills minecraft.custom:minecraft.mob_kills
 scoreboard objectives add lookout.knew dummy
@@ -38,6 +39,7 @@ scoreboard objectives add lookout.adopt trigger
 scoreboard objectives add lookout.kid dummy
 scoreboard objectives add lookout.grow dummy
 scoreboard objectives add lookout.cuff dummy
+scoreboard objectives add lookout.term dummy
 scoreboard objectives add lookout.pet dummy
 scoreboard objectives add lookout.self dummy
 scoreboard objectives add lookout.rel dummy

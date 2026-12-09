@@ -1,8 +1,8 @@
 execute if entity @e[tag=lookout.mayor,distance=..8] run return 0
 execute if entity @e[type=minecraft:marker,tag=lookout.jail,distance=..16] run return 0
 execute if entity @e[type=minecraft:marker,tag=lookout.yard,distance=..12] run return 0
-execute if entity @a[dx=6,dy=4,dz=8] run return 0
-execute if entity @e[type=minecraft:villager,dx=6,dy=4,dz=8] run return 0
+execute if entity @a[dx=8,dy=4,dz=10] run return 0
+execute if entity @e[type=minecraft:villager,dx=8,dy=4,dz=10] run return 0
 execute if block ~3 ~-1 ~3 #minecraft:air run return 0
 execute if block ~3 ~-1 ~3 minecraft:water run return 0
 execute if block ~3 ~-1 ~3 minecraft:lava run return 0

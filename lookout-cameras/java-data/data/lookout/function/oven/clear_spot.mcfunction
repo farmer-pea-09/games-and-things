@@ -1,0 +1,11 @@
+execute if block ~ ~ ~ minecraft:short_grass run setblock ~ ~ ~ minecraft:air
+execute if block ~ ~ ~ minecraft:tall_grass run setblock ~ ~ ~ minecraft:air
+execute if block ~ ~ ~ minecraft:fern run setblock ~ ~ ~ minecraft:air
+execute if block ~ ~ ~ minecraft:large_fern run setblock ~ ~ ~ minecraft:air
+execute if block ~ ~ ~ minecraft:snow run setblock ~ ~ ~ minecraft:air
+execute if block ~ ~ ~ minecraft:dead_bush run setblock ~ ~ ~ minecraft:air
+execute if block ~ ~ ~ minecraft:vine run setblock ~ ~ ~ minecraft:air
+execute if block ~ ~1 ~ minecraft:short_grass run setblock ~ ~1 ~ minecraft:air
+execute if block ~ ~1 ~ minecraft:tall_grass run setblock ~ ~1 ~ minecraft:air
+execute if block ~ ~1 ~ minecraft:fern run setblock ~ ~1 ~ minecraft:air
+execute if block ~ ~1 ~ minecraft:snow run setblock ~ ~1 ~ minecraft:air

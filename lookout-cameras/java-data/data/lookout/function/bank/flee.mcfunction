@@ -1,0 +1,3 @@
+execute unless entity @e[type=minecraft:marker,tag=lookout.bank,distance=..32] facing entity @n[type=minecraft:marker,tag=lookout.bank] feet run tp @s ^ ^ ^0.3
+execute if entity @e[type=minecraft:marker,tag=lookout.bank,distance=..32] if entity @p[gamemode=!spectator,distance=..40] facing entity @p[gamemode=!spectator,distance=..40] feet if block ^ ^ ^-0.5 #minecraft:air if block ^ ^1 ^-0.5 #minecraft:air run tp @s ^ ^ ^-0.24
+execute if entity @e[type=minecraft:marker,tag=lookout.bank,distance=..32] unless entity @p[gamemode=!spectator,distance=..40] facing entity @n[type=minecraft:marker,tag=lookout.bank] feet if block ^ ^ ^-0.5 #minecraft:air run tp @s ^ ^ ^-0.2

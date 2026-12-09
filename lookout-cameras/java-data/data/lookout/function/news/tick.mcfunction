@@ -32,5 +32,10 @@ execute as @e[type=minecraft:item_display,tag=lookout.petshow] run function look
 execute as @e[type=minecraft:interaction,tag=lookout.pethit] run function lookout:grow/pet_hit
 execute as @e[tag=lookout.tamed] at @s run function lookout:tame/step
 execute as @e[type=minecraft:marker,tag=lookout.sprout] at @s run function lookout:grow/sprout_keep
+execute as @e[type=minecraft:marker,tag=lookout.cell,tag=!lookout.wide] at @s run function lookout:jail/widen
+function lookout:bank/tick
+function lookout:oven/tick
+function lookout:shop/tick
+execute as @e[type=minecraft:villager,tag=lookout.inmate] at @s run function lookout:jail/hold
 execute as @e[type=minecraft:marker,tag=lookout.release] at @s if block ~ ~ ~ minecraft:stone_button[powered=true] run function lookout:jail/release
 execute as @e[type=minecraft:text_display,tag=lookout.speech,scores={lookout.cool=..0}] run kill @s

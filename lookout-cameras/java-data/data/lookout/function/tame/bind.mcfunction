@@ -1,5 +1,6 @@
 tag @s add lookout.tamed
 data merge entity @s {NoAI:1b,PersistenceRequired:1b}
+execute as @a[tag=lookout.collaruser,limit=1] run function lookout:grow/id
 scoreboard players operation @s lookout.pet = @a[tag=lookout.collaruser,limit=1] lookout.pet
 scoreboard players set @s lookout.dye 0
 execute store result score @s lookout.dye run data get entity @a[tag=lookout.collaruser,limit=1] SelectedItem.components."minecraft:custom_data".lookout.dye

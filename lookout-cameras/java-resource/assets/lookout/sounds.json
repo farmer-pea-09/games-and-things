@@ -1,10 +1,584 @@
 {
   "potato": {
-    "sounds": [
-      {
-        "name": "lookout:potato",
-        "stream": true
-      }
-    ]
+    "sounds": [{ "name": "lookout:potato", "stream": true }]
+  },
+  "say_fc74f3f5": {
+    "sounds": [{ "name": "lookout:say/fc74f3f5" }]
+  },
+  "say_c469f677": {
+    "sounds": [{ "name": "lookout:say/c469f677" }]
+  },
+  "say_37b4e2c5": {
+    "sounds": [{ "name": "lookout:say/37b4e2c5" }]
+  },
+  "say_aacdd2bc": {
+    "sounds": [{ "name": "lookout:say/aacdd2bc" }]
+  },
+  "say_4294212c": {
+    "sounds": [{ "name": "lookout:say/4294212c" }]
+  },
+  "say_d4330566": {
+    "sounds": [{ "name": "lookout:say/d4330566" }]
+  },
+  "say_002f7198": {
+    "sounds": [{ "name": "lookout:say/002f7198" }]
+  },
+  "say_146df40e": {
+    "sounds": [{ "name": "lookout:say/146df40e" }]
+  },
+  "say_d8816fd8": {
+    "sounds": [{ "name": "lookout:say/d8816fd8" }]
+  },
+  "say_8f9c8168": {
+    "sounds": [{ "name": "lookout:say/8f9c8168" }]
+  },
+  "say_85731e14": {
+    "sounds": [{ "name": "lookout:say/85731e14" }]
+  },
+  "say_83c4e4e2": {
+    "sounds": [{ "name": "lookout:say/83c4e4e2" }]
+  },
+  "say_fd842922": {
+    "sounds": [{ "name": "lookout:say/fd842922" }]
+  },
+  "say_6919e95d": {
+    "sounds": [{ "name": "lookout:say/6919e95d" }]
+  },
+  "say_17ec96dd": {
+    "sounds": [{ "name": "lookout:say/17ec96dd" }]
+  },
+  "say_466241ad": {
+    "sounds": [{ "name": "lookout:say/466241ad" }]
+  },
+  "say_880b7397": {
+    "sounds": [{ "name": "lookout:say/880b7397" }]
+  },
+  "say_8ce606f7": {
+    "sounds": [{ "name": "lookout:say/8ce606f7" }]
+  },
+  "say_8ef8c2b4": {
+    "sounds": [{ "name": "lookout:say/8ef8c2b4" }]
+  },
+  "say_228c6a08": {
+    "sounds": [{ "name": "lookout:say/228c6a08" }]
+  },
+  "say_291ca1cb": {
+    "sounds": [{ "name": "lookout:say/291ca1cb" }]
+  },
+  "say_8e5edd9a": {
+    "sounds": [{ "name": "lookout:say/8e5edd9a" }]
+  },
+  "say_82ffa63a": {
+    "sounds": [{ "name": "lookout:say/82ffa63a" }]
+  },
+  "say_b042bf5a": {
+    "sounds": [{ "name": "lookout:say/b042bf5a" }]
+  },
+  "say_7d529413": {
+    "sounds": [{ "name": "lookout:say/7d529413" }]
+  },
+  "say_54fa3c8a": {
+    "sounds": [{ "name": "lookout:say/54fa3c8a" }]
+  },
+  "say_8b5cf002": {
+    "sounds": [{ "name": "lookout:say/8b5cf002" }]
+  },
+  "say_873fc217": {
+    "sounds": [{ "name": "lookout:say/873fc217" }]
+  },
+  "say_60db6786": {
+    "sounds": [{ "name": "lookout:say/60db6786" }]
+  },
+  "say_952957b7": {
+    "sounds": [{ "name": "lookout:say/952957b7" }]
+  },
+  "say_39327ccf": {
+    "sounds": [{ "name": "lookout:say/39327ccf" }]
+  },
+  "say_6c69be18": {
+    "sounds": [{ "name": "lookout:say/6c69be18" }]
+  },
+  "say_bd33c4b5": {
+    "sounds": [{ "name": "lookout:say/bd33c4b5" }]
+  },
+  "say_22ff283a": {
+    "sounds": [{ "name": "lookout:say/22ff283a" }]
+  },
+  "say_2d2acce6": {
+    "sounds": [{ "name": "lookout:say/2d2acce6" }]
+  },
+  "say_44a67576": {
+    "sounds": [{ "name": "lookout:say/44a67576" }]
+  },
+  "say_e5a64f1d": {
+    "sounds": [{ "name": "lookout:say/e5a64f1d" }]
+  },
+  "say_378b6297": {
+    "sounds": [{ "name": "lookout:say/378b6297" }]
+  },
+  "say_eaba94fe": {
+    "sounds": [{ "name": "lookout:say/eaba94fe" }]
+  },
+  "say_7b071a23": {
+    "sounds": [{ "name": "lookout:say/7b071a23" }]
+  },
+  "say_b85ed37e": {
+    "sounds": [{ "name": "lookout:say/b85ed37e" }]
+  },
+  "say_7ea441b4": {
+    "sounds": [{ "name": "lookout:say/7ea441b4" }]
+  },
+  "say_7ae689ed": {
+    "sounds": [{ "name": "lookout:say/7ae689ed" }]
+  },
+  "say_1dff0471": {
+    "sounds": [{ "name": "lookout:say/1dff0471" }]
+  },
+  "say_eb88e9b4": {
+    "sounds": [{ "name": "lookout:say/eb88e9b4" }]
+  },
+  "say_ffb5d622": {
+    "sounds": [{ "name": "lookout:say/ffb5d622" }]
+  },
+  "say_c75c1b46": {
+    "sounds": [{ "name": "lookout:say/c75c1b46" }]
+  },
+  "say_d038184a": {
+    "sounds": [{ "name": "lookout:say/d038184a" }]
+  },
+  "say_4e7b085f": {
+    "sounds": [{ "name": "lookout:say/4e7b085f" }]
+  },
+  "say_a20f18d8": {
+    "sounds": [{ "name": "lookout:say/a20f18d8" }]
+  },
+  "say_9ebfc883": {
+    "sounds": [{ "name": "lookout:say/9ebfc883" }]
+  },
+  "say_129caeff": {
+    "sounds": [{ "name": "lookout:say/129caeff" }]
+  },
+  "say_4152f23e": {
+    "sounds": [{ "name": "lookout:say/4152f23e" }]
+  },
+  "say_80454c00": {
+    "sounds": [{ "name": "lookout:say/80454c00" }]
+  },
+  "say_0415dced": {
+    "sounds": [{ "name": "lookout:say/0415dced" }]
+  },
+  "say_e74a93a4": {
+    "sounds": [{ "name": "lookout:say/e74a93a4" }]
+  },
+  "say_4762ced5": {
+    "sounds": [{ "name": "lookout:say/4762ced5" }]
+  },
+  "say_dce122f6": {
+    "sounds": [{ "name": "lookout:say/dce122f6" }]
+  },
+  "say_848b7d98": {
+    "sounds": [{ "name": "lookout:say/848b7d98" }]
+  },
+  "say_af9655d3": {
+    "sounds": [{ "name": "lookout:say/af9655d3" }]
+  },
+  "say_7bb6cead": {
+    "sounds": [{ "name": "lookout:say/7bb6cead" }]
+  },
+  "say_5b7ac854": {
+    "sounds": [{ "name": "lookout:say/5b7ac854" }]
+  },
+  "say_af7ea60b": {
+    "sounds": [{ "name": "lookout:say/af7ea60b" }]
+  },
+  "say_6c44eaa4": {
+    "sounds": [{ "name": "lookout:say/6c44eaa4" }]
+  },
+  "say_c6275bf7": {
+    "sounds": [{ "name": "lookout:say/c6275bf7" }]
+  },
+  "say_225f3e60": {
+    "sounds": [{ "name": "lookout:say/225f3e60" }]
+  },
+  "say_36c1d303": {
+    "sounds": [{ "name": "lookout:say/36c1d303" }]
+  },
+  "say_f795d5a2": {
+    "sounds": [{ "name": "lookout:say/f795d5a2" }]
+  },
+  "say_1b7f9981": {
+    "sounds": [{ "name": "lookout:say/1b7f9981" }]
+  },
+  "say_4d1ba4dd": {
+    "sounds": [{ "name": "lookout:say/4d1ba4dd" }]
+  },
+  "say_f1943026": {
+    "sounds": [{ "name": "lookout:say/f1943026" }]
+  },
+  "say_a9d0546c": {
+    "sounds": [{ "name": "lookout:say/a9d0546c" }]
+  },
+  "say_0caef9e6": {
+    "sounds": [{ "name": "lookout:say/0caef9e6" }]
+  },
+  "say_2c172d00": {
+    "sounds": [{ "name": "lookout:say/2c172d00" }]
+  },
+  "say_bade3daa": {
+    "sounds": [{ "name": "lookout:say/bade3daa" }]
+  },
+  "say_ec60ed8a": {
+    "sounds": [{ "name": "lookout:say/ec60ed8a" }]
+  },
+  "say_4539a83f": {
+    "sounds": [{ "name": "lookout:say/4539a83f" }]
+  },
+  "say_2735c014": {
+    "sounds": [{ "name": "lookout:say/2735c014" }]
+  },
+  "say_0f156d9d": {
+    "sounds": [{ "name": "lookout:say/0f156d9d" }]
+  },
+  "say_7969280b": {
+    "sounds": [{ "name": "lookout:say/7969280b" }]
+  },
+  "say_98c3a34d": {
+    "sounds": [{ "name": "lookout:say/98c3a34d" }]
+  },
+  "say_91639c19": {
+    "sounds": [{ "name": "lookout:say/91639c19" }]
+  },
+  "say_ab80773b": {
+    "sounds": [{ "name": "lookout:say/ab80773b" }]
+  },
+  "say_84e82e9d": {
+    "sounds": [{ "name": "lookout:say/84e82e9d" }]
+  },
+  "say_445566d5": {
+    "sounds": [{ "name": "lookout:say/445566d5" }]
+  },
+  "say_66f22fdb": {
+    "sounds": [{ "name": "lookout:say/66f22fdb" }]
+  },
+  "say_6ba9e598": {
+    "sounds": [{ "name": "lookout:say/6ba9e598" }]
+  },
+  "say_460b0d59": {
+    "sounds": [{ "name": "lookout:say/460b0d59" }]
+  },
+  "say_10766f91": {
+    "sounds": [{ "name": "lookout:say/10766f91" }]
+  },
+  "say_7c19e7fa": {
+    "sounds": [{ "name": "lookout:say/7c19e7fa" }]
+  },
+  "say_b58b2587": {
+    "sounds": [{ "name": "lookout:say/b58b2587" }]
+  },
+  "say_2f0b5a23": {
+    "sounds": [{ "name": "lookout:say/2f0b5a23" }]
+  },
+  "say_a990982a": {
+    "sounds": [{ "name": "lookout:say/a990982a" }]
+  },
+  "say_43e5068e": {
+    "sounds": [{ "name": "lookout:say/43e5068e" }]
+  },
+  "say_370c97d7": {
+    "sounds": [{ "name": "lookout:say/370c97d7" }]
+  },
+  "say_966c1b56": {
+    "sounds": [{ "name": "lookout:say/966c1b56" }]
+  },
+  "say_15b50116": {
+    "sounds": [{ "name": "lookout:say/15b50116" }]
+  },
+  "say_42d79b92": {
+    "sounds": [{ "name": "lookout:say/42d79b92" }]
+  },
+  "say_73524d9b": {
+    "sounds": [{ "name": "lookout:say/73524d9b" }]
+  },
+  "say_29bf8312": {
+    "sounds": [{ "name": "lookout:say/29bf8312" }]
+  },
+  "say_f2dee169": {
+    "sounds": [{ "name": "lookout:say/f2dee169" }]
+  },
+  "say_8283bcb9": {
+    "sounds": [{ "name": "lookout:say/8283bcb9" }]
+  },
+  "say_be430460": {
+    "sounds": [{ "name": "lookout:say/be430460" }]
+  },
+  "say_41ed7b4c": {
+    "sounds": [{ "name": "lookout:say/41ed7b4c" }]
+  },
+  "say_4aa2ed3c": {
+    "sounds": [{ "name": "lookout:say/4aa2ed3c" }]
+  },
+  "say_d201a194": {
+    "sounds": [{ "name": "lookout:say/d201a194" }]
+  },
+  "say_13f2ce14": {
+    "sounds": [{ "name": "lookout:say/13f2ce14" }]
+  },
+  "say_ab20302b": {
+    "sounds": [{ "name": "lookout:say/ab20302b" }]
+  },
+  "say_1ba85406": {
+    "sounds": [{ "name": "lookout:say/1ba85406" }]
+  },
+  "say_35bb7551": {
+    "sounds": [{ "name": "lookout:say/35bb7551" }]
+  },
+  "say_922279f9": {
+    "sounds": [{ "name": "lookout:say/922279f9" }]
+  },
+  "say_7fa839c9": {
+    "sounds": [{ "name": "lookout:say/7fa839c9" }]
+  },
+  "say_c8846284": {
+    "sounds": [{ "name": "lookout:say/c8846284" }]
+  },
+  "say_6329c321": {
+    "sounds": [{ "name": "lookout:say/6329c321" }]
+  },
+  "say_9ff429ce": {
+    "sounds": [{ "name": "lookout:say/9ff429ce" }]
+  },
+  "say_c22df8cd": {
+    "sounds": [{ "name": "lookout:say/c22df8cd" }]
+  },
+  "say_098dcdac": {
+    "sounds": [{ "name": "lookout:say/098dcdac" }]
+  },
+  "say_e5eb592b": {
+    "sounds": [{ "name": "lookout:say/e5eb592b" }]
+  },
+  "say_93c46d79": {
+    "sounds": [{ "name": "lookout:say/93c46d79" }]
+  },
+  "say_5a72af60": {
+    "sounds": [{ "name": "lookout:say/5a72af60" }]
+  },
+  "say_a2411564": {
+    "sounds": [{ "name": "lookout:say/a2411564" }]
+  },
+  "say_77e27eee": {
+    "sounds": [{ "name": "lookout:say/77e27eee" }]
+  },
+  "say_07ec5f96": {
+    "sounds": [{ "name": "lookout:say/07ec5f96" }]
+  },
+  "say_f5a9ed0a": {
+    "sounds": [{ "name": "lookout:say/f5a9ed0a" }]
+  },
+  "say_0500bf6e": {
+    "sounds": [{ "name": "lookout:say/0500bf6e" }]
+  },
+  "say_b0bd8933": {
+    "sounds": [{ "name": "lookout:say/b0bd8933" }]
+  },
+  "say_2ad9cd0f": {
+    "sounds": [{ "name": "lookout:say/2ad9cd0f" }]
+  },
+  "say_21c8fc0c": {
+    "sounds": [{ "name": "lookout:say/21c8fc0c" }]
+  },
+  "say_d26a2cc2": {
+    "sounds": [{ "name": "lookout:say/d26a2cc2" }]
+  },
+  "say_c511e762": {
+    "sounds": [{ "name": "lookout:say/c511e762" }]
+  },
+  "say_e531f4a2": {
+    "sounds": [{ "name": "lookout:say/e531f4a2" }]
+  },
+  "say_9c2e079d": {
+    "sounds": [{ "name": "lookout:say/9c2e079d" }]
+  },
+  "say_5bda5296": {
+    "sounds": [{ "name": "lookout:say/5bda5296" }]
+  },
+  "say_ace62804": {
+    "sounds": [{ "name": "lookout:say/ace62804" }]
+  },
+  "say_6535bfd6": {
+    "sounds": [{ "name": "lookout:say/6535bfd6" }]
+  },
+  "say_24f6a3b3": {
+    "sounds": [{ "name": "lookout:say/24f6a3b3" }]
+  },
+  "say_97a8d4d2": {
+    "sounds": [{ "name": "lookout:say/97a8d4d2" }]
+  },
+  "say_dc92e416": {
+    "sounds": [{ "name": "lookout:say/dc92e416" }]
+  },
+  "say_5bc5ddda": {
+    "sounds": [{ "name": "lookout:say/5bc5ddda" }]
+  },
+  "say_b412a8ea": {
+    "sounds": [{ "name": "lookout:say/b412a8ea" }]
+  },
+  "say_357c350b": {
+    "sounds": [{ "name": "lookout:say/357c350b" }]
+  },
+  "say_6996b98c": {
+    "sounds": [{ "name": "lookout:say/6996b98c" }]
+  },
+  "say_29c3a0b5": {
+    "sounds": [{ "name": "lookout:say/29c3a0b5" }]
+  },
+  "say_c3be5e82": {
+    "sounds": [{ "name": "lookout:say/c3be5e82" }]
+  },
+  "say_55082cd3": {
+    "sounds": [{ "name": "lookout:say/55082cd3" }]
+  },
+  "say_c1ecdb8a": {
+    "sounds": [{ "name": "lookout:say/c1ecdb8a" }]
+  },
+  "say_25377d60": {
+    "sounds": [{ "name": "lookout:say/25377d60" }]
+  },
+  "say_aab15f4c": {
+    "sounds": [{ "name": "lookout:say/aab15f4c" }]
+  },
+  "say_4f107e78": {
+    "sounds": [{ "name": "lookout:say/4f107e78" }]
+  },
+  "say_6b0eb1a6": {
+    "sounds": [{ "name": "lookout:say/6b0eb1a6" }]
+  },
+  "say_56440667": {
+    "sounds": [{ "name": "lookout:say/56440667" }]
+  },
+  "say_ad402352": {
+    "sounds": [{ "name": "lookout:say/ad402352" }]
+  },
+  "say_c0be3dfe": {
+    "sounds": [{ "name": "lookout:say/c0be3dfe" }]
+  },
+  "say_9b187bea": {
+    "sounds": [{ "name": "lookout:say/9b187bea" }]
+  },
+  "say_38dd1eac": {
+    "sounds": [{ "name": "lookout:say/38dd1eac" }]
+  },
+  "say_06a53118": {
+    "sounds": [{ "name": "lookout:say/06a53118" }]
+  },
+  "say_a99eb17b": {
+    "sounds": [{ "name": "lookout:say/a99eb17b" }]
+  },
+  "say_30aa7330": {
+    "sounds": [{ "name": "lookout:say/30aa7330" }]
+  },
+  "say_3becf993": {
+    "sounds": [{ "name": "lookout:say/3becf993" }]
+  },
+  "say_80d8ea01": {
+    "sounds": [{ "name": "lookout:say/80d8ea01" }]
+  },
+  "say_83358512": {
+    "sounds": [{ "name": "lookout:say/83358512" }]
+  },
+  "say_bab8a663": {
+    "sounds": [{ "name": "lookout:say/bab8a663" }]
+  },
+  "say_fb5bc04a": {
+    "sounds": [{ "name": "lookout:say/fb5bc04a" }]
+  },
+  "say_cf2b77e0": {
+    "sounds": [{ "name": "lookout:say/cf2b77e0" }]
+  },
+  "say_d95b3780": {
+    "sounds": [{ "name": "lookout:say/d95b3780" }]
+  },
+  "say_3f0900ae": {
+    "sounds": [{ "name": "lookout:say/3f0900ae" }]
+  },
+  "say_bac03862": {
+    "sounds": [{ "name": "lookout:say/bac03862" }]
+  },
+  "say_d9fcf897": {
+    "sounds": [{ "name": "lookout:say/d9fcf897" }]
+  },
+  "say_f1adb7c9": {
+    "sounds": [{ "name": "lookout:say/f1adb7c9" }]
+  },
+  "say_e28eb801": {
+    "sounds": [{ "name": "lookout:say/e28eb801" }]
+  },
+  "say_91fc6267": {
+    "sounds": [{ "name": "lookout:say/91fc6267" }]
+  },
+  "say_f81491bd": {
+    "sounds": [{ "name": "lookout:say/f81491bd" }]
+  },
+  "say_1e44c1ca": {
+    "sounds": [{ "name": "lookout:say/1e44c1ca" }]
+  },
+  "say_24d40c8b": {
+    "sounds": [{ "name": "lookout:say/24d40c8b" }]
+  },
+  "say_3221878d": {
+    "sounds": [{ "name": "lookout:say/3221878d" }]
+  },
+  "say_7e1b16a4": {
+    "sounds": [{ "name": "lookout:say/7e1b16a4" }]
+  },
+  "say_d036aab9": {
+    "sounds": [{ "name": "lookout:say/d036aab9" }]
+  },
+  "say_c71d9058": {
+    "sounds": [{ "name": "lookout:say/c71d9058" }]
+  },
+  "say_ef463bd9": {
+    "sounds": [{ "name": "lookout:say/ef463bd9" }]
+  },
+  "say_89b431ac": {
+    "sounds": [{ "name": "lookout:say/89b431ac" }]
+  },
+  "say_59ea2443": {
+    "sounds": [{ "name": "lookout:say/59ea2443" }]
+  },
+  "say_64ee02a9": {
+    "sounds": [{ "name": "lookout:say/64ee02a9" }]
+  },
+  "say_45742391": {
+    "sounds": [{ "name": "lookout:say/45742391" }]
+  },
+  "say_b880fba7": {
+    "sounds": [{ "name": "lookout:say/b880fba7" }]
+  },
+  "say_3ef77212": {
+    "sounds": [{ "name": "lookout:say/3ef77212" }]
+  },
+  "say_d7713816": {
+    "sounds": [{ "name": "lookout:say/d7713816" }]
+  },
+  "say_edaa0c41": {
+    "sounds": [{ "name": "lookout:say/edaa0c41" }]
+  },
+  "say_9eef44f5": {
+    "sounds": [{ "name": "lookout:say/9eef44f5" }]
+  },
+  "say_8cd01afb": {
+    "sounds": [{ "name": "lookout:say/8cd01afb" }]
+  },
+  "say_f5ed50fe": {
+    "sounds": [{ "name": "lookout:say/f5ed50fe" }]
+  },
+  "say_8eef2b2b": {
+    "sounds": [{ "name": "lookout:say/8eef2b2b" }]
+  },
+  "say_eab3c482": {
+    "sounds": [{ "name": "lookout:say/eab3c482" }]
+  },
+  "say_4a50f844": {
+    "sounds": [{ "name": "lookout:say/4a50f844" }]
   }
 }

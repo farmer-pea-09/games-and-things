@@ -1,2 +1,6 @@
-$tellraw @s [{"selector":"@n[type=minecraft:villager,tag=!lookout.guide,distance=..16]","color":"green"},{"text":": ","color":"green"},{"text":"$(msg)","color":"$(color)"}]
-execute as @n[type=minecraft:villager,tag=!lookout.guide,distance=..16] at @s run function lookout:news/bubble with storage lookout:news
+$execute if entity @n[type=minecraft:villager,tag=lookout.talker] at @n[type=minecraft:villager,tag=lookout.talker] run tellraw @a[distance=..16] [{"selector":"@n[type=minecraft:villager,tag=lookout.talker]","color":"green"},{"text":": ","color":"green"},{"text":"$(msg)","color":"$(color)"}]
+execute if entity @n[type=minecraft:villager,tag=lookout.talker] as @n[type=minecraft:villager,tag=lookout.talker] at @s run function lookout:news/bubble with storage lookout:news
+execute if entity @n[type=minecraft:villager,tag=lookout.talker] as @n[type=minecraft:villager,tag=lookout.talker] at @s run function lookout:news/voice
+$execute unless entity @e[type=minecraft:villager,tag=lookout.talker,limit=1] run tellraw @s [{"selector":"@n[type=minecraft:villager,tag=!lookout.guide,distance=..16]","color":"green"},{"text":": ","color":"green"},{"text":"$(msg)","color":"$(color)"}]
+execute unless entity @e[type=minecraft:villager,tag=lookout.talker,limit=1] as @n[type=minecraft:villager,tag=!lookout.guide,distance=..16] at @s run function lookout:news/bubble with storage lookout:news
+execute unless entity @e[type=minecraft:villager,tag=lookout.talker,limit=1] as @n[type=minecraft:villager,tag=!lookout.guide,distance=..16] at @s run function lookout:news/voice

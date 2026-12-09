@@ -64,13 +64,18 @@ foreach ($el in $j.elements) {
     if ([Math]::Abs($rx) -ge 0.01) { $axes++ }
     if ([Math]::Abs($ry) -ge 0.01) { $axes++ }
     if ([Math]::Abs($rz) -ge 0.01) { $axes++ }
-    if ($axes -eq 1) {
-      $angle = $rx; $axis = "x"
-      if ([Math]::Abs($ry) -ge 0.01) { $angle = $ry; $axis = "y" }
-      if ([Math]::Abs($rz) -ge 0.01) { $angle = $rz; $axis = "z" }
-      $rotLine = '      "rotation": {"angle": ' + (N $angle) + ', "axis": "' + $axis + '", "origin": [' + (N $ox) + ', ' + (N $oy) + ', ' + (N $oz) + ']},'
-    } elseif ($axes -gt 1) {
-      $rotLine = '      "rotation": {"x": ' + (N $rx) + ', "y": ' + (N $ry) + ', "z": ' + (N $rz) + ', "origin": [' + (N $ox) + ', ' + (N $oy) + ', ' + (N $oz) + ']},'
+    if ($axes -ge 1) {
+      $angle = $rx; $axis = "x"; $mag = [Math]::Abs($rx)
+      if ([Math]::Abs($ry) -gt $mag) { $angle = $ry; $axis = "y"; $mag = [Math]::Abs($ry) }
+      if ([Math]::Abs($rz) -gt $mag) { $angle = $rz; $axis = "z" }
+      $best = 0.0; $bd = 999.0
+      foreach ($v in @(-45.0, -22.5, 0.0, 22.5, 45.0)) {
+        $d = [Math]::Abs($angle - $v)
+        if ($d -lt $bd) { $bd = $d; $best = $v }
+      }
+      if ([Math]::Abs($best) -ge 0.01) {
+        $rotLine = '      "rotation": {"angle": ' + (N $best) + ', "axis": "' + $axis + '", "origin": [' + (N $ox) + ', ' + (N $oy) + ', ' + (N $oz) + ']},'
+      }
     }
   }
   if ($index -gt 0) { [void]$sb.AppendLine(",") }
