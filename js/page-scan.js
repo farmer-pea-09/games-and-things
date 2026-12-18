@@ -379,43 +379,6 @@ function xml(text) {
   return new TextEncoder().encode(text);
 }
 
-function escapeXml(text) {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function textParagraphs(text) {
-  const lines = text.split(/\n/);
-  return lines.map((line) => `<w:p><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">${escapeXml(line || ' ')}</w:t></w:r></w:p>`).join('');
-}
-
-function imageParagraph(relId, docId, name, canvas) {
-  const maxCx = 6400800;
-  const maxCy = 1645920;
-  const scale = Math.min(maxCx / canvas.width, maxCy / canvas.height);
-  const cx = Math.max(1, Math.round(canvas.width * scale));
-  const cy = Math.max(1, Math.round(canvas.height * scale));
-  return `<w:p><w:r><w:drawing>
-    <wp:inline>
-      <wp:extent cx="${cx}" cy="${cy}"/>
-      <wp:docPr id="${docId}" name="${name}"/>
-      <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
-      <a:graphic>
-        <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
-          <pic:pic>
-            <pic:nvPicPr><pic:cNvPr id="${docId}" name="${name}"/><pic:cNvPicPr/></pic:nvPicPr>
-            <pic:blipFill><a:blip r:embed="${relId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
-            <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
-          </pic:pic>
-        </a:graphicData>
-      </a:graphic>
-    </wp:inline>
-  </w:drawing></w:r></w:p>`;
-}
-
 async function jpegBytes(canvas) {
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
   return new Uint8Array(await blob.arrayBuffer());
@@ -423,46 +386,10 @@ async function jpegBytes(canvas) {
 
 async function downloadGoogleDoc() {
   drawPage();
-  const texts = slotTexts();
-  const pictures = [
-    { canvas: aiCanvas, name: 'slot1.jpg', rel: 'rIdImage1' },
-    { canvas: realPhotos[0], name: 'slot2.jpg', rel: 'rIdImage2' },
-    { canvas: realPhotos[1], name: 'slot3.jpg', rel: 'rIdImage3' },
-  ];
-  const labels = [
-    'Slot 1. What it should look like',
-    'Slot 2. What it is',
-    'Slot 3. What it is',
-  ];
-  const rels = [];
-  const media = [];
-  const rows = [];
-  for (let index = 0; index < 3; index += 1) {
-    const picture = pictures[index];
-    let imageXml = '';
-    if (picture.canvas) {
-      rels.push(`<Relationship Id="${picture.rel}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${picture.name}"/>`);
-      media.push({ name: `word/media/${picture.name}`, data: await jpegBytes(picture.canvas) });
-      imageXml = imageParagraph(picture.rel, index + 1, picture.name, picture.canvas);
-    }
-    rows.push(`<w:tr>
-      <w:tc>
-        <w:tcPr>
-          <w:tcW w:w="10800" w:type="dxa"/>
-          <w:tcBorders>
-            <w:top w:val="single" w:sz="12" w:space="0" w:color="1A73E8"/>
-            <w:left w:val="single" w:sz="12" w:space="0" w:color="1A73E8"/>
-            <w:bottom w:val="single" w:sz="12" w:space="0" w:color="1A73E8"/>
-            <w:right w:val="single" w:sz="12" w:space="0" w:color="1A73E8"/>
-          </w:tcBorders>
-        </w:tcPr>
-        <w:p><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>${labels[index]}</w:t></w:r></w:p>
-        ${imageXml}
-        ${textParagraphs(texts[index])}
-        <w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>
-      </w:tc>
-    </w:tr>`);
-  }
+  if (!pageCanvas) return;
+  const image = await jpegBytes(pageCanvas);
+  const cx = 7315200;
+  const cy = Math.round(cx * (pageCanvas.height / pageCanvas.width));
   const docx = zipStore([
     {
       name: '[Content_Types].xml',
@@ -485,7 +412,7 @@ async function downloadGoogleDoc() {
       name: 'word/_rels/document.xml.rels',
       data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  ${rels.join('\n  ')}
+  <Relationship Id="rIdImage" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/page.jpg"/>
 </Relationships>`),
     },
     {
@@ -493,28 +420,34 @@ async function downloadGoogleDoc() {
       data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
   <w:body>
-    <w:tbl>
-      <w:tblPr>
-        <w:tblW w:w="10800" w:type="dxa"/>
-        <w:tblBorders>
-          <w:top w:val="nil"/>
-          <w:left w:val="nil"/>
-          <w:bottom w:val="nil"/>
-          <w:right w:val="nil"/>
-          <w:insideH w:val="nil"/>
-          <w:insideV w:val="nil"/>
-        </w:tblBorders>
-      </w:tblPr>
-      ${rows.join('\n')}
-    </w:tbl>
+    <w:p>
+      <w:r>
+        <w:drawing>
+          <wp:inline>
+            <wp:extent cx="${cx}" cy="${cy}"/>
+            <wp:docPr id="1" name="Whole page"/>
+            <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr><pic:cNvPr id="0" name="page.jpg"/><pic:cNvPicPr/></pic:nvPicPr>
+                  <pic:blipFill><a:blip r:embed="rIdImage"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+                  <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
     <w:sectPr>
       <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="0" w:footer="0" w:gutter="0"/>
+      <w:pgMar w:top="360" w:right="360" w:bottom="360" w:left="360" w:header="0" w:footer="0" w:gutter="0"/>
     </w:sectPr>
   </w:body>
 </w:document>`),
     },
-    ...media,
+    { name: 'word/media/page.jpg', data: image },
   ]);
   const link = document.createElement('a');
   link.href = URL.createObjectURL(docx);
