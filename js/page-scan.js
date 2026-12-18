@@ -114,7 +114,7 @@ async function fetchPicture(url, attempt = 0) {
 }
 
 const looks = [
-  ['comic book', /\b(comic(\s*books?)?|comics|graphic\s+novel)\b/i, /\b(graphic\s+novel|comic\s*books?|comics)\b/ig, 'classic superhero comic ink drawing, thick black outlines, flat primary colors, printed halftone dots, graphic novel panel, no watercolor, no soft cartoon, no storybook', true],
+  ['comic book', /\b(comic(\s*books?)?|comics|graphic\s+novel)\b/i, /\b((graphic\s+novel|comic\s*books?|comics)(\s+like)?)\b/ig, 'classic superhero comic book page drawn by a comic book illustrator, thick black ink outlines, flat primary colors, printed halftone dots, graphic novel panel, no soft painting, no cute cartoon, no storybook, no photograph', true],
   ['anime', /\b(anime|manga)\b/i, /\b(anime|manga)\b/ig, 'Japanese anime illustration, clean ink lines, cel shading, vivid flat color, no photograph', true],
   ['cartoon', /\bcartoon\b/i, /\bcartoon\b/ig, 'bold cartoon, clean shapes, bright flat colors, animated film frame, no photograph', false],
   ['watercolor', /\bwater\s*colou?rs?\b/i, /\bwater\s*colou?rs?\b/ig, 'watercolor painting on paper, wet washes, soft pigment blooms, white paper showing through, no digital gloss', true],
@@ -147,7 +147,7 @@ function pictureRequest() {
   const fix = fixBox.value.trim();
   const raw = [said, fix].filter(Boolean).join(', ');
   const scene = [textIs[0].value.trim(), textIs[1].value.trim()].filter(Boolean).join(', ');
-  const asked = /\bsort\s+of\s+look\b|\bstyle\b|\blook\b/i.test(raw);
+  const asked = /\bsort\s+of\s+look\b|\bstyle\b|\blook\b|\blike\b/i.test(raw);
   const known = looks.find((look) => look[1].test(raw) && (asked || look[4]));
   const named = raw.match(/\b([a-z0-9][a-z0-9' -]{1,30}?)\s+sort\s+of\s+look\b/i);
   const likePhoto = lookPhoto ? ', matching the colors and lines of the reference photo' : '';
@@ -155,7 +155,7 @@ function pictureRequest() {
   let subject = raw;
   if (known) subject = subject.replace(known[2], '');
   if (named) subject = subject.replace(named[0], '');
-  subject = cleanWords(subject);
+  subject = cleanWords(subject).replace(/^\s*like\s+/i, '').trim();
   const who = subject || scene || 'the subject';
   const art = known
     ? known[3]
