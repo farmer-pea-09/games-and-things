@@ -4,9 +4,17 @@ const docScreen = document.getElementById('doc');
 const promptBox = document.getElementById('prompt');
 const generateBtn = document.getElementById('generate');
 const genStatus = document.getElementById('gen-status');
-const aiWrap = document.getElementById('ai-wrap');
-const aiImage = document.getElementById('ai-image');
-const toCamera = document.getElementById('to-camera');
+const slotLook = document.getElementById('slot-look');
+const slotLookEmpty = document.getElementById('slot-look-empty');
+const slotIs = [
+  document.getElementById('slot-is-1'),
+  document.getElementById('slot-is-2'),
+];
+const slotIsEmpty = [
+  document.getElementById('slot-is-1-empty'),
+  document.getElementById('slot-is-2-empty'),
+];
+const finishBtn = document.getElementById('finish');
 const video = document.getElementById('cam');
 const view = document.getElementById('view');
 const viewCtx = view.getContext('2d');
@@ -17,8 +25,9 @@ const docPage = document.getElementById('doc-page');
 
 let stream = null;
 let facing = 'environment';
+let photoTarget = 0;
 let aiCanvas = null;
-let realPhotos = [];
+let realPhotos = [null, null];
 let pageCanvas = null;
 let idea = '';
 
@@ -108,7 +117,6 @@ async function generatePicture() {
     return;
   }
   generateBtn.disabled = true;
-  toCamera.disabled = true;
   generateBtn.textContent = 'Making';
   genStatus.textContent = 'The AI image generator is making the picture…';
   try {
@@ -124,11 +132,11 @@ async function generatePicture() {
     } finally {
       URL.revokeObjectURL(blobUrl);
     }
-    aiImage.src = aiCanvas.toDataURL('image/jpeg', 0.9);
-    aiWrap.hidden = false;
-    aiWrap.classList.remove('hidden');
-    toCamera.disabled = false;
-    genStatus.textContent = 'Slot 1 is ready. Next, take two photos of what it is.';
+    slotLook.src = aiCanvas.toDataURL('image/jpeg', 0.9);
+    slotLook.hidden = false;
+    slotLookEmpty.hidden = true;
+    genStatus.textContent = 'Slot 1 is filled. Now take the two photos of what it is.';
+    updateFinish();
   } catch (error) {
     genStatus.textContent = error.message || 'The picture maker did not answer.';
   } finally {
@@ -158,7 +166,7 @@ async function openCameraStream() {
 async function startCamera() {
   stopCamera();
   camStatus.textContent = 'Starting camera…';
-  slotLabel.textContent = realPhotos.length === 0
+  slotLabel.textContent = photoTarget === 0
     ? 'Slot 2. Photograph what it is.'
     : 'Slot 3. Photograph what it is.';
   show(cameraScreen);
@@ -171,13 +179,13 @@ async function startCamera() {
     video.srcObject = stream;
     video.muted = true;
     await video.play();
-    camStatus.textContent = realPhotos.length === 0
-      ? 'Slot 2 of 3. Fit what it is in the box, then tap the round button.'
-      : 'Slot 3 of 3. Fit what it is in the box, then tap the round button.';
+    camStatus.textContent = photoTarget === 0
+      ? 'Slot 2. Fit what it is in the box, then tap the round button.'
+      : 'Slot 3. Fit what it is in the box, then tap the round button.';
   } catch (err) {
-    camStatus.textContent = realPhotos.length === 0
-      ? 'Camera did not open. Tap Photos for slot 2, what it is.'
-      : 'Slot 2 is saved. Tap Photos for slot 3, what it is.';
+    camStatus.textContent = photoTarget === 0
+      ? 'Camera did not open. Tap Photos for slot 2.'
+      : 'Camera did not open. Tap Photos for slot 3.';
   }
 }
 
@@ -192,19 +200,29 @@ function frameRectOnScreen() {
   return { x: box.left, y: box.top, w: box.width, h: box.height };
 }
 
-function cropVideoToFrame() {
+function snapshotVideo() {
   const rect = frameRectOnScreen();
   const box = video.getBoundingClientRect();
-  const map = coverMap(video.videoWidth, video.videoHeight, box.width || window.innerWidth, box.height || window.innerHeight);
+  const canvas = document.createElement('canvas');
+  if (!box.width || !box.height || !rect.w || !rect.h) {
+    fitCanvas(canvas, video.videoWidth, video.videoHeight);
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    return canvas;
+  }
+  const map = coverMap(video.videoWidth, video.videoHeight, box.width, box.height);
   let x = (rect.x - box.left - map.ox) / map.scale;
   let y = (rect.y - box.top - map.oy) / map.scale;
   let w = rect.w / map.scale;
   let h = rect.h / map.scale;
-  x = Math.max(0, Math.min(video.videoWidth - 1, x));
-  y = Math.max(0, Math.min(video.videoHeight - 1, y));
-  w = Math.max(1, Math.min(video.videoWidth - x, w));
-  h = Math.max(1, Math.min(video.videoHeight - y, h));
-  const canvas = document.createElement('canvas');
+  x = Math.max(0, x);
+  y = Math.max(0, y);
+  w = Math.min(video.videoWidth - x, w);
+  h = Math.min(video.videoHeight - y, h);
+  if (w < 8 || h < 8) {
+    fitCanvas(canvas, video.videoWidth, video.videoHeight);
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    return canvas;
+  }
   fitCanvas(canvas, w, h);
   canvas.getContext('2d').drawImage(video, x, y, w, h, 0, 0, canvas.width, canvas.height);
   return canvas;
@@ -260,18 +278,28 @@ function drawPage() {
   docCtx.drawImage(canvas, 0, 0);
 }
 
+function updateFinish() {
+  finishBtn.disabled = !(realPhotos[0] && realPhotos[1]);
+}
+
+function showRealSlot(index, photo) {
+  const img = slotIs[index];
+  img.src = photo.toDataURL('image/jpeg', 0.85);
+  img.hidden = false;
+  slotIsEmpty[index].hidden = true;
+}
+
 function addRealPhoto(photo) {
-  realPhotos.push(photo);
-  if (realPhotos.length < 2) {
-    slotLabel.textContent = 'Slot 3. Photograph what it is.';
-    camStatus.textContent = 'Slot 2 is saved. Now take slot 3, the second picture of what it is.';
-    if (!stream && !video.videoWidth) startCamera();
-    else show(cameraScreen);
-    return;
-  }
+  const index = photoTarget;
+  realPhotos[index] = photo;
+  showRealSlot(index, photo);
+  updateFinish();
   stopCamera();
-  drawPage();
-  show(docScreen);
+  show(makeScreen);
+  if (realPhotos[0] && realPhotos[1]) {
+    drawPage();
+    show(docScreen);
+  }
 }
 
 function snapFromVideo() {
@@ -280,7 +308,7 @@ function snapFromVideo() {
     return;
   }
   try {
-    addRealPhoto(cropVideoToFrame());
+    addRealPhoto(snapshotVideo());
   } catch (err) {
     camStatus.textContent = 'That photo did not save. Tap the round button again, or tap Photos.';
   }
@@ -348,8 +376,8 @@ async function downloadGoogleDoc() {
   if (!pageCanvas) return;
   const blob = await new Promise((resolve) => pageCanvas.toBlob(resolve, 'image/jpeg', 0.9));
   const image = new Uint8Array(await blob.arrayBuffer());
-  const cx = 7772400;
-  const cy = 10058400;
+  const cx = 7315200;
+  const cy = Math.round(cx * (pageCanvas.height / pageCanvas.width));
   const docx = zipStore([
     {
       name: '[Content_Types].xml',
@@ -383,13 +411,8 @@ async function downloadGoogleDoc() {
     <w:p>
       <w:r>
         <w:drawing>
-          <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
-            <wp:simplePos x="0" y="0"/>
-            <wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH>
-            <wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>
+          <wp:inline>
             <wp:extent cx="${cx}" cy="${cy}"/>
-            <wp:effectExtent l="0" t="0" r="0" b="0"/>
-            <wp:wrapNone/>
             <wp:docPr id="1" name="Whole page"/>
             <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
             <a:graphic>
@@ -401,13 +424,13 @@ async function downloadGoogleDoc() {
                 </pic:pic>
               </a:graphicData>
             </a:graphic>
-          </wp:anchor>
+          </wp:inline>
         </w:drawing>
       </w:r>
     </w:p>
     <w:sectPr>
       <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/>
+      <w:pgMar w:top="360" w:right="360" w:bottom="360" w:left="360" w:header="0" w:footer="0" w:gutter="0"/>
     </w:sectPr>
   </w:body>
 </w:document>`),
@@ -421,10 +444,21 @@ async function downloadGoogleDoc() {
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
 
-generateBtn.addEventListener('click', generatePicture);
-toCamera.addEventListener('click', () => {
-  realPhotos = [];
+function openSlot(index) {
+  photoTarget = index;
+  slotLabel.textContent = index === 0
+    ? 'Slot 2. Photograph what it is.'
+    : 'Slot 3. Photograph what it is.';
   startCamera();
+}
+
+generateBtn.addEventListener('click', generatePicture);
+document.getElementById('shot-1').addEventListener('click', () => openSlot(0));
+document.getElementById('shot-2').addEventListener('click', () => openSlot(1));
+finishBtn.addEventListener('click', () => {
+  if (!realPhotos[0] || !realPhotos[1]) return;
+  drawPage();
+  show(docScreen);
 });
 document.getElementById('cam-cancel').addEventListener('click', () => {
   stopCamera();
@@ -450,8 +484,5 @@ document.getElementById('file-input').addEventListener('change', (event) => {
   image.src = URL.createObjectURL(file);
 });
 document.getElementById('download-doc').addEventListener('click', downloadGoogleDoc);
-document.getElementById('retake').addEventListener('click', () => {
-  realPhotos = [];
-  startCamera();
-});
+document.getElementById('retake').addEventListener('click', () => show(makeScreen));
 document.getElementById('start-over').addEventListener('click', () => show(makeScreen));

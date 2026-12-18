@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=7">
+  <link rel="stylesheet" href="css/page-scan.css?v=8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -16,16 +16,39 @@
     <p class="kicker">Games and Things</p>
     <div class="page-hero" aria-hidden="true">🖼️</div>
     <h1>Page Picture</h1>
-    <p class="lead">Three slots go on the Google Doc page. Slot 1 is what it should look like. Slots 2 and 3 are what it is.</p>
-    <label class="prompt-label" for="prompt">AI image generator</label>
-    <textarea id="prompt" rows="3" maxlength="240" placeholder="A red fox reading a book in a sunny park"></textarea>
-    <button id="generate" type="button">Make the picture</button>
-    <p id="gen-status" class="status">Type what the picture should be.</p>
-    <figure id="ai-wrap" class="ai-wrap hidden" hidden>
-      <img id="ai-image" alt="Picture made by the AI">
-      <figcaption>Slot 1. What it should look like</figcaption>
-    </figure>
-    <button id="to-camera" type="button" disabled>Take the two photos</button>
+    <p class="lead">Fill the three slots. Slot 1 is what it should look like. Slots 2 and 3 are what it is. Then the whole page goes into a Google Doc.</p>
+    <div class="slots">
+      <figure class="slot-card wide">
+        <figcaption>1. What it should look like</figcaption>
+        <div class="slot look">
+          <img id="slot-look" alt="" hidden>
+          <span id="slot-look-empty">Not made yet</span>
+        </div>
+        <label class="prompt-label" for="prompt">AI image generator</label>
+        <textarea id="prompt" rows="2" maxlength="240" placeholder="A red fox reading a book"></textarea>
+        <button id="generate" type="button">Make slot 1</button>
+        <p id="gen-status" class="status">Type what it should look like.</p>
+      </figure>
+      <div class="slot-row">
+        <figure class="slot-card">
+          <figcaption>2. What it is</figcaption>
+          <div class="slot">
+            <img id="slot-is-1" alt="" hidden>
+            <span id="slot-is-1-empty">No photo yet</span>
+          </div>
+          <button id="shot-1" type="button">Take photo</button>
+        </figure>
+        <figure class="slot-card">
+          <figcaption>3. What it is</figcaption>
+          <div class="slot">
+            <img id="slot-is-2" alt="" hidden>
+            <span id="slot-is-2-empty">No photo yet</span>
+          </div>
+          <button id="shot-2" type="button">Take photo</button>
+        </figure>
+      </div>
+    </div>
+    <button id="finish" type="button" disabled>Put the page in a Google Doc</button>
   </section>
 
   <section id="camera" class="screen camera-screen hidden" hidden>
@@ -37,7 +60,7 @@
         <span class="corner tr"></span>
         <span class="corner bl"></span>
         <span class="corner br"></span>
-        <p id="slot-label">Slot 2. Photograph what it is.</p>
+        <p id="slot-label">Photograph what it is.</p>
       </div>
     </div>
     <p id="cam-status" class="cam-status">Starting camera…</p>
@@ -68,6 +91,6 @@
     <p class="status">In Google Docs, choose File, then Open, then Upload, and pick the file you just downloaded.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=7"></script>
+  <script type="module" src="js/page-scan.js?v=8"></script>
 </body>
 </html>
