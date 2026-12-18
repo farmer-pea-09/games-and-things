@@ -119,12 +119,15 @@ async function generatePicture() {
     return;
   }
   generateBtn.disabled = true;
-  generateBtn.textContent = 'Making';
-  genStatus.textContent = 'The AI image generator is making the picture…';
-  try {
-    const seed = Math.floor(Math.random() * 1e9);
-    const prompt = `${idea}, one clear picture, centered, no words, no letters`;
-    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&seed=${seed}&safe=true`;
+    generateBtn.textContent = 'Making';
+    genStatus.textContent = 'Making a picture that looks like what you said…';
+    try {
+      const seed = Math.floor(Math.random() * 1e9);
+      const real = [textIs[0].value.trim(), textIs[1].value.trim()].filter(Boolean);
+      let prompt = `Make one clear picture that looks exactly like this: ${idea}.`;
+      if (real.length) prompt += ` The real thing is ${real.join('. ')}.`;
+      prompt += ' Centered, detailed, no words, no letters.';
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&safe=true`;
     const blob = await fetchPicture(url);
     if (!blob.type.startsWith('image/')) throw new Error('The picture maker did not send a picture.');
     const blobUrl = URL.createObjectURL(blob);
@@ -136,13 +139,13 @@ async function generatePicture() {
     }
     slotLook.src = aiCanvas.toDataURL('image/jpeg', 0.95);
     slotLook.hidden = false;
-    genStatus.textContent = 'Slot 1 has the picture. You can still type in the slot.';
+    genStatus.textContent = 'The picture looks like what you said. You can print it now.';
     updateFinish();
   } catch (error) {
     genStatus.textContent = error.message || 'The picture maker did not answer.';
   } finally {
     generateBtn.disabled = false;
-    generateBtn.textContent = 'Fill slot 1';
+    generateBtn.textContent = 'Make it look like what you said';
   }
 }
 
@@ -267,6 +270,17 @@ function drawSlot(ctx, source, text, x, y, w, h) {
   wrapText(ctx, text, x + 28, y + h - captionH + 36, w - 56, 40);
 }
 
+function drawSaidPicture(ctx, said) {
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 1600, 2060);
+  drawContain(ctx, aiCanvas, 50, 40, 1500, 1500);
+  ctx.fillStyle = '#202124';
+  ctx.font = '42px Georgia, serif';
+  wrapText(ctx, said, 70, 1600, 1460, 52);
+  if (realPhotos[0]) drawContain(ctx, realPhotos[0], 70, 1780, 680, 220);
+  if (realPhotos[1]) drawContain(ctx, realPhotos[1], 850, 1780, 680, 220);
+}
+
 function drawPage() {
   const canvas = document.createElement('canvas');
   fitCanvas(canvas, 1600, 2060);
@@ -274,18 +288,22 @@ function drawPage() {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   const texts = slotTexts();
-  const rows = [
-    ['Slot 1. What it should look like', aiCanvas, texts[0]],
-    ['Slot 2. What it is', realPhotos[0], texts[1]],
-    ['Slot 3. What it is', realPhotos[1], texts[2]],
-  ];
-  rows.forEach((row, index) => {
-    const y = 36 + index * 670;
-    ctx.fillStyle = '#202124';
-    ctx.font = 'bold 40px Georgia, serif';
-    ctx.fillText(row[0], 50, y + 42);
-    drawSlot(ctx, row[1], row[2], 50, y + 58, 1500, 580);
-  });
+  if (aiCanvas) {
+    drawSaidPicture(ctx, texts[0]);
+  } else {
+    const rows = [
+      ['Slot 1. What it should look like', null, texts[0]],
+      ['Slot 2. What it is', realPhotos[0], texts[1]],
+      ['Slot 3. What it is', realPhotos[1], texts[2]],
+    ];
+    rows.forEach((row, index) => {
+      const y = 36 + index * 670;
+      ctx.fillStyle = '#202124';
+      ctx.font = 'bold 40px Georgia, serif';
+      ctx.fillText(row[0], 50, y + 42);
+      drawSlot(ctx, row[1], row[2], 50, y + 58, 1500, 580);
+    });
+  }
 
   pageCanvas = canvas;
   const docCtx = docPage.getContext('2d');
