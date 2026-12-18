@@ -258,6 +258,11 @@ button:disabled {
   text-align: left;
 }
 
+#story-species {
+  min-height: 72px;
+  text-align: left;
+}
+
 .story-preview {
   display: grid;
   gap: 16px;

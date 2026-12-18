@@ -4,6 +4,7 @@ const docScreen = document.getElementById('doc');
 const storyScreen = document.getElementById('story');
 const storyFileScreen = document.getElementById('story-file');
 const storyBox = document.getElementById('story-text');
+const speciesBox = document.getElementById('story-species');
 const storyStatus = document.getElementById('story-status');
 const storyPreview = document.getElementById('story-preview');
 const makeStoryBtn = document.getElementById('make-story');
@@ -221,11 +222,19 @@ function storyScenes(text) {
   return scenes.slice(0, max);
 }
 
-function storyPicturePrompt(scene, story) {
+function speciesWords(species) {
+  const said = species.trim();
+  if (!said) return '';
+  return /^(a|an|the)\b/i.test(said) ? said : `a ${said}`;
+}
+
+function storyPicturePrompt(scene, story, species) {
   const asked = /\bsort\s+of\s+look\b|\bstyle\b|\blook\b|\blike\b/i.test(story);
   const known = looks.find((look) => look[1].test(story) && (asked || look[4]));
   const named = story.match(/\b([a-z0-9][a-z0-9' -]{1,30}?)\s+sort\s+of\s+look\b/i);
-  const who = (sceneSubject(scene, story) || 'this part of the story').slice(0, 500);
+  const sceneWords = (sceneSubject(scene, story) || 'this part of the story').slice(0, 500);
+  const kind = speciesWords(species);
+  const who = kind ? `${kind}, ${sceneWords}` : sceneWords;
   if (!known && !named) return who;
   const art = known
     ? known[3]
@@ -410,9 +419,15 @@ function showStoryFile(scenes, photos) {
 
 async function makeStory() {
   const story = storyBox.value.trim();
+  const species = speciesBox.value.trim();
   if (!story) {
     storyStatus.textContent = 'Type the story first.';
     storyBox.focus();
+    return;
+  }
+  if (!species) {
+    storyStatus.textContent = 'Type what the species is.';
+    speciesBox.focus();
     return;
   }
   const scenes = storyScenes(story);
@@ -423,7 +438,7 @@ async function makeStory() {
   try {
     for (let index = 0; index < scenes.length; index += 1) {
       storyStatus.textContent = `Making photo ${index + 1} of ${scenes.length}…`;
-      const prompt = storyPicturePrompt(scenes[index], story);
+      const prompt = storyPicturePrompt(scenes[index], story, species);
       const seed = Math.floor(Math.random() * 1e9);
       const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&private=true&safe=true`;
       const blob = await fetchPicture(url);

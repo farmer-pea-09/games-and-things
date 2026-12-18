@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=19">
+  <link rel="stylesheet" href="css/page-scan.css?v=20">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -97,8 +97,10 @@
   <section id="story" class="screen story-screen hidden" hidden>
     <p class="kicker">Story Mode</p>
     <h1>Type a story</h1>
-    <p class="lead">Type the story. It makes a photo for each part, then downloads a file you can open in Google Docs and print.</p>
+    <p class="lead">Type the story. In the other box, type what the species is. It makes a photo for each part, then downloads a file you can open in Google Docs and print.</p>
     <textarea id="story-text" rows="10" maxlength="2400" placeholder="Type the story" aria-label="The story"></textarea>
+    <label class="prompt-label" for="story-species">What the species is</label>
+    <textarea id="story-species" rows="2" maxlength="240" placeholder="Type what the species is" aria-label="What the species is"></textarea>
     <button id="make-story" type="button">Make the story photos</button>
     <p id="story-status" class="status">Each photo can take about a minute.</p>
     <button id="story-back" class="ghost" type="button">Back to the slots</button>
@@ -116,6 +118,6 @@
     </div>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=23"></script>
+  <script type="module" src="js/page-scan.js?v=24"></script>
 </body>
 </html>
