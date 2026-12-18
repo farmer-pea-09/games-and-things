@@ -55,9 +55,12 @@ function coverMap(srcW, srcH, viewW, viewH) {
 function drawContain(ctx, source, x, y, w, h) {
   const sw = source.videoWidth || source.naturalWidth || source.width;
   const sh = source.videoHeight || source.naturalHeight || source.height;
+  if (!sw || !sh) return;
   const scale = Math.min(w / sw, h / sh);
   const dw = sw * scale;
   const dh = sh * scale;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(source, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
 
@@ -121,7 +124,7 @@ async function generatePicture() {
   try {
     const seed = Math.floor(Math.random() * 1e9);
     const prompt = `${idea}, one clear picture, centered, no words, no letters`;
-    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&safe=true`;
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&seed=${seed}&safe=true`;
     const blob = await fetchPicture(url);
     if (!blob.type.startsWith('image/')) throw new Error('The picture maker did not send a picture.');
     const blobUrl = URL.createObjectURL(blob);
@@ -131,7 +134,7 @@ async function generatePicture() {
     } finally {
       URL.revokeObjectURL(blobUrl);
     }
-    slotLook.src = aiCanvas.toDataURL('image/jpeg', 0.9);
+    slotLook.src = aiCanvas.toDataURL('image/jpeg', 0.95);
     slotLook.hidden = false;
     genStatus.textContent = 'Slot 1 has the picture. You can still type in the slot.';
     updateFinish();
@@ -145,8 +148,8 @@ async function generatePicture() {
 
 async function openCameraStream() {
   const tries = [
-    { facingMode: { exact: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
-    { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+    { facingMode: { exact: facing }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+    { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1080 } },
     { facingMode: facing },
     true,
   ];
@@ -252,21 +255,21 @@ function drawSlot(ctx, source, text, x, y, w, h) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(x, y, w, h);
   ctx.strokeStyle = '#1a73e8';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
-  let textTop = y + 36;
-  if (source) {
-    drawCover(ctx, source, x + 10, y + 10, w - 20, 140);
-    textTop = y + 178;
-  }
+  ctx.lineWidth = 6;
+  ctx.strokeRect(x + 4, y + 4, w - 8, h - 8);
+  const pad = 18;
+  const captionH = 110;
+  const photoTop = y + pad;
+  const photoH = h - captionH - pad;
+  if (source) drawContain(ctx, source, x + pad, photoTop, w - pad * 2, photoH);
   ctx.fillStyle = '#202124';
-  ctx.font = '22px Georgia, serif';
-  wrapText(ctx, text, x + 18, textTop, w - 36, 28);
+  ctx.font = '34px Georgia, serif';
+  wrapText(ctx, text, x + 28, y + h - captionH + 36, w - 56, 40);
 }
 
 function drawPage() {
   const canvas = document.createElement('canvas');
-  fitCanvas(canvas, 816, 1056);
+  fitCanvas(canvas, 1600, 2060);
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -277,11 +280,11 @@ function drawPage() {
     ['Slot 3. What it is', realPhotos[1], texts[2]],
   ];
   rows.forEach((row, index) => {
-    const y = 28 + index * 340;
+    const y = 36 + index * 670;
     ctx.fillStyle = '#202124';
-    ctx.font = 'bold 26px Georgia, serif';
-    ctx.fillText(row[0], 36, y + 28);
-    drawSlot(ctx, row[1], row[2], 36, y + 44, 744, 270);
+    ctx.font = 'bold 40px Georgia, serif';
+    ctx.fillText(row[0], 50, y + 42);
+    drawSlot(ctx, row[1], row[2], 50, y + 58, 1500, 580);
   });
 
   pageCanvas = canvas;
@@ -296,7 +299,7 @@ function updateFinish() {
 
 function showRealSlot(index, photo) {
   const img = slotIs[index];
-  img.src = photo.toDataURL('image/jpeg', 0.85);
+  img.src = photo.toDataURL('image/jpeg', 0.95);
   img.hidden = false;
 }
 
@@ -380,7 +383,7 @@ function xml(text) {
 }
 
 async function jpegBytes(canvas) {
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
   return new Uint8Array(await blob.arrayBuffer());
 }
 
