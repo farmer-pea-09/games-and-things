@@ -181,8 +181,8 @@ async function startCamera() {
     video.muted = true;
     await video.play();
     camStatus.textContent = photoTarget === 0
-      ? 'Slot 2. Fit what it is in the box, then tap the round button.'
-      : 'Slot 3. Fit what it is in the box, then tap the round button.';
+      ? 'Slot 2. Fit what it is in the box, then tap the round photo button. That combines the slots into a printable file.'
+      : 'Slot 3. Fit what it is in the box, then tap the round photo button. That combines the slots into a printable file.';
   } catch (err) {
     camStatus.textContent = photoTarget === 0
       ? 'Camera did not open. Tap Photos for slot 2.'
@@ -294,7 +294,9 @@ function drawPage() {
 }
 
 function updateFinish() {
-  finishBtn.disabled = slotTexts().some((text) => !text);
+  const hasText = slotTexts().some(Boolean);
+  const hasPicture = Boolean(aiCanvas || realPhotos[0] || realPhotos[1]);
+  finishBtn.disabled = !(hasText || hasPicture);
 }
 
 function showRealSlot(index, photo) {
@@ -303,13 +305,14 @@ function showRealSlot(index, photo) {
   img.hidden = false;
 }
 
-function addRealPhoto(photo) {
+async function addRealPhoto(photo) {
   const index = photoTarget;
   realPhotos[index] = photo;
   showRealSlot(index, photo);
   updateFinish();
   stopCamera();
-  show(makeScreen);
+  camStatus.textContent = 'Combining the slots into a printable file…';
+  await makePrintableFile();
 }
 
 function snapFromVideo() {
@@ -324,140 +327,74 @@ function snapFromVideo() {
   }
 }
 
-function crc32(bytes) {
-  let c = ~0;
-  for (let i = 0; i < bytes.length; i += 1) {
-    c ^= bytes[i];
-    for (let bit = 0; bit < 8; bit += 1) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
-  }
-  return ~c >>> 0;
-}
-
-function zipStore(files) {
-  const encoder = new TextEncoder();
-  const parts = [];
-  const central = [];
-  let offset = 0;
-  for (const file of files) {
-    const name = encoder.encode(file.name);
-    const crc = crc32(file.data);
-    const local = new Uint8Array(30 + name.length);
-    const view = new DataView(local.buffer);
-    view.setUint32(0, 0x04034b50, true);
-    view.setUint16(4, 20, true);
-    view.setUint32(14, crc, true);
-    view.setUint32(18, file.data.length, true);
-    view.setUint32(22, file.data.length, true);
-    view.setUint16(26, name.length, true);
-    local.set(name, 30);
-    parts.push(local, file.data);
-    const cen = new Uint8Array(46 + name.length);
-    const cenView = new DataView(cen.buffer);
-    cenView.setUint32(0, 0x02014b50, true);
-    cenView.setUint16(4, 20, true);
-    cenView.setUint16(6, 20, true);
-    cenView.setUint32(16, crc, true);
-    cenView.setUint32(20, file.data.length, true);
-    cenView.setUint32(24, file.data.length, true);
-    cenView.setUint16(28, name.length, true);
-    cenView.setUint32(42, offset, true);
-    cen.set(name, 46);
-    central.push(cen);
-    offset += local.length + file.data.length;
-  }
-  const centralSize = central.reduce((sum, part) => sum + part.length, 0);
-  const end = new Uint8Array(22);
-  const endView = new DataView(end.buffer);
-  endView.setUint32(0, 0x06054b50, true);
-  endView.setUint16(8, files.length, true);
-  endView.setUint16(10, files.length, true);
-  endView.setUint32(12, centralSize, true);
-  endView.setUint32(16, offset, true);
-  return new Blob([...parts, ...central, end], {
-    type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  });
-}
-
-function xml(text) {
-  return new TextEncoder().encode(text);
-}
 
 async function jpegBytes(canvas) {
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
   return new Uint8Array(await blob.arrayBuffer());
 }
 
-async function downloadGoogleDoc() {
-  drawPage();
-  if (!pageCanvas) return;
-  const image = await jpegBytes(pageCanvas);
-  const cx = 7315200;
-  const cy = Math.round(cx * (pageCanvas.height / pageCanvas.width));
-  const docx = zipStore([
-    {
-      name: '[Content_Types].xml',
-      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Default Extension="jpeg" ContentType="image/jpeg"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>`),
-    },
-    {
-      name: '_rels/.rels',
-      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`),
-    },
-    {
-      name: 'word/_rels/document.xml.rels',
-      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rIdImage" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/page.jpg"/>
-</Relationships>`),
-    },
-    {
-      name: 'word/document.xml',
-      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-  <w:body>
-    <w:p>
-      <w:r>
-        <w:drawing>
-          <wp:inline>
-            <wp:extent cx="${cx}" cy="${cy}"/>
-            <wp:docPr id="1" name="Whole page"/>
-            <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
-            <a:graphic>
-              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
-                <pic:pic>
-                  <pic:nvPicPr><pic:cNvPr id="0" name="page.jpg"/><pic:cNvPicPr/></pic:nvPicPr>
-                  <pic:blipFill><a:blip r:embed="rIdImage"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
-                  <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
-                </pic:pic>
-              </a:graphicData>
-            </a:graphic>
-          </wp:inline>
-        </w:drawing>
-      </w:r>
-    </w:p>
-    <w:sectPr>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="360" w:right="360" w:bottom="360" w:left="360" w:header="0" w:footer="0" w:gutter="0"/>
-    </w:sectPr>
-  </w:body>
-</w:document>`),
-    },
-    { name: 'word/media/page.jpg', data: image },
+function pdfWithPicture(jpeg, pixelW, pixelH) {
+  const pageW = 612;
+  const pageH = 792;
+  const margin = 18;
+  const scale = Math.min((pageW - margin * 2) / pixelW, (pageH - margin * 2) / pixelH);
+  const dw = pixelW * scale;
+  const dh = pixelH * scale;
+  const x = (pageW - dw) / 2;
+  const y = (pageH - dh) / 2;
+  const content = `q\n${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm\n/Im0 Do\nQ\n`;
+  const encoder = new TextEncoder();
+  const chunks = [];
+  const offsets = [];
+  let length = 0;
+  const push = (data) => {
+    const bytes = typeof data === 'string' ? encoder.encode(data) : data;
+    chunks.push(bytes);
+    length += bytes.length;
+  };
+  const obj = (parts) => {
+    offsets.push(length);
+    push(`${offsets.length} 0 obj\n`);
+    parts.forEach(push);
+    push('\nendobj\n');
+  };
+  push('%PDF-1.4\n');
+  obj(['<< /Type /Catalog /Pages 2 0 R >>']);
+  obj(['<< /Type /Pages /Count 1 /Kids [3 0 R] >>']);
+  obj([`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`]);
+  const contentBytes = encoder.encode(content);
+  obj([`<< /Length ${contentBytes.length} >>\nstream\n`, contentBytes, '\nendstream']);
+  obj([
+    `<< /Type /XObject /Subtype /Image /Width ${pixelW} /Height ${pixelH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,
+    jpeg,
+    '\nendstream',
   ]);
+  const xrefAt = length;
+  let xref = `xref\n0 ${offsets.length + 1}\n0000000000 65535 f \n`;
+  offsets.forEach((offset) => {
+    xref += `${String(offset).padStart(10, '0')} 00000 n \n`;
+  });
+  xref += `trailer\n<< /Size ${offsets.length + 1} /Root 1 0 R >>\nstartxref\n${xrefAt}\n%%EOF`;
+  push(xref);
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+function saveFile(blob, name) {
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(docx);
-  link.download = 'page-picture.docx';
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
+
+async function makePrintableFile() {
+  drawPage();
+  if (!pageCanvas) return;
+  const image = await jpegBytes(pageCanvas);
+  saveFile(pdfWithPicture(image, pageCanvas.width, pageCanvas.height), 'page-picture.pdf');
+  show(docScreen);
+}
+
 
 function openSlot(index) {
   photoTarget = index;
@@ -471,9 +408,7 @@ generateBtn.addEventListener('click', generatePicture);
 document.getElementById('shot-1').addEventListener('click', () => openSlot(0));
 document.getElementById('shot-2').addEventListener('click', () => openSlot(1));
 finishBtn.addEventListener('click', () => {
-  if (slotTexts().some((text) => !text)) return;
-  drawPage();
-  show(docScreen);
+  makePrintableFile();
 });
 promptBox.addEventListener('input', updateFinish);
 textIs[0].addEventListener('input', updateFinish);
@@ -502,6 +437,6 @@ document.getElementById('file-input').addEventListener('change', (event) => {
   };
   image.src = URL.createObjectURL(file);
 });
-document.getElementById('download-doc').addEventListener('click', downloadGoogleDoc);
+document.getElementById('download-doc').addEventListener('click', makePrintableFile);
 document.getElementById('retake').addEventListener('click', () => show(makeScreen));
 document.getElementById('start-over').addEventListener('click', () => show(makeScreen));
