@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=5">
+  <link rel="stylesheet" href="css/page-scan.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -44,9 +44,10 @@
     <div class="cam-bar">
       <button id="cam-cancel" type="button">Back</button>
       <button id="shutter" type="button" aria-label="Take photo"></button>
+      <button id="cam-flip" type="button">Flip</button>
       <label class="upload-btn cam-upload">
-        Pick
-        <input id="file-input" type="file" accept="image/*" capture="environment">
+        Photos
+        <input id="file-input" type="file" accept="image/*">
       </label>
     </div>
   </section>
@@ -67,6 +68,6 @@
     <p class="status">In Google Docs, choose File, then Open, then Upload, and pick the file you just downloaded.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=5"></script>
+  <script type="module" src="js/page-scan.js?v=6"></script>
 </body>
 </html>

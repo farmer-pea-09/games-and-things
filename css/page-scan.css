@@ -144,8 +144,15 @@ button:disabled {
   box-shadow: none;
 }
 
+.upload-btn {
+  position: relative;
+}
+
 .upload-btn input {
-  display: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  font-size: 16px;
 }
 
 .ai-wrap {
@@ -172,25 +179,18 @@ button:disabled {
   background: #000;
 }
 
-#cam,
-#view {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 #cam {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  pointer-events: none;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
 }
 
 #view {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: #000;
+  display: none;
 }
 
 .page-guide {
@@ -257,6 +257,8 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
+  gap: 8px;
+  padding: 0 12px;
 }
 
 .cam-bar button,

@@ -15,7 +15,7 @@ const camStatus = document.getElementById('cam-status');
 const docPage = document.getElementById('doc-page');
 
 let stream = null;
-let viewLoop = 0;
+let facing = 'environment';
 let aiCanvas = null;
 let photoCanvas = null;
 let pageCanvas = null;
@@ -41,6 +41,15 @@ function coverMap(srcW, srcH, viewW, viewH) {
     ox: (viewW - srcW * scale) / 2,
     oy: (viewH - srcH * scale) / 2,
   };
+}
+
+function drawContain(ctx, source, x, y, w, h) {
+  const sw = source.videoWidth || source.naturalWidth || source.width;
+  const sh = source.videoHeight || source.naturalHeight || source.height;
+  const scale = Math.min(w / sw, h / sh);
+  const dw = sw * scale;
+  const dh = sh * scale;
+  ctx.drawImage(source, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
 
 function drawCover(ctx, source, x, y, w, h) {
@@ -127,41 +136,44 @@ async function generatePicture() {
   }
 }
 
-function paintViewFrame() {
-  const w = view.clientWidth || window.innerWidth;
-  const h = view.clientHeight || window.innerHeight;
-  if (view.width !== w || view.height !== h) fitCanvas(view, w, h);
-  if (video.videoWidth) {
-    const map = coverMap(video.videoWidth, video.videoHeight, w, h);
-    viewCtx.drawImage(video, map.ox, map.oy, video.videoWidth * map.scale, video.videoHeight * map.scale);
-  } else {
-    viewCtx.fillStyle = '#000';
-    viewCtx.fillRect(0, 0, w, h);
+async function openCameraStream() {
+  const tries = [
+    { facingMode: { exact: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+    { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+    { facingMode: facing },
+    true,
+  ];
+  let lastError = null;
+  for (const videoConstraints of tries) {
+    try {
+      return await navigator.mediaDevices.getUserMedia({ audio: false, video: videoConstraints });
+    } catch (error) {
+      lastError = error;
+    }
   }
-  viewLoop = requestAnimationFrame(paintViewFrame);
+  throw lastError || new Error('camera');
 }
 
 async function startCamera() {
   stopCamera();
   camStatus.textContent = 'Starting camera…';
   show(cameraScreen);
+  if (!navigator.mediaDevices?.getUserMedia) {
+    camStatus.textContent = 'This browser cannot open the camera. Tap Photos and choose the page.';
+    return;
+  }
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-    });
+    stream = await openCameraStream();
     video.srcObject = stream;
+    video.muted = true;
     await video.play();
-    camStatus.textContent = 'Fit the whole page in the box. That whole page goes into the Google Doc.';
-    if (!viewLoop) viewLoop = requestAnimationFrame(paintViewFrame);
+    camStatus.textContent = 'Fit the whole page in the box, then tap the round button.';
   } catch (err) {
-    camStatus.textContent = 'Camera blocked. Tap Pick and choose a photo of the whole page.';
+    camStatus.textContent = 'Camera did not open. Tap Photos and choose a picture of the page.';
   }
 }
 
 function stopCamera() {
-  if (viewLoop) cancelAnimationFrame(viewLoop);
-  viewLoop = 0;
   stream?.getTracks().forEach((track) => track.stop());
   stream = null;
   video.srcObject = null;
@@ -174,11 +186,16 @@ function frameRectOnScreen() {
 
 function cropVideoToFrame() {
   const rect = frameRectOnScreen();
-  const map = coverMap(video.videoWidth, video.videoHeight, view.clientWidth || window.innerWidth, view.clientHeight || window.innerHeight);
-  const x = Math.max(0, (rect.x - map.ox) / map.scale);
-  const y = Math.max(0, (rect.y - map.oy) / map.scale);
-  const w = Math.min(video.videoWidth - x, rect.w / map.scale);
-  const h = Math.min(video.videoHeight - y, rect.h / map.scale);
+  const box = video.getBoundingClientRect();
+  const map = coverMap(video.videoWidth, video.videoHeight, box.width || window.innerWidth, box.height || window.innerHeight);
+  let x = (rect.x - box.left - map.ox) / map.scale;
+  let y = (rect.y - box.top - map.oy) / map.scale;
+  let w = rect.w / map.scale;
+  let h = rect.h / map.scale;
+  x = Math.max(0, Math.min(video.videoWidth - 1, x));
+  y = Math.max(0, Math.min(video.videoHeight - 1, y));
+  w = Math.max(1, Math.min(video.videoWidth - x, w));
+  h = Math.max(1, Math.min(video.videoHeight - y, h));
   const canvas = document.createElement('canvas');
   fitCanvas(canvas, w, h);
   canvas.getContext('2d').drawImage(video, x, y, w, h, 0, 0, canvas.width, canvas.height);
@@ -209,7 +226,7 @@ function drawPage() {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#f4efe4';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (photoCanvas) drawCover(ctx, photoCanvas, 0, 0, canvas.width, canvas.height);
+  if (photoCanvas) drawContain(ctx, photoCanvas, 0, 0, canvas.width, canvas.height);
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
   ctx.fillRect(0, 0, canvas.width, 88);
@@ -238,10 +255,14 @@ function placeOnDoc(photo) {
 
 function snapFromVideo() {
   if (!video.videoWidth) {
-    camStatus.textContent = 'Camera is not ready yet.';
+    camStatus.textContent = 'Camera is not ready. Tap Photos and choose a picture of the page.';
     return;
   }
-  placeOnDoc(cropVideoToFrame());
+  try {
+    placeOnDoc(cropVideoToFrame());
+  } catch (err) {
+    camStatus.textContent = 'That photo did not save. Tap the round button again, or tap Photos.';
+  }
 }
 
 function crc32(bytes) {
@@ -386,6 +407,10 @@ document.getElementById('cam-cancel').addEventListener('click', () => {
   show(makeScreen);
 });
 document.getElementById('shutter').addEventListener('click', snapFromVideo);
+document.getElementById('cam-flip').addEventListener('click', () => {
+  facing = facing === 'environment' ? 'user' : 'environment';
+  startCamera();
+});
 document.getElementById('file-input').addEventListener('change', (event) => {
   const file = event.target.files?.[0];
   event.target.value = '';
@@ -394,6 +419,9 @@ document.getElementById('file-input').addEventListener('change', (event) => {
   image.onload = () => {
     placeOnDoc(canvasFromImage(image));
     URL.revokeObjectURL(image.src);
+  };
+  image.onerror = () => {
+    camStatus.textContent = 'That photo could not open. Try a different picture.';
   };
   image.src = URL.createObjectURL(file);
 });
