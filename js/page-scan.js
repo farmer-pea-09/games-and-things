@@ -261,16 +261,18 @@ function drawPage() {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#202124';
-  ctx.font = 'bold 28px Georgia, serif';
-  ctx.fillText('What it should look like', 36, 64);
-  drawSlot(ctx, aiCanvas, 36, 84, 744, 470);
-
-  ctx.fillStyle = '#202124';
-  ctx.font = 'bold 28px Georgia, serif';
-  ctx.fillText('What it is', 36, 610);
-  drawSlot(ctx, realPhotos[0], 36, 630, 360, 380);
-  drawSlot(ctx, realPhotos[1], 420, 630, 360, 380);
+  const rows = [
+    ['Slot 1. What it should look like', aiCanvas],
+    ['Slot 2. What it is', realPhotos[0]],
+    ['Slot 3. What it is', realPhotos[1]],
+  ];
+  rows.forEach((row, index) => {
+    const y = 28 + index * 340;
+    ctx.fillStyle = '#202124';
+    ctx.font = 'bold 26px Georgia, serif';
+    ctx.fillText(row[0], 36, y + 28);
+    drawSlot(ctx, row[1], 36, y + 44, 744, 270);
+  });
 
   pageCanvas = canvas;
   const docCtx = docPage.getContext('2d');
