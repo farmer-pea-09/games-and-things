@@ -181,6 +181,10 @@ h1 {
   background: linear-gradient(180deg, #e9c46a 0%, #2a9d8f 100%);
 }
 
+.game-card.pagescan {
+  background: linear-gradient(180deg, #9ad1ff 0%, #3d7ea6 100%);
+}
+
 .game-card.facetime {
   background: linear-gradient(180deg, #4cc9f0 0%, #7b2cbf 100%);
 }
