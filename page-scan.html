@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Scan</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=2">
+  <title>Page Picture</title>
+  <link rel="stylesheet" href="css/page-scan.css?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -12,68 +12,61 @@
 <body>
   <a class="home-link" href="index.html">← Games</a>
 
-  <section id="gate" class="screen">
+  <section id="make" class="screen">
     <p class="kicker">Games and Things</p>
-    <div class="page-hero" aria-hidden="true">📄</div>
-    <h1>Page Scan</h1>
-    <p class="lead">Take a photo of a printed page. The camera shows the box where the page has to go. The app then makes a clean photo of that page.</p>
-    <button id="open-cam" type="button">Open camera</button>
-    <label class="upload-btn">
-      Pick a photo
-      <input id="file-input" type="file" accept="image/*" capture="environment">
-    </label>
-    <div class="samples">
-      <p>No printed page handy? Try a sample photo</p>
-      <button id="sample-btn" type="button">Use sample page</button>
-    </div>
+    <div class="page-hero" aria-hidden="true">🖼️</div>
+    <h1>Page Picture</h1>
+    <p class="lead">The AI image generator makes a picture. Then you take a photo. The photo is put in the box on a Google Doc page.</p>
+    <label class="prompt-label" for="prompt">AI image generator</label>
+    <textarea id="prompt" rows="3" maxlength="240" placeholder="A red fox reading a book in a sunny park"></textarea>
+    <button id="generate" type="button">Make the picture</button>
+    <p id="gen-status" class="status">Type what the picture should be.</p>
+    <figure id="ai-wrap" class="ai-wrap hidden" hidden>
+      <img id="ai-image" alt="Picture made by the AI">
+      <figcaption>Picture made by the AI</figcaption>
+    </figure>
+    <button id="to-camera" type="button" disabled>Take the picture</button>
   </section>
 
   <section id="camera" class="screen camera-screen hidden" hidden>
     <video id="cam" playsinline autoplay muted></video>
     <canvas id="view"></canvas>
     <div class="page-guide" aria-hidden="true">
-      <div id="page-frame" class="page-frame">
+      <div id="shot-frame" class="shot-frame">
         <span class="corner tl"></span>
         <span class="corner tr"></span>
         <span class="corner bl"></span>
         <span class="corner br"></span>
-        <p>Put the printed page in this box</p>
+        <p>Take the picture in this box. It goes here on the Google Doc page.</p>
       </div>
     </div>
     <p id="cam-status" class="cam-status">Starting camera…</p>
     <div class="cam-bar">
       <button id="cam-cancel" type="button">Back</button>
       <button id="shutter" type="button" aria-label="Take photo"></button>
-      <button id="cam-flip" type="button">Flip</button>
+      <label class="upload-btn cam-upload">
+        Pick
+        <input id="file-input" type="file" accept="image/*" capture="environment">
+      </label>
     </div>
   </section>
 
-  <section id="busy" class="screen busy-screen hidden" hidden>
-    <canvas id="preview" width="340" height="440"></canvas>
-    <p class="scan-line">Making the page photo…</p>
-  </section>
-
-  <section id="result" class="screen result-screen hidden" hidden>
-    <p class="kicker">Page photo</p>
-    <h2>This is the photo the app made</h2>
-    <p class="lead">The printed page was cropped out of the camera shot and cleaned up.</p>
-    <div class="shot-pair">
-      <figure>
-        <canvas id="raw-shot" width="280" height="360"></canvas>
-        <figcaption>Camera photo</figcaption>
-      </figure>
-      <figure>
-        <canvas id="page-shot" width="280" height="360"></canvas>
-        <figcaption>Page photo the app made</figcaption>
-      </figure>
+  <section id="doc" class="screen doc-screen hidden" hidden>
+    <p class="kicker">Google Doc page</p>
+    <h2>The picture is on the page</h2>
+    <p class="lead">The box is the spot from the camera. Download this page, then open it in Google Docs.</p>
+    <div class="doc-sheet">
+      <div class="doc-bar">Google Doc</div>
+      <canvas id="doc-page" width="816" height="1056"></canvas>
     </div>
     <div class="result-actions">
-      <button id="download-btn" type="button">Download page photo</button>
-      <button id="scan-again" type="button">Scan another</button>
-      <button id="result-back" class="ghost" type="button">Home</button>
+      <button id="download-doc" type="button">Download the Google Doc</button>
+      <button id="retake" type="button">Take another picture</button>
+      <button id="start-over" class="ghost" type="button">New AI picture</button>
     </div>
+    <p class="status">In Google Docs, choose File, then Open, then Upload, and pick the file you just downloaded.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js"></script>
+  <script type="module" src="js/page-scan.js?v=4"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ body {
 }
 
 body {
-  padding: 20px 16px 40px;
+  padding: 20px 16px 48px;
 }
 
 .hidden {
@@ -37,7 +37,7 @@ body {
 }
 
 .screen {
-  max-width: 520px;
+  max-width: 560px;
   margin: 56px auto 0;
   text-align: center;
 }
@@ -52,7 +52,6 @@ body {
 
 .page-hero {
   font-size: 64px;
-  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.35));
   margin-bottom: 18px;
 }
 
@@ -65,11 +64,36 @@ h2 {
   margin-bottom: 16px;
 }
 
-.lead {
+.lead,
+.status,
+.shot-frame p,
+figcaption {
   font-size: 16px;
   line-height: 1.55;
   color: #d5deee;
-  margin-bottom: 24px;
+}
+
+.lead {
+  margin-bottom: 22px;
+}
+
+.prompt-label {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #9ad1ff;
+  margin-bottom: 10px;
+}
+
+textarea {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 3px solid #000;
+  background: #fff;
+  color: #1a120c;
+  font: 16px/1.45 'IBM Plex Sans', sans-serif;
+  resize: vertical;
 }
 
 button,
@@ -83,24 +107,29 @@ button,
   box-shadow: 3px 3px 0 #000;
 }
 
-#open-cam,
-#download-btn,
-#scan-again,
-#shutter,
-#sample-btn {
+#generate,
+#to-camera,
+#download-doc,
+#retake,
+#shutter {
   background: #9ad1ff;
   color: #10141c;
 }
 
-#open-cam,
-#download-btn,
-#scan-again,
+#generate,
+#to-camera,
+#download-doc,
+#retake,
 .upload-btn,
-.ghost,
-#sample-btn {
+.ghost {
   display: inline-block;
   padding: 14px 18px;
-  margin: 0 6px 12px;
+  margin: 8px 6px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .upload-btn {
@@ -119,20 +148,20 @@ button,
   display: none;
 }
 
-.samples {
-  margin: 28px 0 18px;
-  padding: 16px;
-  border: 3px solid #9ad1ff;
-  background: rgba(0, 0, 0, 0.28);
+.ai-wrap {
+  margin: 16px auto;
 }
 
-.samples p,
-.cam-status,
-.scan-line,
-.page-frame p,
-figcaption {
-  font-size: 14px;
-  color: #d5deee;
+#ai-image {
+  width: min(100%, 320px);
+  height: auto;
+  border: 4px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  background: #fff;
+}
+
+.ai-wrap figcaption {
+  margin-top: 8px;
 }
 
 .camera-screen {
@@ -174,24 +203,24 @@ figcaption {
   pointer-events: none;
 }
 
-.page-frame {
+.shot-frame {
   position: relative;
-  width: min(72vw, 340px);
-  height: min(92vw, 440px);
-  max-height: calc(100vh - 180px);
+  width: min(78vw, 420px);
+  aspect-ratio: 1;
   border: 3px solid #fff;
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.page-frame p {
+.shot-frame p {
   position: absolute;
   left: 50%;
-  bottom: -36px;
+  bottom: -72px;
   transform: translateX(-50%);
-  width: 240px;
+  width: min(280px, 80vw);
   color: #fff;
   text-shadow: 0 1px 4px #000;
+  font-size: 14px;
 }
 
 .corner {
@@ -209,11 +238,12 @@ figcaption {
 .cam-status {
   position: absolute;
   top: 56px;
-  left: 0;
-  right: 0;
+  left: 16px;
+  right: 16px;
   z-index: 3;
   text-align: center;
   color: #fff;
+  font-size: 14px;
 }
 
 .cam-bar {
@@ -227,9 +257,11 @@ figcaption {
   justify-content: space-evenly;
 }
 
-.cam-bar button {
+.cam-bar button,
+.cam-upload {
   color: #f4efe4;
   background: #10141c;
+  margin: 0;
 }
 
 #shutter {
@@ -238,50 +270,35 @@ figcaption {
   border-radius: 50%;
   border: 6px solid #f4efe4;
   box-shadow: 0 0 0 4px #000;
+  padding: 0;
 }
 
-.busy-screen,
-.result-screen {
-  margin-top: 64px;
+.doc-screen {
+  max-width: 720px;
 }
 
-.result-screen {
-  max-width: 760px;
-}
-
-#preview,
-#raw-shot,
-#page-shot {
-  width: min(100%, 280px);
-  height: auto;
-  background: #fff;
-  border: 4px solid #000;
+.doc-sheet {
+  margin: 8px auto 18px;
+  max-width: 420px;
+  background: #e8eaed;
+  border: 3px solid #000;
   box-shadow: 4px 4px 0 #000;
 }
 
-.shot-pair {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
-  margin: 8px 0 24px;
+.doc-bar {
+  padding: 10px 12px;
+  background: #1a73e8;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  text-align: left;
 }
 
-.shot-pair figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: min(100%, 280px);
-  min-width: 0;
-}
-
-.shot-pair canvas {
+#doc-page {
+  display: block;
   width: 100%;
-}
-
-.result-actions {
-  margin-top: 8px;
+  height: auto;
+  background: #fff;
 }
 
 @media (max-width: 520px) {

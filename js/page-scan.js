@@ -1,23 +1,28 @@
-const gate = document.getElementById('gate');
+const makeScreen = document.getElementById('make');
 const cameraScreen = document.getElementById('camera');
-const busyScreen = document.getElementById('busy');
-const resultScreen = document.getElementById('result');
+const docScreen = document.getElementById('doc');
+const promptBox = document.getElementById('prompt');
+const generateBtn = document.getElementById('generate');
+const genStatus = document.getElementById('gen-status');
+const aiWrap = document.getElementById('ai-wrap');
+const aiImage = document.getElementById('ai-image');
+const toCamera = document.getElementById('to-camera');
 const video = document.getElementById('cam');
 const view = document.getElementById('view');
 const viewCtx = view.getContext('2d');
-const pageFrame = document.getElementById('page-frame');
+const shotFrame = document.getElementById('shot-frame');
 const camStatus = document.getElementById('cam-status');
-const preview = document.getElementById('preview');
-const rawShot = document.getElementById('raw-shot');
-const pageShot = document.getElementById('page-shot');
+const docPage = document.getElementById('doc-page');
 
 let stream = null;
-let facing = 'environment';
 let viewLoop = 0;
-let lastPageUrl = '';
+let aiCanvas = null;
+let photoCanvas = null;
+let pageCanvas = null;
+let idea = '';
 
 function show(screen) {
-  for (const node of [gate, cameraScreen, busyScreen, resultScreen]) {
+  for (const node of [makeScreen, cameraScreen, docScreen]) {
     const on = node === screen;
     node.hidden = !on;
     node.classList.toggle('hidden', !on);
@@ -29,11 +34,6 @@ function fitCanvas(canvas, width, height) {
   canvas.height = Math.max(1, Math.round(height));
 }
 
-function copyCanvas(from, to) {
-  fitCanvas(to, from.width, from.height);
-  to.getContext('2d').drawImage(from, 0, 0);
-}
-
 function coverMap(srcW, srcH, viewW, viewH) {
   const scale = Math.max(viewW / srcW, viewH / srcH);
   return {
@@ -43,138 +43,88 @@ function coverMap(srcW, srcH, viewW, viewH) {
   };
 }
 
-function frameRectOnScreen() {
-  const box = pageFrame.getBoundingClientRect();
-  return { x: box.left, y: box.top, w: box.width, h: box.height };
+function drawCover(ctx, source, x, y, w, h) {
+  const sw = source.videoWidth || source.naturalWidth || source.width;
+  const sh = source.videoHeight || source.naturalHeight || source.height;
+  const scale = Math.max(w / sw, h / sh);
+  const dw = sw * scale;
+  const dh = sh * scale;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  ctx.drawImage(source, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  ctx.restore();
 }
 
-function screenRectToSource(rect, srcW, srcH, viewW, viewH) {
-  const map = coverMap(srcW, srcH, viewW, viewH);
-  const x = (rect.x - map.ox) / map.scale;
-  const y = (rect.y - map.oy) / map.scale;
-  const w = rect.w / map.scale;
-  const h = rect.h / map.scale;
-  const left = Math.max(0, Math.min(srcW - 1, x));
-  const top = Math.max(0, Math.min(srcH - 1, y));
-  return {
-    x: left,
-    y: top,
-    w: Math.max(1, Math.min(srcW - left, w)),
-    h: Math.max(1, Math.min(srcH - top, h)),
-  };
-}
-
-function cropCanvas(source, rect) {
+function canvasFromImage(image) {
   const canvas = document.createElement('canvas');
-  fitCanvas(canvas, rect.w, rect.h);
-  canvas.getContext('2d').drawImage(
-    source,
-    rect.x,
-    rect.y,
-    rect.w,
-    rect.h,
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
+  fitCanvas(canvas, image.naturalWidth || image.width, image.naturalHeight || image.height);
+  canvas.getContext('2d').drawImage(image, 0, 0);
   return canvas;
 }
 
-function brightness(r, g, b) {
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error('The picture did not load.'));
+    image.src = src;
+  });
 }
 
-function findPageBox(canvas) {
-  const maxSide = 220;
-  const scale = Math.min(1, maxSide / Math.max(canvas.width, canvas.height));
-  const w = Math.max(8, Math.round(canvas.width * scale));
-  const h = Math.max(8, Math.round(canvas.height * scale));
-  const small = document.createElement('canvas');
-  fitCanvas(small, w, h);
-  const ctx = small.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(canvas, 0, 0, w, h);
-  const { data } = ctx.getImageData(0, 0, w, h);
-
-  const values = new Float32Array(w * h);
-  let sum = 0;
-  for (let i = 0, p = 0; i < data.length; i += 4, p += 1) {
-    const v = brightness(data[i], data[i + 1], data[i + 2]);
-    values[p] = v;
-    sum += v;
+async function fetchPicture(url, attempt = 0) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(90000) });
+  const type = response.headers.get('content-type') || '';
+  if (response.ok && type.startsWith('image/')) return response.blob();
+  let detail = '';
+  if (type.includes('json')) {
+    detail = (await response.json().catch(() => null))?.error?.message || '';
   }
-  const mean = sum / values.length;
-  const cutoff = Math.max(145, mean + 18);
+  const retry = Number(response.headers.get('retry-after')) || 15;
+  if (attempt < 2 && (response.status === 402 || response.status === 429 || response.status === 503)) {
+    genStatus.textContent = `The picture maker is busy. Trying again in ${retry} seconds.`;
+    await new Promise((resolve) => setTimeout(resolve, retry * 1000));
+    return fetchPicture(url, attempt + 1);
+  }
+  throw new Error(detail || 'The picture maker did not answer. Try again in a minute.');
+}
 
-  const rowHits = new Int32Array(h);
-  const colHits = new Int32Array(w);
-  for (let y = 0; y < h; y += 1) {
-    for (let x = 0; x < w; x += 1) {
-      if (values[y * w + x] >= cutoff) {
-        rowHits[y] += 1;
-        colHits[x] += 1;
-      }
+async function generatePicture() {
+  idea = promptBox.value.trim();
+  if (!idea) {
+    genStatus.textContent = 'Type what the picture should be.';
+    promptBox.focus();
+    return;
+  }
+  generateBtn.disabled = true;
+  toCamera.disabled = true;
+  generateBtn.textContent = 'Making';
+  genStatus.textContent = 'The AI image generator is making the picture…';
+  try {
+    const seed = Math.floor(Math.random() * 1e9);
+    const prompt = `${idea}, one clear picture, centered, no words, no letters`;
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&safe=true`;
+    const blob = await fetchPicture(url);
+    if (!blob.type.startsWith('image/')) throw new Error('The picture maker did not send a picture.');
+    const blobUrl = URL.createObjectURL(blob);
+    try {
+      const image = await loadImage(blobUrl);
+      aiCanvas = canvasFromImage(image);
+    } finally {
+      URL.revokeObjectURL(blobUrl);
     }
+    aiImage.src = aiCanvas.toDataURL('image/jpeg', 0.9);
+    aiWrap.hidden = false;
+    aiWrap.classList.remove('hidden');
+    toCamera.disabled = false;
+    genStatus.textContent = 'The picture is ready. Next, take a photo. It goes in the box on the Google Doc page.';
+  } catch (error) {
+    genStatus.textContent = error.message || 'The picture maker did not answer.';
+  } finally {
+    generateBtn.disabled = false;
+    generateBtn.textContent = 'Make the picture';
   }
-
-  const rowNeed = Math.max(3, Math.round(w * 0.28));
-  const colNeed = Math.max(3, Math.round(h * 0.28));
-  let top = 0;
-  let bottom = h - 1;
-  let left = 0;
-  let right = w - 1;
-  while (top < h && rowHits[top] < rowNeed) top += 1;
-  while (bottom > top && rowHits[bottom] < rowNeed) bottom -= 1;
-  while (left < w && colHits[left] < colNeed) left += 1;
-  while (right > left && colHits[right] < colNeed) right -= 1;
-
-  const boxW = right - left + 1;
-  const boxH = bottom - top + 1;
-  if (boxW < w * 0.35 || boxH < h * 0.35) {
-    return { x: 0, y: 0, w: canvas.width, h: canvas.height };
-  }
-
-  const padX = Math.round(boxW * 0.03);
-  const padY = Math.round(boxH * 0.03);
-  const sx = Math.max(0, left - padX) / scale;
-  const sy = Math.max(0, top - padY) / scale;
-  const sw = Math.min(canvas.width - sx, (boxW + padX * 2) / scale);
-  const sh = Math.min(canvas.height - sy, (boxH + padY * 2) / scale);
-  return { x: sx, y: sy, w: sw, h: sh };
-}
-
-function makePagePhoto(source) {
-  const box = findPageBox(source);
-  const cropped = cropCanvas(source, box);
-  const canvas = document.createElement('canvas');
-  const targetH = 1100;
-  const scale = targetH / cropped.height;
-  fitCanvas(canvas, cropped.width * scale, targetH);
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(cropped, 0, 0, canvas.width, canvas.height);
-
-  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const data = image.data;
-  let min = 255;
-  let max = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    const v = brightness(data[i], data[i + 1], data[i + 2]);
-    if (v < min) min = v;
-    if (v > max) max = v;
-  }
-  const span = Math.max(24, max - min);
-  for (let i = 0; i < data.length; i += 4) {
-    const v = brightness(data[i], data[i + 1], data[i + 2]);
-    let t = (v - min) / span;
-    t = t < 0.42 ? t * 0.55 : 0.55 + (t - 0.42) * 1.15;
-    t = Math.max(0, Math.min(1, t));
-    const ink = Math.round(t * 255);
-    data[i] = ink;
-    data[i + 1] = ink;
-    data[i + 2] = ink;
-  }
-  ctx.putImageData(image, 0, 0);
-  return canvas;
 }
 
 function paintViewFrame() {
@@ -183,13 +133,7 @@ function paintViewFrame() {
   if (view.width !== w || view.height !== h) fitCanvas(view, w, h);
   if (video.videoWidth) {
     const map = coverMap(video.videoWidth, video.videoHeight, w, h);
-    viewCtx.drawImage(
-      video,
-      map.ox,
-      map.oy,
-      video.videoWidth * map.scale,
-      video.videoHeight * map.scale
-    );
+    viewCtx.drawImage(video, map.ox, map.oy, video.videoWidth * map.scale, video.videoHeight * map.scale);
   } else {
     viewCtx.fillStyle = '#000';
     viewCtx.fillRect(0, 0, w, h);
@@ -204,14 +148,14 @@ async function startCamera() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
     });
     video.srcObject = stream;
     await video.play();
-    camStatus.textContent = 'Line the printed page up with the white box, then tap the shutter.';
+    camStatus.textContent = 'Fill the box with the picture. That box is the spot on the Google Doc page.';
     if (!viewLoop) viewLoop = requestAnimationFrame(paintViewFrame);
   } catch (err) {
-    camStatus.textContent = 'Camera blocked. Go back and pick a photo or the sample page.';
+    camStatus.textContent = 'Camera blocked. Tap Pick and choose a photo instead.';
   }
 }
 
@@ -221,86 +165,81 @@ function stopCamera() {
   stream?.getTracks().forEach((track) => track.stop());
   stream = null;
   video.srcObject = null;
-  viewCtx.fillStyle = '#000';
-  viewCtx.fillRect(0, 0, view.width || 1, view.height || 1);
 }
 
-function canvasFromImage(image) {
+function frameRectOnScreen() {
+  const box = shotFrame.getBoundingClientRect();
+  return { x: box.left, y: box.top, w: box.width, h: box.height };
+}
+
+function cropVideoToFrame() {
+  const rect = frameRectOnScreen();
+  const map = coverMap(video.videoWidth, video.videoHeight, view.clientWidth || window.innerWidth, view.clientHeight || window.innerHeight);
+  const x = Math.max(0, (rect.x - map.ox) / map.scale);
+  const y = Math.max(0, (rect.y - map.oy) / map.scale);
+  const w = Math.min(video.videoWidth - x, rect.w / map.scale);
+  const h = Math.min(video.videoHeight - y, rect.h / map.scale);
   const canvas = document.createElement('canvas');
-  fitCanvas(canvas, image.naturalWidth || image.width, image.naturalHeight || image.height);
-  canvas.getContext('2d').drawImage(image, 0, 0);
+  fitCanvas(canvas, w, h);
+  canvas.getContext('2d').drawImage(video, x, y, w, h, 0, 0, canvas.width, canvas.height);
   return canvas;
 }
 
-function makeSamplePhoto() {
-  const canvas = document.createElement('canvas');
-  fitCanvas(canvas, 900, 1200);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#6b4a2b';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#5a3c22';
-  for (let y = 0; y < canvas.height; y += 28) {
-    ctx.fillRect(0, y, canvas.width, 8);
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(/\s+/);
+  let line = '';
+  let top = y;
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (ctx.measureText(next).width > maxWidth && line) {
+      ctx.fillText(line, x, top);
+      line = word;
+      top += lineHeight;
+    } else {
+      line = next;
+    }
   }
-
-  ctx.save();
-  ctx.translate(450, 610);
-  ctx.rotate(-0.06);
-  ctx.fillStyle = '#f7f1e4';
-  ctx.fillRect(-250, -340, 500, 680);
-  ctx.strokeStyle = '#d7cbb6';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(-250, -340, 500, 680);
-
-  ctx.fillStyle = '#1d2430';
-  ctx.font = 'bold 36px Georgia, serif';
-  ctx.fillText('Oak Street News', -210, -270);
-  ctx.font = '20px Georgia, serif';
-  ctx.fillText('Printed page sample', -210, -232);
-  ctx.strokeStyle = '#1d2430';
-  ctx.beginPath();
-  ctx.moveTo(-210, -214);
-  ctx.lineTo(210, -214);
-  ctx.stroke();
-
-  ctx.font = '18px Georgia, serif';
-  const lines = [
-    'The town library opened a new reading',
-    'room today. Kids brought drawings,',
-    'parents brought cookies, and the',
-    'mayor read a story about a lost cat.',
-    '',
-    'After the story, everyone walked to',
-    'the park and flew paper planes.',
-    'The longest flight landed by the',
-    'oak tree near the fountain.',
-  ];
-  lines.forEach((line, i) => ctx.fillText(line, -210, -170 + i * 28));
-
-  ctx.fillStyle = '#2a9d8f';
-  ctx.fillRect(-80, 160, 160, 110);
-  ctx.fillStyle = '#e9c46a';
-  ctx.beginPath();
-  ctx.arc(0, 200, 28, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#1d2430';
-  ctx.font = '16px Georgia, serif';
-  ctx.fillText('Park day photo', -62, 292);
-  ctx.restore();
-  return canvas;
+  if (line) ctx.fillText(line, x, top);
+  return top;
 }
 
-async function startFromPhoto(sourceCanvas, framedRect) {
-  copyCanvas(sourceCanvas, preview);
-  show(busyScreen);
-  await new Promise((resolve) => setTimeout(resolve, 280));
+function drawPage() {
+  const canvas = document.createElement('canvas');
+  fitCanvas(canvas, 816, 1056);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#202124';
+  ctx.font = 'bold 36px Georgia, serif';
+  const title = idea || 'Page picture';
+  wrapText(ctx, title, 56, 78, 704, 42);
 
-  const working = framedRect ? cropCanvas(sourceCanvas, framedRect) : sourceCanvas;
-  const pagePhoto = makePagePhoto(working);
-  copyCanvas(sourceCanvas, rawShot);
-  copyCanvas(pagePhoto, pageShot);
-  lastPageUrl = pagePhoto.toDataURL('image/png');
-  show(resultScreen);
+  ctx.fillStyle = '#5f6368';
+  ctx.font = '18px Georgia, serif';
+  ctx.fillText('Picture made by the AI', 56, 168);
+  if (aiCanvas) drawCover(ctx, aiCanvas, 56, 188, 704, 360);
+
+  ctx.fillStyle = '#1a73e8';
+  ctx.font = '18px Georgia, serif';
+  ctx.fillText('Your photo goes in this box', 56, 590);
+  ctx.strokeStyle = '#1a73e8';
+  ctx.lineWidth = 4;
+  ctx.setLineDash([10, 8]);
+  ctx.strokeRect(56, 608, 704, 360);
+  ctx.setLineDash([]);
+  if (photoCanvas) drawCover(ctx, photoCanvas, 60, 612, 696, 352);
+
+  pageCanvas = canvas;
+  const docCtx = docPage.getContext('2d');
+  fitCanvas(docPage, canvas.width, canvas.height);
+  docCtx.drawImage(canvas, 0, 0);
+}
+
+function placeOnDoc(photo) {
+  photoCanvas = photo;
+  stopCamera();
+  drawPage();
+  show(docScreen);
 }
 
 function snapFromVideo() {
@@ -308,36 +247,144 @@ function snapFromVideo() {
     camStatus.textContent = 'Camera is not ready yet.';
     return;
   }
-  const canvas = document.createElement('canvas');
-  fitCanvas(canvas, video.videoWidth, video.videoHeight);
-  canvas.getContext('2d').drawImage(video, 0, 0);
-  const framed = screenRectToSource(
-    frameRectOnScreen(),
-    video.videoWidth,
-    video.videoHeight,
-    view.clientWidth || window.innerWidth,
-    view.clientHeight || window.innerHeight
-  );
-  stopCamera();
-  startFromPhoto(canvas, framed);
+  placeOnDoc(cropVideoToFrame());
 }
 
-function downloadPagePhoto() {
-  if (!lastPageUrl) return;
+function crc32(bytes) {
+  let c = ~0;
+  for (let i = 0; i < bytes.length; i += 1) {
+    c ^= bytes[i];
+    for (let bit = 0; bit < 8; bit += 1) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+  }
+  return ~c >>> 0;
+}
+
+function zipStore(files) {
+  const encoder = new TextEncoder();
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  for (const file of files) {
+    const name = encoder.encode(file.name);
+    const crc = crc32(file.data);
+    const local = new Uint8Array(30 + name.length);
+    const view = new DataView(local.buffer);
+    view.setUint32(0, 0x04034b50, true);
+    view.setUint16(4, 20, true);
+    view.setUint32(14, crc, true);
+    view.setUint32(18, file.data.length, true);
+    view.setUint32(22, file.data.length, true);
+    view.setUint16(26, name.length, true);
+    local.set(name, 30);
+    parts.push(local, file.data);
+    const cen = new Uint8Array(46 + name.length);
+    const cenView = new DataView(cen.buffer);
+    cenView.setUint32(0, 0x02014b50, true);
+    cenView.setUint16(4, 20, true);
+    cenView.setUint16(6, 20, true);
+    cenView.setUint32(16, crc, true);
+    cenView.setUint32(20, file.data.length, true);
+    cenView.setUint32(24, file.data.length, true);
+    cenView.setUint16(28, name.length, true);
+    cenView.setUint32(42, offset, true);
+    cen.set(name, 46);
+    central.push(cen);
+    offset += local.length + file.data.length;
+  }
+  const centralSize = central.reduce((sum, part) => sum + part.length, 0);
+  const end = new Uint8Array(22);
+  const endView = new DataView(end.buffer);
+  endView.setUint32(0, 0x06054b50, true);
+  endView.setUint16(8, files.length, true);
+  endView.setUint16(10, files.length, true);
+  endView.setUint32(12, centralSize, true);
+  endView.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, end], {
+    type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  });
+}
+
+function xml(text) {
+  return new TextEncoder().encode(text);
+}
+
+async function downloadGoogleDoc() {
+  if (!pageCanvas) return;
+  const blob = await new Promise((resolve) => pageCanvas.toBlob(resolve, 'image/jpeg', 0.9));
+  const image = new Uint8Array(await blob.arrayBuffer());
+  const cx = 6858000;
+  const cy = Math.round(cx * (pageCanvas.height / pageCanvas.width));
+  const docx = zipStore([
+    {
+      name: '[Content_Types].xml',
+      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="jpeg" ContentType="image/jpeg"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`),
+    },
+    {
+      name: '_rels/.rels',
+      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`),
+    },
+    {
+      name: 'word/_rels/document.xml.rels',
+      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rIdImage" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/page.jpg"/>
+</Relationships>`),
+    },
+    {
+      name: 'word/document.xml',
+      data: xml(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:body>
+    <w:p>
+      <w:r>
+        <w:drawing>
+          <wp:inline>
+            <wp:extent cx="${cx}" cy="${cy}"/>
+            <wp:docPr id="1" name="Page"/>
+            <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr><pic:cNvPr id="0" name="page.jpg"/><pic:cNvPicPr/></pic:nvPicPr>
+                  <pic:blipFill><a:blip r:embed="rIdImage"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+                  <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:sectPr>
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`),
+    },
+    { name: 'word/media/page.jpg', data: image },
+  ]);
   const link = document.createElement('a');
-  link.href = lastPageUrl;
-  link.download = 'page-photo.png';
+  link.href = URL.createObjectURL(docx);
+  link.download = 'page-picture.docx';
   link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
 }
 
-document.getElementById('open-cam').addEventListener('click', startCamera);
+generateBtn.addEventListener('click', generatePicture);
+toCamera.addEventListener('click', startCamera);
 document.getElementById('cam-cancel').addEventListener('click', () => {
   stopCamera();
-  show(gate);
-});
-document.getElementById('cam-flip').addEventListener('click', () => {
-  facing = facing === 'environment' ? 'user' : 'environment';
-  startCamera();
+  show(makeScreen);
 });
 document.getElementById('shutter').addEventListener('click', snapFromVideo);
 document.getElementById('file-input').addEventListener('change', (event) => {
@@ -346,14 +393,11 @@ document.getElementById('file-input').addEventListener('change', (event) => {
   if (!file) return;
   const image = new Image();
   image.onload = () => {
-    startFromPhoto(canvasFromImage(image));
+    placeOnDoc(canvasFromImage(image));
     URL.revokeObjectURL(image.src);
   };
   image.src = URL.createObjectURL(file);
 });
-document.getElementById('sample-btn').addEventListener('click', () => {
-  startFromPhoto(makeSamplePhoto());
-});
-document.getElementById('download-btn').addEventListener('click', downloadPagePhoto);
-document.getElementById('scan-again').addEventListener('click', startCamera);
-document.getElementById('result-back').addEventListener('click', () => show(gate));
+document.getElementById('download-doc').addEventListener('click', downloadGoogleDoc);
+document.getElementById('retake').addEventListener('click', startCamera);
+document.getElementById('start-over').addEventListener('click', () => show(makeScreen));
