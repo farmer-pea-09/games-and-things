@@ -108,6 +108,7 @@ button,
 }
 
 #generate,
+#enter-photo,
 #shot-1,
 #shot-2,
 #finish,
@@ -226,8 +227,10 @@ button:disabled {
 }
 
 .slot-card button,
+#enter-photo,
 #finish {
   width: 100%;
+  text-align: center;
 }
 
 .ai-wrap {

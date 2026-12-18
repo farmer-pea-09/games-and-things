@@ -27,6 +27,7 @@ let stream = null;
 let facing = 'environment';
 let photoTarget = 0;
 let aiCanvas = null;
+let lookPhoto = null;
 let realPhotos = [null, null];
 let pageCanvas = null;
 let idea = '';
@@ -148,7 +149,8 @@ function pictureRequest() {
   const asked = /\bsort\s+of\s+look\b|\bstyle\b|\blook\b/i.test(raw);
   const known = looks.find((look) => look[1].test(raw) && (asked || look[4]));
   const named = raw.match(/\b([a-z0-9][a-z0-9' -]{1,30}?)\s+sort\s+of\s+look\b/i);
-  if (!known && !named) return { prompt: raw, lookName: '' };
+  const likePhoto = lookPhoto ? ', matching the colors and lines of the reference photo' : '';
+  if (!known && !named) return { prompt: `${raw}${likePhoto}`, lookName: '' };
   let subject = raw;
   if (known) subject = subject.replace(known[2], '');
   if (named) subject = subject.replace(named[0], '');
@@ -157,13 +159,30 @@ function pictureRequest() {
   const art = known
     ? known[3]
     : `a clear ${named[1]} look, made entirely in a ${named[1]} style, no plain photo, no unrelated style`;
-  return { prompt: `${art} of ${who}`, lookName: known ? known[0] : named[1].toLowerCase() };
+  return { prompt: `${art} of ${who}${likePhoto}`, lookName: known ? known[0] : named[1].toLowerCase() };
+}
+
+function referenceDataUrl(canvas) {
+  let size = 160;
+  let quality = 0.5;
+  let data = '';
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const small = document.createElement('canvas');
+    const scale = Math.min(1, size / Math.max(canvas.width, canvas.height));
+    fitCanvas(small, canvas.width * scale, canvas.height * scale);
+    small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
+    data = small.toDataURL('image/jpeg', quality);
+    if (data.length < 7000) return data;
+    size = Math.round(size * 0.7);
+    quality = 0.4;
+  }
+  return data.length < 14000 ? data : '';
 }
 
 async function generatePicture() {
   idea = promptBox.value.trim();
-  if (!idea) {
-    genStatus.textContent = 'Type what the picture should be.';
+  if (!idea && !lookPhoto) {
+    genStatus.textContent = 'Type what the picture should be, or tap Enter Photo.';
     promptBox.focus();
     return;
   }
@@ -178,8 +197,16 @@ async function generatePicture() {
       : 'Making a picture of exactly what you typed…');
   try {
     const seed = Math.floor(Math.random() * 1e9);
-    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&private=true&safe=true`;
-    const blob = await fetchPicture(url);
+    let url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&private=true&safe=true`;
+    const reference = lookPhoto ? referenceDataUrl(lookPhoto) : '';
+    if (reference) url += `&image=${encodeURIComponent(reference)}`;
+    let blob;
+    try {
+      blob = await fetchPicture(url);
+    } catch (error) {
+      if (!reference || /free limit|45 seconds/i.test(error.message || '')) throw error;
+      blob = await fetchPicture(url.replace(/&image=[^&]*/, ''));
+    }
     if (!blob.type.startsWith('image/')) throw new Error('The picture maker did not send a picture.');
     const blobUrl = URL.createObjectURL(blob);
     try {
@@ -328,7 +355,7 @@ function drawSlot(ctx, source, text, x, y, w, h) {
 function drawSaidPicture(ctx, said) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, 1600, 2060);
-  drawContain(ctx, aiCanvas, 50, 40, 1500, 1500);
+  drawContain(ctx, aiCanvas || lookPhoto, 50, 40, 1500, 1500);
   ctx.fillStyle = '#202124';
   ctx.font = '42px Georgia, serif';
   wrapText(ctx, said, 70, 1600, 1460, 52);
@@ -343,7 +370,7 @@ function drawPage() {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   const texts = slotTexts();
-  if (aiCanvas) {
+  if (aiCanvas || lookPhoto) {
     drawSaidPicture(ctx, texts[0]);
   } else {
     const rows = [
@@ -368,7 +395,7 @@ function drawPage() {
 
 function updateFinish() {
   const hasText = slotTexts().some(Boolean);
-  const hasPicture = Boolean(aiCanvas || realPhotos[0] || realPhotos[1]);
+  const hasPicture = Boolean(aiCanvas || lookPhoto || realPhotos[0] || realPhotos[1]);
   finishBtn.disabled = !(hasText || hasPicture);
 }
 
@@ -507,6 +534,25 @@ document.getElementById('file-input').addEventListener('change', (event) => {
   };
   image.onerror = () => {
     camStatus.textContent = 'That photo could not open. Try a different picture.';
+  };
+  image.src = URL.createObjectURL(file);
+});
+document.getElementById('look-file').addEventListener('change', (event) => {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file) return;
+  const image = new Image();
+  image.onload = () => {
+    lookPhoto = canvasFromImage(image);
+    const entered = document.getElementById('look-photo');
+    entered.src = lookPhoto.toDataURL('image/jpeg', 0.92);
+    entered.hidden = false;
+    genStatus.textContent = 'That photo is the look. Type what it is, then make the picture.';
+    updateFinish();
+    URL.revokeObjectURL(image.src);
+  };
+  image.onerror = () => {
+    genStatus.textContent = 'That photo could not open. Try a different picture.';
   };
   image.src = URL.createObjectURL(file);
 });

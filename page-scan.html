@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=15">
+  <link rel="stylesheet" href="css/page-scan.css?v=18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -16,14 +16,19 @@
     <p class="kicker">Games and Things</p>
     <div class="page-hero" aria-hidden="true">🖼️</div>
     <h1>Page Picture</h1>
-    <p class="lead">Type what it should look like, and name the look. Comic book, watercolor, pixel, and the rest each get their own picture.</p>
+    <p class="lead">Tap Enter Photo and choose the photo you want it to look like. Then type what it is and make the picture.</p>
     <div class="slots">
       <figure class="slot-card">
         <figcaption>Slot 1. What it should look like</figcaption>
         <div class="slot">
+          <img id="look-photo" alt="The photo to look like" hidden>
           <img id="slot-look" alt="" hidden>
           <textarea id="prompt" maxlength="240" placeholder="Type what it should look like" aria-label="What it should look like"></textarea>
         </div>
+        <label id="enter-photo" class="upload-btn">
+          Enter Photo
+          <input id="look-file" type="file" accept="image/*">
+        </label>
         <textarea id="fix" rows="2" maxlength="240" placeholder="What should be different?" aria-label="What should be different"></textarea>
         <button id="generate" type="button">Make it look like what you said</button>
         <p id="gen-status" class="status">Type what it should look like. If the picture is wrong, say what to change.</p>
@@ -88,6 +93,6 @@
     <p class="status">Open page-picture.pdf and print it. The file is one page with all three slots.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=17"></script>
+  <script type="module" src="js/page-scan.js?v=18"></script>
 </body>
 </html>
