@@ -205,8 +205,10 @@ button:disabled {
 
 .shot-frame {
   position: relative;
-  width: min(78vw, 420px);
-  aspect-ratio: 1;
+  height: min(74vh, 620px);
+  width: auto;
+  max-width: 92vw;
+  aspect-ratio: 8.5 / 11;
   border: 3px solid #fff;
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
   background: rgba(255, 255, 255, 0.05);
@@ -215,9 +217,9 @@ button:disabled {
 .shot-frame p {
   position: absolute;
   left: 50%;
-  bottom: -72px;
+  top: 14px;
   transform: translateX(-50%);
-  width: min(280px, 80vw);
+  width: min(240px, 80%);
   color: #fff;
   text-shadow: 0 1px 4px #000;
   font-size: 14px;

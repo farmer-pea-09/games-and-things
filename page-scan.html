@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=3">
+  <link rel="stylesheet" href="css/page-scan.css?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
     <p class="kicker">Games and Things</p>
     <div class="page-hero" aria-hidden="true">🖼️</div>
     <h1>Page Picture</h1>
-    <p class="lead">The AI image generator makes a picture. Then you take a photo. The photo is put in the box on a Google Doc page.</p>
+    <p class="lead">The AI image generator makes a picture. Then you photograph the whole page. That whole page, with the picture on it, goes into a Google Doc.</p>
     <label class="prompt-label" for="prompt">AI image generator</label>
     <textarea id="prompt" rows="3" maxlength="240" placeholder="A red fox reading a book in a sunny park"></textarea>
     <button id="generate" type="button">Make the picture</button>
@@ -37,7 +37,7 @@
         <span class="corner tr"></span>
         <span class="corner bl"></span>
         <span class="corner br"></span>
-        <p>Take the picture in this box. It goes here on the Google Doc page.</p>
+        <p>Fit the whole page in this box. The whole page goes into the Google Doc.</p>
       </div>
     </div>
     <p id="cam-status" class="cam-status">Starting camera…</p>
@@ -53,8 +53,8 @@
 
   <section id="doc" class="screen doc-screen hidden" hidden>
     <p class="kicker">Google Doc page</p>
-    <h2>The picture is on the page</h2>
-    <p class="lead">The box is the spot from the camera. Download this page, then open it in Google Docs.</p>
+    <h2>The whole page is ready</h2>
+    <p class="lead">The AI picture is on the page you photographed. Download it, then open the whole page in Google Docs.</p>
     <div class="doc-sheet">
       <div class="doc-bar">Google Doc</div>
       <canvas id="doc-page" width="816" height="1056"></canvas>
@@ -67,6 +67,6 @@
     <p class="status">In Google Docs, choose File, then Open, then Upload, and pick the file you just downloaded.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=4"></script>
+  <script type="module" src="js/page-scan.js?v=5"></script>
 </body>
 </html>

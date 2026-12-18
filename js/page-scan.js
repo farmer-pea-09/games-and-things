@@ -118,7 +118,7 @@ async function generatePicture() {
     aiWrap.hidden = false;
     aiWrap.classList.remove('hidden');
     toCamera.disabled = false;
-    genStatus.textContent = 'The picture is ready. Next, take a photo. It goes in the box on the Google Doc page.';
+    genStatus.textContent = 'The picture is ready. Next, photograph the whole page. That page goes into the Google Doc.';
   } catch (error) {
     genStatus.textContent = error.message || 'The picture maker did not answer.';
   } finally {
@@ -152,10 +152,10 @@ async function startCamera() {
     });
     video.srcObject = stream;
     await video.play();
-    camStatus.textContent = 'Fill the box with the picture. That box is the spot on the Google Doc page.';
+    camStatus.textContent = 'Fit the whole page in the box. That whole page goes into the Google Doc.';
     if (!viewLoop) viewLoop = requestAnimationFrame(paintViewFrame);
   } catch (err) {
-    camStatus.textContent = 'Camera blocked. Tap Pick and choose a photo instead.';
+    camStatus.textContent = 'Camera blocked. Tap Pick and choose a photo of the whole page.';
   }
 }
 
@@ -207,27 +207,21 @@ function drawPage() {
   const canvas = document.createElement('canvas');
   fitCanvas(canvas, 816, 1056);
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#f4efe4';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (photoCanvas) drawCover(ctx, photoCanvas, 0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+  ctx.fillRect(0, 0, canvas.width, 88);
   ctx.fillStyle = '#202124';
-  ctx.font = 'bold 36px Georgia, serif';
-  const title = idea || 'Page picture';
-  wrapText(ctx, title, 56, 78, 704, 42);
+  ctx.font = 'bold 30px Georgia, serif';
+  wrapText(ctx, idea || 'Page picture', 28, 56, 760, 34);
 
-  ctx.fillStyle = '#5f6368';
-  ctx.font = '18px Georgia, serif';
-  ctx.fillText('Picture made by the AI', 56, 168);
-  if (aiCanvas) drawCover(ctx, aiCanvas, 56, 188, 704, 360);
-
-  ctx.fillStyle = '#1a73e8';
-  ctx.font = '18px Georgia, serif';
-  ctx.fillText('Your photo goes in this box', 56, 590);
-  ctx.strokeStyle = '#1a73e8';
-  ctx.lineWidth = 4;
-  ctx.setLineDash([10, 8]);
-  ctx.strokeRect(56, 608, 704, 360);
-  ctx.setLineDash([]);
-  if (photoCanvas) drawCover(ctx, photoCanvas, 60, 612, 696, 352);
+  if (aiCanvas) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(28, 112, 760, 430);
+    drawCover(ctx, aiCanvas, 28, 112, 760, 430);
+  }
 
   pageCanvas = canvas;
   const docCtx = docPage.getContext('2d');
@@ -312,8 +306,8 @@ async function downloadGoogleDoc() {
   if (!pageCanvas) return;
   const blob = await new Promise((resolve) => pageCanvas.toBlob(resolve, 'image/jpeg', 0.9));
   const image = new Uint8Array(await blob.arrayBuffer());
-  const cx = 6858000;
-  const cy = Math.round(cx * (pageCanvas.height / pageCanvas.width));
+  const cx = 7772400;
+  const cy = 10058400;
   const docx = zipStore([
     {
       name: '[Content_Types].xml',
@@ -347,9 +341,14 @@ async function downloadGoogleDoc() {
     <w:p>
       <w:r>
         <w:drawing>
-          <wp:inline>
+          <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+            <wp:simplePos x="0" y="0"/>
+            <wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH>
+            <wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>
             <wp:extent cx="${cx}" cy="${cy}"/>
-            <wp:docPr id="1" name="Page"/>
+            <wp:effectExtent l="0" t="0" r="0" b="0"/>
+            <wp:wrapNone/>
+            <wp:docPr id="1" name="Whole page"/>
             <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
             <a:graphic>
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
@@ -360,13 +359,13 @@ async function downloadGoogleDoc() {
                 </pic:pic>
               </a:graphicData>
             </a:graphic>
-          </wp:inline>
+          </wp:anchor>
         </w:drawing>
       </w:r>
     </w:p>
     <w:sectPr>
       <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/>
+      <w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/>
     </w:sectPr>
   </w:body>
 </w:document>`),
