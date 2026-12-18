@@ -2,6 +2,7 @@ const makeScreen = document.getElementById('make');
 const cameraScreen = document.getElementById('camera');
 const docScreen = document.getElementById('doc');
 const promptBox = document.getElementById('prompt');
+const fixBox = document.getElementById('fix');
 const textIs = [
   document.getElementById('text-is-1'),
   document.getElementById('text-is-2'),
@@ -111,6 +112,13 @@ async function fetchPicture(url, attempt = 0) {
   throw new Error(detail || 'The picture maker did not answer. Try again in a minute.');
 }
 
+function picturePrompt() {
+  const said = promptBox.value.trim();
+  const fix = fixBox.value.trim();
+  if (!fix) return said;
+  return `${said}, ${fix}`;
+}
+
 async function generatePicture() {
   idea = promptBox.value.trim();
   if (!idea) {
@@ -119,15 +127,14 @@ async function generatePicture() {
     return;
   }
   generateBtn.disabled = true;
-    generateBtn.textContent = 'Making';
-    genStatus.textContent = 'Making a picture that looks like what you said…';
-    try {
-      const seed = Math.floor(Math.random() * 1e9);
-      const real = [textIs[0].value.trim(), textIs[1].value.trim()].filter(Boolean);
-      let prompt = `Make one clear picture that looks exactly like this: ${idea}.`;
-      if (real.length) prompt += ` The real thing is ${real.join('. ')}.`;
-      prompt += ' Centered, detailed, no words, no letters.';
-      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&safe=true`;
+  generateBtn.textContent = 'Making';
+  genStatus.textContent = fixBox.value.trim()
+    ? 'Changing the picture to match what you said…'
+    : 'Making a picture of exactly what you typed…';
+  try {
+    const seed = Math.floor(Math.random() * 1e9);
+    const prompt = picturePrompt();
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&private=true&safe=true`;
     const blob = await fetchPicture(url);
     if (!blob.type.startsWith('image/')) throw new Error('The picture maker did not send a picture.');
     const blobUrl = URL.createObjectURL(blob);
@@ -139,7 +146,8 @@ async function generatePicture() {
     }
     slotLook.src = aiCanvas.toDataURL('image/jpeg', 0.95);
     slotLook.hidden = false;
-    genStatus.textContent = 'The picture looks like what you said. You can print it now.';
+    genStatus.textContent = 'If it still looks wrong, type what to change and tap the button again.';
+    fixBox.focus();
     updateFinish();
   } catch (error) {
     genStatus.textContent = error.message || 'The picture maker did not answer.';

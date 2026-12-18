@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=14">
+  <link rel="stylesheet" href="css/page-scan.css?v=15">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
     <p class="kicker">Games and Things</p>
     <div class="page-hero" aria-hidden="true">🖼️</div>
     <h1>Page Picture</h1>
-    <p class="lead">Type what it should look like. The button makes a picture of that, then you can print it.</p>
+    <p class="lead">Type what it should look like. If the picture is wrong, type what to change and make it again.</p>
     <div class="slots">
       <figure class="slot-card">
         <figcaption>Slot 1. What it should look like</figcaption>
@@ -24,8 +24,9 @@
           <img id="slot-look" alt="" hidden>
           <textarea id="prompt" maxlength="240" placeholder="Type what it should look like" aria-label="What it should look like"></textarea>
         </div>
+        <textarea id="fix" rows="2" maxlength="240" placeholder="What should be different?" aria-label="What should be different"></textarea>
         <button id="generate" type="button">Make it look like what you said</button>
-        <p id="gen-status" class="status">Type what it should look like, then make the picture.</p>
+        <p id="gen-status" class="status">Type what it should look like. If the picture is wrong, say what to change.</p>
       </figure>
       <figure class="slot-card">
         <figcaption>Slot 2. What it is</figcaption>
@@ -87,6 +88,6 @@
     <p class="status">Open page-picture.pdf and print it. The file is one page with all three slots.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=14"></script>
+  <script type="module" src="js/page-scan.js?v=15"></script>
 </body>
 </html>
