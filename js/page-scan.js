@@ -115,8 +115,20 @@ async function fetchPicture(url, attempt = 0) {
 function picturePrompt() {
   const said = promptBox.value.trim();
   const fix = fixBox.value.trim();
-  if (!fix) return said;
-  return `${said}, ${fix}`;
+  const raw = [said, fix].filter(Boolean).join(', ');
+  const wantsComic = /\b(comic(\s*books?)?|comics|graphic\s+novel)\b/i.test(raw);
+  if (!wantsComic) return raw;
+  const subject = raw
+    .replace(/\bgraphic\s+novel\b/ig, '')
+    .replace(/\bcomic\s*books?\b/ig, '')
+    .replace(/\bcomics\b/ig, '')
+    .replace(/\bsort\s+of\s+look\b/ig, '')
+    .replace(/[,\s]+/g, ' ')
+    .trim()
+    .replace(/^[,.\s]+|[,.\s]+$/g, '');
+  const scene = [textIs[0].value.trim(), textIs[1].value.trim()].filter(Boolean).join(', ');
+  const who = subject || scene || 'the subject';
+  return `classic superhero comic ink drawing of ${who}, thick black outlines, flat primary colors, printed halftone dots, graphic novel panel, no watercolor, no soft cartoon, no storybook`;
 }
 
 async function generatePicture() {
@@ -128,12 +140,15 @@ async function generatePicture() {
   }
   generateBtn.disabled = true;
   generateBtn.textContent = 'Making';
-  genStatus.textContent = fixBox.value.trim()
-    ? 'Changing the picture to match what you said…'
-    : 'Making a picture of exactly what you typed…';
+  const prompt = picturePrompt();
+  const comic = prompt.includes('bold American comic');
+  genStatus.textContent = comic
+    ? 'Making a comic book picture…'
+    : (fixBox.value.trim()
+      ? 'Changing the picture to match what you said…'
+      : 'Making a picture of exactly what you typed…');
   try {
     const seed = Math.floor(Math.random() * 1e9);
-    const prompt = picturePrompt();
     const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&private=true&safe=true`;
     const blob = await fetchPicture(url);
     if (!blob.type.startsWith('image/')) throw new Error('The picture maker did not send a picture.');
@@ -150,7 +165,10 @@ async function generatePicture() {
     fixBox.focus();
     updateFinish();
   } catch (error) {
-    genStatus.textContent = error.message || 'The picture maker did not answer.';
+    const message = error.message || '';
+    genStatus.textContent = /free limit|45 seconds/i.test(message)
+      ? 'The picture maker needs a minute. Wait, then tap the button again.'
+      : (message || 'The picture maker did not answer.');
   } finally {
     generateBtn.disabled = false;
     generateBtn.textContent = 'Make it look like what you said';
