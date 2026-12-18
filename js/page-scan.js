@@ -352,15 +352,34 @@ function drawSlot(ctx, source, text, x, y, w, h) {
   wrapText(ctx, text, x + 28, y + h - captionH + 36, w - 56, 40);
 }
 
-function drawSaidPicture(ctx, said) {
+function collectPhotos() {
+  const photos = [];
+  if (lookPhoto) photos.push(['Photo to look like', lookPhoto]);
+  if (aiCanvas) photos.push(['Made picture', aiCanvas]);
+  if (realPhotos[0]) photos.push(['What it is', realPhotos[0]]);
+  if (realPhotos[1]) photos.push(['What it is', realPhotos[1]]);
+  return photos;
+}
+
+function drawAllPhotos(ctx, photos) {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, 1600, 2060);
-  drawContain(ctx, aiCanvas || lookPhoto, 50, 40, 1500, 1500);
-  ctx.fillStyle = '#202124';
-  ctx.font = '42px Georgia, serif';
-  wrapText(ctx, said, 70, 1600, 1460, 52);
-  if (realPhotos[0]) drawContain(ctx, realPhotos[0], 70, 1780, 680, 220);
-  if (realPhotos[1]) drawContain(ctx, realPhotos[1], 850, 1780, 680, 220);
+  const cols = photos.length > 2 ? 2 : 1;
+  const rows = Math.ceil(photos.length / cols);
+  const gap = 28;
+  const margin = 40;
+  const cellW = (1600 - margin * 2 - gap * (cols - 1)) / cols;
+  const cellH = (2060 - margin * 2 - gap * (rows - 1)) / rows;
+  photos.forEach((photo, index) => {
+    const col = index % cols;
+    const row = Math.floor(index / cols);
+    const x = margin + col * (cellW + gap);
+    const y = margin + row * (cellH + gap);
+    ctx.fillStyle = '#202124';
+    ctx.font = 'bold 34px Georgia, serif';
+    ctx.fillText(photo[0], x + 8, y + 40);
+    drawContain(ctx, photo[1], x + 8, y + 56, cellW - 16, cellH - 72);
+  });
 }
 
 function drawPage() {
@@ -370,8 +389,9 @@ function drawPage() {
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   const texts = slotTexts();
-  if (aiCanvas || lookPhoto) {
-    drawSaidPicture(ctx, texts[0]);
+  const photos = collectPhotos();
+  if (photos.length) {
+    drawAllPhotos(ctx, photos);
   } else {
     const rows = [
       ['Slot 1. What it should look like', null, texts[0]],

@@ -50,7 +50,7 @@
         <button id="shot-2" type="button">Add a photo to slot 3</button>
       </figure>
     </div>
-    <button id="finish" type="button" disabled>Make the printable file</button>
+    <button id="finish" type="button" disabled>Download all the photos</button>
   </section>
 
   <section id="camera" class="screen camera-screen hidden" hidden>
@@ -79,20 +79,20 @@
 
   <section id="doc" class="screen doc-screen hidden" hidden>
     <p class="kicker">Printable file</p>
-    <h2>The picture looks like what you said</h2>
-    <p class="lead">That picture is on the printable page. Open the file and print it.</p>
+    <h2>All the photos are in one file</h2>
+    <p class="lead">Every photo is in the file that downloaded. Open it to see them together.</p>
     <div class="doc-sheet">
       <div class="doc-bar">Printable page</div>
       <canvas id="doc-page" width="816" height="1056"></canvas>
     </div>
     <div class="result-actions">
-      <button id="download-doc" type="button">Download the printable file</button>
+      <button id="download-doc" type="button">Download all the photos</button>
       <button id="retake" type="button">Back to the slots</button>
       <button id="start-over" class="ghost" type="button">New AI picture</button>
     </div>
-    <p class="status">Open page-picture.pdf and print it. The file is one page with all three slots.</p>
+    <p class="status">Open page-picture.pdf. Every photo is in that one file.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=18"></script>
+  <script type="module" src="js/page-scan.js?v=19"></script>
 </body>
 </html>
