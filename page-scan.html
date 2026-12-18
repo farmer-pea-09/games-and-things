@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=18">
+  <link rel="stylesheet" href="css/page-scan.css?v=19">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -17,6 +17,7 @@
     <div class="page-hero" aria-hidden="true">🖼️</div>
     <h1>Page Picture</h1>
     <p class="lead">Tap Enter Photo and choose the photo you want it to look like. Then type what it is and make the picture.</p>
+    <button id="story-mode" type="button">Story Mode</button>
     <div class="slots">
       <figure class="slot-card">
         <figcaption>Slot 1. What it should look like</figcaption>
@@ -93,6 +94,28 @@
     <p class="status">Open page-picture.pdf. Every photo is in that one file.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=22"></script>
+  <section id="story" class="screen story-screen hidden" hidden>
+    <p class="kicker">Story Mode</p>
+    <h1>Type a story</h1>
+    <p class="lead">Type the story. It makes a photo for each part, then downloads a file you can open in Google Docs and print.</p>
+    <textarea id="story-text" rows="10" maxlength="2400" placeholder="Type the story" aria-label="The story"></textarea>
+    <button id="make-story" type="button">Make the story photos</button>
+    <p id="story-status" class="status">Each photo can take about a minute.</p>
+    <button id="story-back" class="ghost" type="button">Back to the slots</button>
+  </section>
+
+  <section id="story-file" class="screen story-screen hidden" hidden>
+    <p class="kicker">Story Mode</p>
+    <h2>The story is ready to print</h2>
+    <p class="lead">story.docx downloaded. In Google Docs, choose File, then Open, then Upload. Open story.docx, then print it.</p>
+    <div id="story-preview" class="story-preview"></div>
+    <div class="result-actions">
+      <button id="download-story" type="button">Download story.docx</button>
+      <button id="story-again" type="button">Back to the story</button>
+      <button id="story-slots" class="ghost" type="button">Back to the slots</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/page-scan.js?v=23"></script>
 </body>
 </html>
