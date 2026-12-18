@@ -11,13 +11,14 @@ const video = document.getElementById('cam');
 const view = document.getElementById('view');
 const viewCtx = view.getContext('2d');
 const shotFrame = document.getElementById('shot-frame');
+const slotLabel = document.getElementById('slot-label');
 const camStatus = document.getElementById('cam-status');
 const docPage = document.getElementById('doc-page');
 
 let stream = null;
 let facing = 'environment';
 let aiCanvas = null;
-let photoCanvas = null;
+let realPhotos = [];
 let pageCanvas = null;
 let idea = '';
 
@@ -127,7 +128,7 @@ async function generatePicture() {
     aiWrap.hidden = false;
     aiWrap.classList.remove('hidden');
     toCamera.disabled = false;
-    genStatus.textContent = 'The picture is ready. Next, photograph the whole page. That page goes into the Google Doc.';
+    genStatus.textContent = 'Slot 1 is ready. Next, take two photos of what it is.';
   } catch (error) {
     genStatus.textContent = error.message || 'The picture maker did not answer.';
   } finally {
@@ -157,6 +158,9 @@ async function openCameraStream() {
 async function startCamera() {
   stopCamera();
   camStatus.textContent = 'Starting camera…';
+  slotLabel.textContent = realPhotos.length === 0
+    ? 'Slot 2. Photograph what it is.'
+    : 'Slot 3. Photograph what it is.';
   show(cameraScreen);
   if (!navigator.mediaDevices?.getUserMedia) {
     camStatus.textContent = 'This browser cannot open the camera. Tap Photos and choose the page.';
@@ -167,9 +171,13 @@ async function startCamera() {
     video.srcObject = stream;
     video.muted = true;
     await video.play();
-    camStatus.textContent = 'Fit the whole page in the box, then tap the round button.';
+    camStatus.textContent = realPhotos.length === 0
+      ? 'Slot 2 of 3. Fit what it is in the box, then tap the round button.'
+      : 'Slot 3 of 3. Fit what it is in the box, then tap the round button.';
   } catch (err) {
-    camStatus.textContent = 'Camera did not open. Tap Photos and choose a picture of the page.';
+    camStatus.textContent = realPhotos.length === 0
+      ? 'Camera did not open. Tap Photos for slot 2, what it is.'
+      : 'Slot 2 is saved. Tap Photos for slot 3, what it is.';
   }
 }
 
@@ -220,25 +228,31 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   return top;
 }
 
+function drawSlot(ctx, source, x, y, w, h) {
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = '#1a73e8';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
+  if (source) drawCover(ctx, source, x, y, w, h);
+}
+
 function drawPage() {
   const canvas = document.createElement('canvas');
   fitCanvas(canvas, 816, 1056);
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#f4efe4';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (photoCanvas) drawContain(ctx, photoCanvas, 0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-  ctx.fillRect(0, 0, canvas.width, 88);
   ctx.fillStyle = '#202124';
-  ctx.font = 'bold 30px Georgia, serif';
-  wrapText(ctx, idea || 'Page picture', 28, 56, 760, 34);
+  ctx.font = 'bold 28px Georgia, serif';
+  ctx.fillText('What it should look like', 36, 64);
+  drawSlot(ctx, aiCanvas, 36, 84, 744, 470);
 
-  if (aiCanvas) {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(28, 112, 760, 430);
-    drawCover(ctx, aiCanvas, 28, 112, 760, 430);
-  }
+  ctx.fillStyle = '#202124';
+  ctx.font = 'bold 28px Georgia, serif';
+  ctx.fillText('What it is', 36, 610);
+  drawSlot(ctx, realPhotos[0], 36, 630, 360, 380);
+  drawSlot(ctx, realPhotos[1], 420, 630, 360, 380);
 
   pageCanvas = canvas;
   const docCtx = docPage.getContext('2d');
@@ -246,8 +260,15 @@ function drawPage() {
   docCtx.drawImage(canvas, 0, 0);
 }
 
-function placeOnDoc(photo) {
-  photoCanvas = photo;
+function addRealPhoto(photo) {
+  realPhotos.push(photo);
+  if (realPhotos.length < 2) {
+    slotLabel.textContent = 'Slot 3. Photograph what it is.';
+    camStatus.textContent = 'Slot 2 is saved. Now take slot 3, the second picture of what it is.';
+    if (!stream && !video.videoWidth) startCamera();
+    else show(cameraScreen);
+    return;
+  }
   stopCamera();
   drawPage();
   show(docScreen);
@@ -259,7 +280,7 @@ function snapFromVideo() {
     return;
   }
   try {
-    placeOnDoc(cropVideoToFrame());
+    addRealPhoto(cropVideoToFrame());
   } catch (err) {
     camStatus.textContent = 'That photo did not save. Tap the round button again, or tap Photos.';
   }
@@ -401,7 +422,10 @@ async function downloadGoogleDoc() {
 }
 
 generateBtn.addEventListener('click', generatePicture);
-toCamera.addEventListener('click', startCamera);
+toCamera.addEventListener('click', () => {
+  realPhotos = [];
+  startCamera();
+});
 document.getElementById('cam-cancel').addEventListener('click', () => {
   stopCamera();
   show(makeScreen);
@@ -417,7 +441,7 @@ document.getElementById('file-input').addEventListener('change', (event) => {
   if (!file) return;
   const image = new Image();
   image.onload = () => {
-    placeOnDoc(canvasFromImage(image));
+    addRealPhoto(canvasFromImage(image));
     URL.revokeObjectURL(image.src);
   };
   image.onerror = () => {
@@ -426,5 +450,8 @@ document.getElementById('file-input').addEventListener('change', (event) => {
   image.src = URL.createObjectURL(file);
 });
 document.getElementById('download-doc').addEventListener('click', downloadGoogleDoc);
-document.getElementById('retake').addEventListener('click', startCamera);
+document.getElementById('retake').addEventListener('click', () => {
+  realPhotos = [];
+  startCamera();
+});
 document.getElementById('start-over').addEventListener('click', () => show(makeScreen));

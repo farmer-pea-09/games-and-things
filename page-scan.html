@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Picture</title>
-  <link rel="stylesheet" href="css/page-scan.css?v=6">
+  <link rel="stylesheet" href="css/page-scan.css?v=7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -16,16 +16,16 @@
     <p class="kicker">Games and Things</p>
     <div class="page-hero" aria-hidden="true">🖼️</div>
     <h1>Page Picture</h1>
-    <p class="lead">The AI image generator makes a picture. Then you photograph the whole page. That whole page, with the picture on it, goes into a Google Doc.</p>
+    <p class="lead">Three slots go on the Google Doc page. Slot 1 is what it should look like. Slots 2 and 3 are what it is.</p>
     <label class="prompt-label" for="prompt">AI image generator</label>
     <textarea id="prompt" rows="3" maxlength="240" placeholder="A red fox reading a book in a sunny park"></textarea>
     <button id="generate" type="button">Make the picture</button>
     <p id="gen-status" class="status">Type what the picture should be.</p>
     <figure id="ai-wrap" class="ai-wrap hidden" hidden>
       <img id="ai-image" alt="Picture made by the AI">
-      <figcaption>Picture made by the AI</figcaption>
+      <figcaption>Slot 1. What it should look like</figcaption>
     </figure>
-    <button id="to-camera" type="button" disabled>Take the picture</button>
+    <button id="to-camera" type="button" disabled>Take the two photos</button>
   </section>
 
   <section id="camera" class="screen camera-screen hidden" hidden>
@@ -37,7 +37,7 @@
         <span class="corner tr"></span>
         <span class="corner bl"></span>
         <span class="corner br"></span>
-        <p>Fit the whole page in this box. The whole page goes into the Google Doc.</p>
+        <p id="slot-label">Slot 2. Photograph what it is.</p>
       </div>
     </div>
     <p id="cam-status" class="cam-status">Starting camera…</p>
@@ -54,20 +54,20 @@
 
   <section id="doc" class="screen doc-screen hidden" hidden>
     <p class="kicker">Google Doc page</p>
-    <h2>The whole page is ready</h2>
-    <p class="lead">The AI picture is on the page you photographed. Download it, then open the whole page in Google Docs.</p>
+    <h2>All three slots are on the page</h2>
+    <p class="lead">Slot 1 is what it should look like. Slots 2 and 3 are what it is. Download the whole page for Google Docs.</p>
     <div class="doc-sheet">
       <div class="doc-bar">Google Doc</div>
       <canvas id="doc-page" width="816" height="1056"></canvas>
     </div>
     <div class="result-actions">
       <button id="download-doc" type="button">Download the Google Doc</button>
-      <button id="retake" type="button">Take another picture</button>
+      <button id="retake" type="button">Retake the two photos</button>
       <button id="start-over" class="ghost" type="button">New AI picture</button>
     </div>
     <p class="status">In Google Docs, choose File, then Open, then Upload, and pick the file you just downloaded.</p>
   </section>
 
-  <script type="module" src="js/page-scan.js?v=6"></script>
+  <script type="module" src="js/page-scan.js?v=7"></script>
 </body>
 </html>
