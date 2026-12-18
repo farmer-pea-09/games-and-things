@@ -112,23 +112,52 @@ async function fetchPicture(url, attempt = 0) {
   throw new Error(detail || 'The picture maker did not answer. Try again in a minute.');
 }
 
-function picturePrompt() {
-  const said = promptBox.value.trim();
-  const fix = fixBox.value.trim();
-  const raw = [said, fix].filter(Boolean).join(', ');
-  const wantsComic = /\b(comic(\s*books?)?|comics|graphic\s+novel)\b/i.test(raw);
-  if (!wantsComic) return raw;
-  const subject = raw
-    .replace(/\bgraphic\s+novel\b/ig, '')
-    .replace(/\bcomic\s*books?\b/ig, '')
-    .replace(/\bcomics\b/ig, '')
+const looks = [
+  ['comic book', /\b(comic(\s*books?)?|comics|graphic\s+novel)\b/i, /\b(graphic\s+novel|comic\s*books?|comics)\b/ig, 'classic superhero comic ink drawing, thick black outlines, flat primary colors, printed halftone dots, graphic novel panel, no watercolor, no soft cartoon, no storybook', true],
+  ['anime', /\b(anime|manga)\b/i, /\b(anime|manga)\b/ig, 'Japanese anime illustration, clean ink lines, cel shading, vivid flat color, no photograph', true],
+  ['cartoon', /\bcartoon\b/i, /\bcartoon\b/ig, 'bold cartoon, clean shapes, bright flat colors, animated film frame, no photograph', false],
+  ['watercolor', /\bwater\s*colou?rs?\b/i, /\bwater\s*colou?rs?\b/ig, 'watercolor painting on paper, wet washes, soft pigment blooms, white paper showing through, no digital gloss', true],
+  ['oil painting', /\boil(\s+paint(ing)?)?\b/i, /\boil(\s+paint(ing)?)?\b/ig, 'oil painting on canvas, thick visible brush strokes, rich color, gallery painting, no cartoon', false],
+  ['pixel art', /\b(pixel(\s*art)?|8-?bit|16-?bit)\b/i, /\b(pixel(\s*art)?|8-?bit|16-?bit)\b/ig, 'chunky pixel art, hard pixels, small color palette, video game sprite, no smooth paint', true],
+  ['pencil sketch', /\b(sketch|pencil|charcoal)\b/i, /\b(sketch|pencil|charcoal)\b/ig, 'hand-drawn pencil sketch, graphite lines, paper grain, no color fill, no paint', false],
+  ['photograph', /\b(realistic|photograph|photo|real\s*life)\b/i, /\b(realistic|photograph|photo|real\s*life)\b/ig, 'realistic photograph, natural light, real camera detail, no cartoon, no illustration', false],
+  ['clay', /\b(clay|claymation|plasticine)\b/i, /\b(clay|claymation|plasticine)\b/ig, 'handmade clay model, visible clay texture, studio photo of a clay figure, no flat drawing', false],
+  ['storybook', /\b(story\s*book|fairy\s*tale)\b/i, /\b(story\s*book|fairy\s*tale)\b/ig, 'painted storybook illustration, warm light, detailed picture-book art', true],
+  ['neon', /\b(neon|cyberpunk)\b/i, /\b(neon|cyberpunk)\b/ig, 'neon night scene, glowing colored light, high contrast, no daylight snapshot', false],
+  ['vintage', /\b(vintage|retro)\b/i, /\b(vintage|retro)\b/ig, 'vintage print, aged paper, muted retro ink, old poster, no modern gloss', false],
+  ['stained glass', /\bstained\s+glass\b/i, /\bstained\s+glass\b/ig, 'stained glass window, thick lead lines, glowing colored glass pieces, no painting', true],
+  ['pop art', /\bpop\s*art\b/i, /\bpop\s*art\b/ig, 'pop art print, bold flats, heavy black outlines, ben-day dots, no soft painting', true],
+  ['crayon', /\b(crayon|marker)\b/i, /\b(crayon|marker)\b/ig, 'crayon drawing on paper, waxy crayon strokes, visible paper, no digital paint', false],
+  ['low poly', /\blow\s*poly\b/i, /\blow\s*poly\b/ig, 'low poly 3D model, flat facets, simple solid colors, no smooth photo', true],
+];
+
+function cleanWords(text) {
+  return text
     .replace(/\bsort\s+of\s+look\b/ig, '')
+    .replace(/\b(style|look)\b/ig, '')
     .replace(/[,\s]+/g, ' ')
     .trim()
     .replace(/^[,.\s]+|[,.\s]+$/g, '');
+}
+
+function pictureRequest() {
+  const said = promptBox.value.trim();
+  const fix = fixBox.value.trim();
+  const raw = [said, fix].filter(Boolean).join(', ');
   const scene = [textIs[0].value.trim(), textIs[1].value.trim()].filter(Boolean).join(', ');
+  const asked = /\bsort\s+of\s+look\b|\bstyle\b|\blook\b/i.test(raw);
+  const known = looks.find((look) => look[1].test(raw) && (asked || look[4]));
+  const named = raw.match(/\b([a-z0-9][a-z0-9' -]{1,30}?)\s+sort\s+of\s+look\b/i);
+  if (!known && !named) return { prompt: raw, lookName: '' };
+  let subject = raw;
+  if (known) subject = subject.replace(known[2], '');
+  if (named) subject = subject.replace(named[0], '');
+  subject = cleanWords(subject);
   const who = subject || scene || 'the subject';
-  return `classic superhero comic ink drawing of ${who}, thick black outlines, flat primary colors, printed halftone dots, graphic novel panel, no watercolor, no soft cartoon, no storybook`;
+  const art = known
+    ? known[3]
+    : `a clear ${named[1]} look, made entirely in a ${named[1]} style, no plain photo, no unrelated style`;
+  return { prompt: `${art} of ${who}`, lookName: known ? known[0] : named[1].toLowerCase() };
 }
 
 async function generatePicture() {
@@ -140,10 +169,10 @@ async function generatePicture() {
   }
   generateBtn.disabled = true;
   generateBtn.textContent = 'Making';
-  const prompt = picturePrompt();
-  const comic = prompt.includes('bold American comic');
-  genStatus.textContent = comic
-    ? 'Making a comic book picture…'
+  const request = pictureRequest();
+  const prompt = request.prompt;
+  genStatus.textContent = request.lookName
+    ? `Making a ${request.lookName} picture…`
     : (fixBox.value.trim()
       ? 'Changing the picture to match what you said…'
       : 'Making a picture of exactly what you typed…');
