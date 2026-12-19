@@ -223,9 +223,19 @@ function storyScenes(text) {
 }
 
 function speciesWords(species) {
-  const said = species.trim();
+  const said = species.trim().replace(/^(a|an|the)\s+/i, '');
   if (!said) return '';
-  return /^(a|an|the)\b/i.test(said) ? said : `a ${said}`;
+  return /^[aeiou]/i.test(said) ? `an ${said}` : `a ${said}`;
+}
+
+function withSpecies(scene, species) {
+  const kind = species.trim().replace(/^(a|an|the)\s+/i, '');
+  if (!kind) return scene;
+  if (scene.toLowerCase().includes(kind.toLowerCase())) return scene;
+  const noun = kind.split(/\s+/).filter(Boolean).pop();
+  const safe = noun.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (new RegExp(`\\b${safe}\\b`, 'i').test(scene)) return scene;
+  return `${scene}. ${speciesWords(kind)}`;
 }
 
 function storyPicturePrompt(scene, story, species) {
@@ -233,8 +243,7 @@ function storyPicturePrompt(scene, story, species) {
   const known = looks.find((look) => look[1].test(story) && (asked || look[4]));
   const named = story.match(/\b([a-z0-9][a-z0-9' -]{1,30}?)\s+sort\s+of\s+look\b/i);
   const sceneWords = (sceneSubject(scene, story) || 'this part of the story').slice(0, 500);
-  const kind = speciesWords(species);
-  const who = kind ? `${kind}, ${sceneWords}` : sceneWords;
+  const who = withSpecies(sceneWords, species).slice(0, 500);
   if (!known && !named) return who;
   const art = known
     ? known[3]
