@@ -231,11 +231,17 @@ function speciesWords(species) {
 function withSpecies(scene, species) {
   const kind = species.trim().replace(/^(a|an|the)\s+/i, '');
   if (!kind) return scene;
-  if (scene.toLowerCase().includes(kind.toLowerCase())) return scene;
+  const named = speciesWords(kind);
+  const article = scene.match(/^(the|a|an)\s+[a-z][a-z'-]*/i);
+  if (article) return scene.replace(article[0], named);
+  const pronoun = scene.match(/^(she|he|they|it)\b/i);
+  if (pronoun) return scene.replace(pronoun[0], named);
   const noun = kind.split(/\s+/).filter(Boolean).pop();
   const safe = noun.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  if (new RegExp(`\\b${safe}\\b`, 'i').test(scene)) return scene;
-  return `${scene}. ${speciesWords(kind)}`;
+  const mentioned = new RegExp(`\\b(?:the|a|an)\\s+${safe}\\b`, 'i');
+  if (mentioned.test(scene)) return scene.replace(mentioned, named);
+  if (scene.toLowerCase().includes(kind.toLowerCase())) return scene;
+  return `${named}. ${scene}`;
 }
 
 function storyPicturePrompt(scene, story, species) {
