@@ -1,13 +1,6 @@
 const makeScreen = document.getElementById('make');
 const cameraScreen = document.getElementById('camera');
 const docScreen = document.getElementById('doc');
-const storyScreen = document.getElementById('story');
-const storyFileScreen = document.getElementById('story-file');
-const storyBox = document.getElementById('story-text');
-const speciesBox = document.getElementById('story-species');
-const storyStatus = document.getElementById('story-status');
-const storyPreview = document.getElementById('story-preview');
-const makeStoryBtn = document.getElementById('make-story');
 const promptBox = document.getElementById('prompt');
 const fixBox = document.getElementById('fix');
 const textIs = [
@@ -38,11 +31,9 @@ let lookPhoto = null;
 let realPhotos = [null, null];
 let pageCanvas = null;
 let idea = '';
-let statusLine = genStatus;
-let storyFile = null;
 
 function show(screen) {
-  for (const node of [makeScreen, cameraScreen, docScreen, storyScreen, storyFileScreen]) {
+  for (const node of [makeScreen, cameraScreen, docScreen]) {
     const on = node === screen;
     node.hidden = !on;
     node.classList.toggle('hidden', !on);
@@ -115,7 +106,7 @@ async function fetchPicture(url, attempt = 0) {
   }
   const retry = Number(response.headers.get('retry-after')) || 15;
   if (attempt < 2 && (response.status === 402 || response.status === 429 || response.status === 503)) {
-    statusLine.textContent = `The picture maker is busy. Trying again in ${retry} seconds.`;
+    genStatus.textContent = `The picture maker is busy. Trying again in ${retry} seconds.`;
     await new Promise((resolve) => setTimeout(resolve, retry * 1000));
     return fetchPicture(url, attempt + 1);
   }
@@ -189,306 +180,7 @@ function referenceDataUrl(canvas) {
   return data.length < 14000 ? data : '';
 }
 
-function sceneSubject(scene, story) {
-  const asked = /\bsort\s+of\s+look\b|\bstyle\b|\blook\b|\blike\b/i.test(story);
-  const known = looks.find((look) => look[1].test(story) && (asked || look[4]));
-  const named = story.match(/\b([a-z0-9][a-z0-9' -]{1,30}?)\s+sort\s+of\s+look\b/i);
-  let subject = scene;
-  if (known) {
-    known[2].lastIndex = 0;
-    subject = subject.replace(known[2], '');
-    known[2].lastIndex = 0;
-  }
-  if (named) subject = subject.replace(named[0], '');
-  return cleanWords(subject).replace(/^\s*like\s+/i, '').trim();
-}
-
-function storyScenes(text) {
-  const trimmed = text.trim();
-  if (!trimmed) return [];
-  let parts = trimmed.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
-  if (parts.length === 1) {
-    parts = trimmed.split(/(?<=[.!?])\s+/).map((part) => part.trim()).filter(Boolean);
-  }
-  const usable = parts.filter((part) => sceneSubject(part, trimmed));
-  if (usable.length) parts = usable;
-  const max = 4;
-  if (parts.length <= max) return parts;
-  const size = Math.ceil(parts.length / max);
-  const scenes = [];
-  for (let index = 0; index < parts.length; index += size) {
-    scenes.push(parts.slice(index, index + size).join(' '));
-  }
-  return scenes.slice(0, max);
-}
-
-function speciesWords(species) {
-  const said = species.trim().replace(/^(a|an|the)\s+/i, '');
-  if (!said) return '';
-  return /^[aeiou]/i.test(said) ? `an ${said}` : `a ${said}`;
-}
-
-function withSpecies(scene, species) {
-  const kind = species.trim().replace(/^(a|an|the)\s+/i, '');
-  if (!kind) return scene;
-  const named = speciesWords(kind);
-  const article = scene.match(/^(the|a|an)\s+[a-z][a-z'-]*/i);
-  if (article) return scene.replace(article[0], named);
-  const pronoun = scene.match(/^(she|he|they|it)\b/i);
-  if (pronoun) return scene.replace(pronoun[0], named);
-  const noun = kind.split(/\s+/).filter(Boolean).pop();
-  const safe = noun.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const mentioned = new RegExp(`\\b(?:the|a|an)\\s+${safe}\\b`, 'i');
-  if (mentioned.test(scene)) return scene.replace(mentioned, named);
-  if (scene.toLowerCase().includes(kind.toLowerCase())) return scene;
-  return `${named}. ${scene}`;
-}
-
-function storyPicturePrompt(scene, story, species) {
-  const asked = /\bsort\s+of\s+look\b|\bstyle\b|\blook\b|\blike\b/i.test(story);
-  const known = looks.find((look) => look[1].test(story) && (asked || look[4]));
-  const named = story.match(/\b([a-z0-9][a-z0-9' -]{1,30}?)\s+sort\s+of\s+look\b/i);
-  const sceneWords = (sceneSubject(scene, story) || 'this part of the story').slice(0, 500);
-  const who = withSpecies(sceneWords, species).slice(0, 500);
-  if (!known && !named) return who;
-  const art = known
-    ? known[3]
-    : `a clear ${named[1]} look, made entirely in a ${named[1]} style, no plain photo, no unrelated style`;
-  return `${art} of ${who}`;
-}
-
-function xmlText(text) {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function crc32(bytes) {
-  let crc = 0xffffffff;
-  for (let index = 0; index < bytes.length; index += 1) {
-    crc ^= bytes[index];
-    for (let bit = 0; bit < 8; bit += 1) {
-      crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-    }
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
-function zipStore(files) {
-  const encoder = new TextEncoder();
-  const locals = [];
-  const centrals = [];
-  let offset = 0;
-  files.forEach((file) => {
-    const name = encoder.encode(file.name);
-    const data = typeof file.data === 'string' ? encoder.encode(file.data) : file.data;
-    const crc = crc32(data);
-    const local = new Uint8Array(30 + name.length + data.length);
-    const view = new DataView(local.buffer);
-    view.setUint32(0, 0x04034b50, true);
-    view.setUint16(4, 20, true);
-    view.setUint32(14, crc, true);
-    view.setUint32(18, data.length, true);
-    view.setUint32(22, data.length, true);
-    view.setUint16(26, name.length, true);
-    local.set(name, 30);
-    local.set(data, 30 + name.length);
-    locals.push(local);
-    const central = new Uint8Array(46 + name.length);
-    const centralView = new DataView(central.buffer);
-    centralView.setUint32(0, 0x02014b50, true);
-    centralView.setUint16(4, 20, true);
-    centralView.setUint16(6, 20, true);
-    centralView.setUint32(16, crc, true);
-    centralView.setUint32(20, data.length, true);
-    centralView.setUint32(24, data.length, true);
-    centralView.setUint16(28, name.length, true);
-    centralView.setUint32(42, offset, true);
-    central.set(name, 46);
-    centrals.push(central);
-    offset += local.length;
-  });
-  const centralSize = centrals.reduce((sum, part) => sum + part.length, 0);
-  const end = new Uint8Array(22);
-  const endView = new DataView(end.buffer);
-  endView.setUint32(0, 0x06054b50, true);
-  endView.setUint16(8, files.length, true);
-  endView.setUint16(10, files.length, true);
-  endView.setUint32(12, centralSize, true);
-  endView.setUint32(16, offset, true);
-  return new Blob([...locals, ...centrals, end], {
-    type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  });
-}
-
-function storyDrawing(index, width, height) {
-  const cx = 5486400;
-  const cy = Math.max(1, Math.round(cx * (height / Math.max(1, width))));
-  const id = index + 1;
-  return `<w:p>
-      <w:r>
-        <w:drawing>
-          <wp:inline distT="0" distB="0" distL="0" distR="0">
-            <wp:extent cx="${cx}" cy="${cy}"/>
-            <wp:effectExtent l="0" t="0" r="0" b="0"/>
-            <wp:docPr id="${id}" name="Photo ${id}"/>
-            <wp:cNvGraphicFramePr>
-              <a:graphicFrameLocks noChangeAspect="1"/>
-            </wp:cNvGraphicFramePr>
-            <a:graphic>
-              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
-                <pic:pic>
-                  <pic:nvPicPr>
-                    <pic:cNvPr id="${id}" name="image${id}.jpeg"/>
-                    <pic:cNvPicPr/>
-                  </pic:nvPicPr>
-                  <pic:blipFill>
-                    <a:blip r:embed="rId${id}"/>
-                    <a:stretch><a:fillRect/></a:stretch>
-                  </pic:blipFill>
-                  <pic:spPr>
-                    <a:xfrm>
-                      <a:off x="0" y="0"/>
-                      <a:ext cx="${cx}" cy="${cy}"/>
-                    </a:xfrm>
-                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
-                  </pic:spPr>
-                </pic:pic>
-              </a:graphicData>
-            </a:graphic>
-          </wp:inline>
-        </w:drawing>
-      </w:r>
-    </w:p>`;
-}
-
-function storyDocx(scenes, photos) {
-  const paragraphs = scenes.map((scene, index) => {
-    const words = scene.split(/\n/).map((line) => `<w:p><w:r><w:rPr><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${xmlText(line)}</w:t></w:r></w:p>`).join('');
-    const photo = photos[index];
-    const picture = photo ? storyDrawing(index, photo.width, photo.height) : '';
-    const page = index < scenes.length - 1 ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '';
-    return `${words}${picture}${page}`;
-  }).join('');
-  const document = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-  <w:body>
-    ${paragraphs}
-    <w:sectPr>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="0" w:footer="0" w:gutter="0"/>
-    </w:sectPr>
-  </w:body>
-</w:document>`;
-  const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-${photos.map((photo, index) => `  <Relationship Id="rId${index + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image${index + 1}.jpeg"/>`).join('\n')}
-</Relationships>`;
-  const files = [
-    {
-      name: '[Content_Types].xml',
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Default Extension="jpeg" ContentType="image/jpeg"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>`,
-    },
-    {
-      name: '_rels/.rels',
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`,
-    },
-    { name: 'word/document.xml', data: document },
-    { name: 'word/_rels/document.xml.rels', data: rels },
-  ];
-  photos.forEach((photo, index) => {
-    files.push({ name: `word/media/image${index + 1}.jpeg`, data: photo.bytes });
-  });
-  return zipStore(files);
-}
-
-function showStoryFile(scenes, photos) {
-  storyPreview.replaceChildren();
-  scenes.forEach((scene, index) => {
-    const part = document.createElement('article');
-    part.className = 'story-part';
-    const words = document.createElement('p');
-    words.textContent = scene;
-    part.append(words);
-    const photo = photos[index];
-    if (photo) {
-      const image = document.createElement('img');
-      image.alt = `Photo for part ${index + 1}`;
-      image.src = photo.preview;
-      part.append(image);
-    }
-    storyPreview.append(part);
-  });
-  show(storyFileScreen);
-}
-
-async function makeStory() {
-  const story = storyBox.value.trim();
-  const species = speciesBox.value.trim();
-  if (!story) {
-    storyStatus.textContent = 'Type the story first.';
-    storyBox.focus();
-    return;
-  }
-  if (!species) {
-    storyStatus.textContent = 'Type what the species is.';
-    speciesBox.focus();
-    return;
-  }
-  const scenes = storyScenes(story);
-  statusLine = storyStatus;
-  makeStoryBtn.disabled = true;
-  makeStoryBtn.textContent = 'Making';
-  const photos = [];
-  try {
-    for (let index = 0; index < scenes.length; index += 1) {
-      storyStatus.textContent = `Making photo ${index + 1} of ${scenes.length}…`;
-      const prompt = storyPicturePrompt(scenes[index], story, species);
-      const seed = Math.floor(Math.random() * 1e9);
-      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&private=true&safe=true`;
-      const blob = await fetchPicture(url);
-      if (!blob.type.startsWith('image/')) throw new Error('The picture maker did not send a picture.');
-      const blobUrl = URL.createObjectURL(blob);
-      try {
-        const image = await loadImage(blobUrl);
-        const canvas = canvasFromImage(image);
-        photos.push({
-          bytes: await jpegBytes(canvas),
-          width: canvas.width,
-          height: canvas.height,
-          preview: canvas.toDataURL('image/jpeg', 0.92),
-        });
-      } finally {
-        URL.revokeObjectURL(blobUrl);
-      }
-    }
-    storyFile = storyDocx(scenes, photos);
-    saveFile(storyFile, 'story.docx');
-    showStoryFile(scenes, photos);
-  } catch (error) {
-    const message = error.message || '';
-    storyStatus.textContent = /free limit|45 seconds/i.test(message)
-      ? 'The picture maker needs a minute. Wait, then tap the button again.'
-      : (message || 'The picture maker did not answer.');
-  } finally {
-    statusLine = genStatus;
-    makeStoryBtn.disabled = false;
-    makeStoryBtn.textContent = 'Make the story photos';
-  }
-}
-
 async function generatePicture() {
-  statusLine = genStatus;
   idea = promptBox.value.trim();
   if (!idea && !lookPhoto) {
     genStatus.textContent = 'Type what the picture should be, or tap Enter Photo.';
@@ -834,14 +526,6 @@ function openSlot(index) {
 }
 
 generateBtn.addEventListener('click', generatePicture);
-document.getElementById('story-mode').addEventListener('click', () => show(storyScreen));
-makeStoryBtn.addEventListener('click', makeStory);
-document.getElementById('story-back').addEventListener('click', () => show(makeScreen));
-document.getElementById('download-story').addEventListener('click', () => {
-  if (storyFile) saveFile(storyFile, 'story.docx');
-});
-document.getElementById('story-again').addEventListener('click', () => show(storyScreen));
-document.getElementById('story-slots').addEventListener('click', () => show(makeScreen));
 document.getElementById('shot-1').addEventListener('click', () => openSlot(0));
 document.getElementById('shot-2').addEventListener('click', () => openSlot(1));
 finishBtn.addEventListener('click', () => {

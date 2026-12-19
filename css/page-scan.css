@@ -112,10 +112,6 @@ button,
 #shot-1,
 #shot-2,
 #finish,
-#story-mode,
-#make-story,
-#download-story,
-#story-again,
 #to-camera,
 #download-doc,
 #retake,
@@ -128,12 +124,6 @@ button,
 #shot-1,
 #shot-2,
 #finish,
-#story-mode,
-#make-story,
-#download-story,
-#story-again,
-#story-back,
-#story-slots,
 #to-camera,
 #download-doc,
 #retake,
@@ -238,57 +228,9 @@ button:disabled {
 
 .slot-card button,
 #enter-photo,
-#finish,
-#story-mode,
-#make-story,
-#download-story,
-#story-again,
-#story-back,
-#story-slots {
+#finish {
   width: 100%;
   text-align: center;
-}
-
-.story-screen {
-  max-width: 720px;
-}
-
-#story-text {
-  min-height: 220px;
-  text-align: left;
-}
-
-#story-species {
-  min-height: 72px;
-  text-align: left;
-}
-
-.story-preview {
-  display: grid;
-  gap: 16px;
-  margin: 8px auto 18px;
-  text-align: left;
-}
-
-.story-part {
-  padding: 14px;
-  background: #fff;
-  color: #1a120c;
-  border: 3px solid #000;
-  box-shadow: 4px 4px 0 #000;
-}
-
-.story-part p {
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.story-part img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: 12px;
-  background: #f7f9fc;
 }
 
 .ai-wrap {
